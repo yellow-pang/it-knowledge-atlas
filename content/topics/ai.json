@@ -266,5 +266,107 @@
       "k-means-clustering",
       "dbscan"
     ]
+  },
+  {
+    "id": "feature-scaling",
+    "question": "단위가 다른 입력을 비교하려면 어떤 기준으로 크기를 맞출까요?",
+    "conceptIds": [
+      "feature-standardization",
+      "min-max-scaling",
+      "robust-scaling"
+    ]
+  },
+  {
+    "id": "feature-encoding",
+    "question": "분류명과 비어 있는 값을 모델의 입력으로 어떻게 변환할까요?",
+    "conceptIds": [
+      "one-hot-encoding",
+      "ordinal-encoding",
+      "simple-imputation"
+    ]
+  },
+  {
+    "id": "classic-classifiers",
+    "question": "가까운 이웃, 범주별 분포, 선형 점수는 각각 어떻게 분류에 쓰일까요?",
+    "conceptIds": [
+      "knn-classification",
+      "gaussian-naive-bayes",
+      "logistic-regression"
+    ]
+  },
+  {
+    "id": "classifier-boundaries",
+    "question": "분류 경계가 소수의 훈련 사례에 지나치게 맞춰지는 일을 어떻게 줄일까요?",
+    "conceptIds": [
+      "support-vector-classifier",
+      "rbf-kernel",
+      "decision-tree-gini",
+      "tree-min-leaf"
+    ]
+  },
+  {
+    "id": "tree-ensembles",
+    "question": "여러 결정 트리의 의견을 모으거나 차례로 보완하면 무엇이 달라질까요?",
+    "conceptIds": [
+      "bootstrap-aggregation",
+      "random-forest-classifier",
+      "gradient-boosting-trees"
+    ]
+  },
+  {
+    "id": "linear-regularization",
+    "question": "선형 회귀에서 계수를 줄이거나 일부를 없애는 기준은 어떻게 다를까요?",
+    "conceptIds": [
+      "ridge-regression",
+      "lasso-regression",
+      "elastic-net-regression"
+    ]
+  },
+  {
+    "id": "validation-splits",
+    "question": "새로운 자료를 예측하는 상황에 맞춰 검증 대상을 어떻게 나눌까요?",
+    "conceptIds": [
+      "k-fold-cross-validation",
+      "stratified-k-fold",
+      "group-k-fold",
+      "time-series-split"
+    ]
+  },
+  {
+    "id": "model-search",
+    "question": "전처리와 모델 설정을 자료 누수 없이 어떻게 비교할까요?",
+    "conceptIds": [
+      "estimator-pipeline",
+      "grid-search-cv",
+      "randomized-search-cv"
+    ]
+  },
+  {
+    "id": "classifier-scores",
+    "question": "드문 양성을 찾는 분류기의 판정 결과와 정렬 능력을 어떻게 구분해 평가할까요?",
+    "conceptIds": [
+      "f1-score",
+      "balanced-accuracy",
+      "roc-auc",
+      "average-precision"
+    ]
+  },
+  {
+    "id": "probability-quality",
+    "question": "예측 확률의 확신과 실제 발생 빈도가 맞는지 어떻게 평가할까요?",
+    "conceptIds": [
+      "binary-log-loss",
+      "binary-brier-score",
+      "calibration-curve"
+    ]
+  },
+  {
+    "id": "feature-evidence",
+    "question": "입력의 차원을 줄이거나 예측에 기여하는 열을 조사할 때 무엇을 확인할까요?",
+    "conceptIds": [
+      "principal-component-analysis",
+      "explained-variance-ratio",
+      "permutation-importance"
+    ]
   }
 ]
