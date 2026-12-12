@@ -23,9 +23,40 @@
 | 정보처리기사 학습 | 24 | [조건 분기](../../content/concepts/conditional-branch.md) → [다형성](../../content/concepts/polymorphism.md) → [개체](../../content/concepts/data-entity.md) → [저장점](../../content/concepts/savepoint.md) |
 | SQLD 학습 | 6 | [속성](../../content/concepts/entity-attribute.md) → [후보 키](../../content/concepts/candidate-key.md) → [연결 테이블](../../content/concepts/junction-table.md) → [고유 제약](../../content/concepts/unique-constraint.md) |
 | 정보보안기사 학습 | 12 | [기밀성](../../content/concepts/confidentiality.md) → [디지털 서명](../../content/concepts/digital-signature.md) → [속성 기반 접근 제어](../../content/concepts/attribute-based-access-control.md) → [로그 마스킹](../../content/concepts/log-redaction.md) |
-| Star 실습 | 15 | 아래에서 프로젝트를 고르고 해당 행의 세 글을 순서대로 읽는다. |
+| Star 실습 또는 스타 실습 | 42 | [모델과 도구 실습](#모델과-도구로-연습하기)과 기존 웹 실습에서 고른다. |
 
 같은 글이 여러 검색어에 포함된다. DB를 처음 배운다면 기존 [테이블](../../content/concepts/database-table.md)과 [기본 키](../../content/concepts/primary-key.md)부터 읽어도 좋다. SQLD 학습 태그는 이번에 추가한 모델링 관련 글에 붙였다. SQL 연습은 기존 [조건 조회](../../content/concepts/sql-select.md) → [조인](../../content/concepts/sql-join.md) → [집계](../../content/concepts/sql-aggregate.md)에서 이어 간다.
+
+## 모델과 도구로 연습하기
+
+2026년 12월 12일 기준으로 새 글 30편을 열 가지 질문에 연결했다. ‘오늘 → 개념 검색’에서 **2026 기술 실습**으로 한꺼번에 찾거나 아래 첫 열의 검색어로 관심 있는 묶음을 찾는다. ‘에이전트 도구 실습’은 지침과 화면 확인 두 묶음이 함께 나온다.
+
+- **모델을 고른다면** 강의 사진과 녹음을 함께 처리할 후보를 고른다. 모델 카드에서 입력 형식, 전체 가중치와 활성 규모를 확인한 뒤 같은 버전으로 첫 출력 시간과 토큰 간격을 비교한다.
+- **지식 그래프가 궁금하다면** ‘트리’와 ‘데이터베이스 인덱스’에서 ‘B 트리 인덱스’로 가는 두 선을 그린다. 각 선의 근거를 어디서 찾았고 언제까지 맞는지 덧붙인다.
+- **스타에서 본 프로젝트를 찾는다면** ‘스타 실습’, ‘Star 실습’ 또는 ‘monancho/pixel-biosphere’처럼 저장소명을 입력한다. 저장소 하나에 여러 글이 있을 수 있다. 각 글의 출처에서 실제 문서의 확인 범위를 본다.
+
+| 검색어 | 모델 카드 또는 공개 프로젝트 | 읽는 순서 |
+| --- | --- | --- |
+| 모델 카드 실습 | [Gemma 4](https://huggingface.co/google/gemma-4-E2B) · [DeepSeek V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) · [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [Gemma 4의 입력 형식 선택](../../content/concepts/gemma4-inputs.md) → [DeepSeek V4의 전체·활성 매개변수](../../content/concepts/deepseek-v4-active.md) → [Qwen4의 모델 이름과 구성별 매개변수](../../content/concepts/qwen4-components.md) |
+| 추론 실습 | [Transformers](https://github.com/huggingface/transformers) · [llama.cpp](https://github.com/ggml-org/llama.cpp) · [vLLM](https://github.com/vllm-project/vllm) | [Transformers 모델 버전 고정](../../content/concepts/model-revision.md) → [llama.cpp의 입력 처리와 토큰 생성 측정](../../content/concepts/llama-bench-stages.md) → [vLLM 첫 응답 시간과 출력 토큰 간격](../../content/concepts/vllm-stream-latency.md) |
+| 시계열 예측 실습 | [TimesFM](https://github.com/google-research/timesfm) | [TimesFM 3.0의 예측 길이와 다변량 입력](../../content/concepts/timesfm-horizon.md) → [예측 시점에 알 수 있는 보조 변수](../../content/concepts/timesfm-covariates.md) → [분위수 예측과 실제 포함률](../../content/concepts/timesfm-quantiles.md) |
+| 지식 그래프 실습 | [Obsidian](https://github.com/obsidianmd/obsidian-skills) · [PageIndex](https://github.com/VectifyAI/PageIndex) · [Graphiti](https://github.com/getzep/graphiti) | [Obsidian과 JSON Canvas의 연결 방향](../../content/concepts/json-canvas-edge.md) → [PageIndex의 목차 기반 문서 탐색](../../content/concepts/pageindex-tree.md) → [Graphiti의 시간에 따라 바뀌는 관계](../../content/concepts/graphiti-validity.md) |
+| 에이전트 도구 실습 | [Codex](https://github.com/openai/codex) · [Agent Skills](https://github.com/anthropics/skills) · [Claude Code](https://github.com/anthropics/claude-code) | [Codex의 AGENTS.md 적용 범위](../../content/concepts/codex-agents-md.md) → [Agent Skills의 단계별 문서 읽기](../../content/concepts/agent-skill-loading.md) → [Claude Code 스킬의 호출 방식](../../content/concepts/claude-skill-invocation.md) |
+| 변경 영향 실습 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [Graphify](https://github.com/Graphify-Labs/graphify) · [GitNexus](https://github.com/abhigyanpatwari/GitNexus) | [OpenSpec의 변경 제안과 동작 명세](../../content/concepts/openspec-change.md) → [Graphify 연결의 추출 근거와 추론](../../content/concepts/graphify-evidence.md) → [GitNexus로 호출자와 변경 영향 구분](../../content/concepts/gitnexus-impact.md) |
+| 에이전트 도구 실습 | [OpenCode](https://github.com/anomalyco/opencode) · [agent-browser](https://github.com/vercel-labs/agent-browser) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | [OpenCode의 계획과 구현 역할](../../content/concepts/opencode-plan.md) → [agent-browser의 화면 스냅샷과 요소 참조](../../content/concepts/agent-browser-ref.md) → [Chrome DevTools MCP로 느린 동작 구분하기](../../content/concepts/devtools-mcp-trace.md) |
+| Python 환경 실습 | [uv](https://github.com/astral-sh/uv) | [uv의 의존성 잠금 파일](../../content/concepts/uv-lockfile.md) → [uv sync와 uv run의 설치 범위](../../content/concepts/uv-environment-sync.md) → [uvx의 독립 실행 환경](../../content/concepts/uvx-tool.md) |
+| 데이터 자동화 실습 | [n8n](https://github.com/n8n-io/n8n) | [n8n Split Out으로 목록 펼치기](../../content/concepts/n8n-split-out.md) → [n8n Merge의 위치와 일치 필드](../../content/concepts/n8n-merge-fields.md) → [n8n Aggregate로 항목 모으기](../../content/concepts/n8n-aggregate-items.md) |
+| 행성 지도 실습 | [Pixel Biosphere](https://github.com/monancho/pixel-biosphere) | [절차적 지형 생성과 시드](../../content/concepts/procedural-seed.md) → [Web Worker로 지도 타일 준비하기](../../content/concepts/worker-tiles.md) → [WebGPU의 지형과 실시간 효과 분리](../../content/concepts/webgpu-static-dynamic.md) |
+
+공개 스타 416건을 기존 분류 415건과 저장소명으로 대조했다. 기존 분류에 없던 [Pixel Biosphere](https://github.com/monancho/pixel-biosphere)는 시드, 워커, WebGPU 실습으로 연결했다. 이 표의 19개 프로젝트에서 27편을 골랐고 나머지 세 편은 모델 카드 읽기다. 기존 5개 프로젝트까지 합치면 스타 실습은 24개 프로젝트 42편이다. 스타 수는 관심의 단서로만 사용했다. 도입률이나 성능 순위로 해석하지 않는다.
+
+### 도구를 고를 때 사용 통계 읽기
+
+[Stack Overflow Developer Survey 2026의 AI 코딩 도구 문항](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent)에서 ‘지난 1년간 사용’에 응답한 12,255명 중 Claude Code를 고른 사람은 8,030명(65.5%), OpenAI Codex는 3,620명(29.5%)이다. [자료 이용 조건은 ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)이며 원자료 제공자는 Stack Exchange Inc.다.
+
+두 수를 더해 둘 중 하나라도 쓴 사람이 11,650명이라고 해도 될까? 두 도구를 모두 고른 응답자가 있으면 두 번 세게 된다. [집합](../../content/concepts/set.md)과 [표본 편향](../../content/concepts/sampling-bias.md)을 읽고, 중복 응답과 전체 개발자에 대한 일반화를 구분해 보자.
+
+모델 카드와 도구의 동작은 바뀔 수 있다. 예제의 입력과 시간은 설명을 위한 가정이며, 실제 모델 실행이나 도구 설치 없이도 종이에 결과를 예측할 수 있다. 모델을 내려받을 때는 해당 가중치의 이용 조건을 별도로 확인한다. 예를 들어 [TimesFM 3.0 모델 카드](https://huggingface.co/google/timesfm-3.0-pytorch)는 코드와 별도로 가중치에 적용되는 조건을 안내한다.
 
 ## Star에서 고른 다섯 가지 실습
 

@@ -368,5 +368,41 @@
       "explained-variance-ratio",
       "permutation-importance"
     ]
+  },
+  {
+    "id": "model-cards-2026",
+    "question": "모델 이름만 보고 입력 종류와 실행 규모를 판단해도 될까요?",
+    "conceptIds": [
+      "gemma4-inputs",
+      "deepseek-v4-active",
+      "qwen4-components"
+    ]
+  },
+  {
+    "id": "inference-lab",
+    "question": "같은 모델을 다시 실행했는데 응답 속도가 달라진 이유를 어떻게 찾을까요?",
+    "conceptIds": [
+      "model-revision",
+      "llama-bench-stages",
+      "vllm-stream-latency"
+    ]
+  },
+  {
+    "id": "timesfm-forecast",
+    "question": "방문자 수를 예측할 때 어떤 정보를 쓰고 결과를 어떻게 점검할까요?",
+    "conceptIds": [
+      "timesfm-horizon",
+      "timesfm-covariates",
+      "timesfm-quantiles"
+    ]
+  },
+  {
+    "id": "graph-evidence",
+    "question": "노트를 이어 읽을 때 연결 방향, 원문 위치, 유효 기간을 어떻게 남길까요?",
+    "conceptIds": [
+      "json-canvas-edge",
+      "pageindex-tree",
+      "graphiti-validity"
+    ]
   }
 ]

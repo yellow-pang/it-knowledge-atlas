@@ -2,9 +2,10 @@
 
 처음이라면 **[리스트와 위치 번호](../content/concepts/ordered-list.md)** 를 읽고 본문을 가린 채 “맨 앞에 책을 한 권 넣으면 마지막 책의 위치 번호는 어떻게 바뀔까?”를 설명해 보세요. 이미 코드를 읽을 수 있다면 아래에서 궁금한 질문으로 바로 시작해도 됩니다.
 
+- **최근 모델과 도구**는 ‘2026 기술 실습’으로 새 글 30편을 찾거나 [프로젝트별 읽기 순서](plans/applied-learning.md#모델과-도구로-연습하기)에서 고르세요. ‘스타 실습’은 기존 글까지 포함한 42편입니다.
 - **자격 공부와 개발을 함께** 하려면 [자격별 추천 순서와 Star 프로젝트 실습](plans/applied-learning.md)을 참고하세요. 앱에서 ‘정보처리기사 학습’, ‘정보보안기사 학습’, ‘프로그래밍기능사 학습’, ‘SQLD 학습’, ‘Star 실습’을 검색하면 해당 연습을 모아 볼 수 있습니다.
 - **매일 한 편씩** 공부할 때는 앱의 ‘오늘’에서 시작합니다. 복습일이 된 개념이 우선입니다. 새 개념은 평가 기록을 기준으로 다음에 공부할 수 있는 글이 많이 늘어나는 순서로 추천하므로 분야가 바뀔 수 있습니다.
-- **한 질문을 이어서** 공부할 때는 ‘학습 경로’의 ‘둘러볼 분야’에서 분야를 고르고 질문을 펼칩니다. 아래 332개 질문에서 출발해 1,000편을 읽을 수 있습니다. ‘이어 읽기’는 같은 질문의 다음 글을 엽니다.
+- **한 질문을 이어서** 공부할 때는 ‘학습 경로’의 ‘둘러볼 분야’에서 분야를 고르고 질문을 펼칩니다. 아래 342개 질문에서 출발해 1,030편을 읽을 수 있습니다. ‘이어 읽기’는 같은 질문의 다음 글을 엽니다.
 - **배경지식이 부족하면** 본문 위의 ‘먼저 읽기’에서 아직 평가하지 않은 선행 개념을 고릅니다. 여러 편을 거쳤다면 ‘직전에 읽던 글로’를 누릅니다. 처음 공부하던 글로 돌아가면 작성 중이던 답을 이어 쓸 수 있습니다. 다른 문제를 시작하거나 새로고침하기 전에는 답안을 저장하세요.
 - **한 편을 마칠 때** 원리와 사례를 읽고 ‘본문 가리고 회상하기’를 누릅니다. 말로 답하고 ‘핵심 내용 비교하기’로 확인한 뒤 기억 상태를 평가합니다. 글로 답을 저장하는 일은 선택입니다.
 
@@ -124,7 +125,7 @@
 | 로컬 사전의 키 구성, 파일 결합, 본문 검색에는 SQLite의 어떤 기능을 쓸까요? | [기본 키로 저장하는 WITHOUT ROWID](../content/concepts/sqlite-without-rowid.md) → [SQLite 파일을 연결하는 ATTACH](../content/concepts/sqlite-attach.md) → [SQLite FTS5 본문 검색](../content/concepts/sqlite-fts5.md) | [역색인과 문서 번호 목록](../content/concepts/inverted-index.md) |
 | 여러 날의 분석 파일을 한꺼번에 읽을 때 어떤 파일과 열이 합쳐질까요? | [DuckDB에서 파일 묶음 읽기](../content/concepts/duckdb-file-glob.md) → [경로에 값을 넣는 Hive 파티셔닝](../content/concepts/hive-partitioning.md) → [열 이름으로 맞추는 UNION BY NAME](../content/concepts/duckdb-union-by-name.md) |  |
 
-## 데이터 엔지니어링 · 63편
+## 데이터 엔지니어링 · 66편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
@@ -149,6 +150,7 @@
 | 수치의 분포와 기준 이하의 비율을 한눈에 어떻게 읽을까요? | [도수분포를 그리는 히스토그램](../content/concepts/histogram-chart.md) → [경험적 누적분포함수](../content/concepts/empirical-cdf.md) → [상자 수염 그림](../content/concepts/box-whisker-plot.md) |  |
 | 두 변수의 관계와 시간에 따른 변화, 배율을 어떻게 그릴까요? | [산점도](../content/concepts/scatter-chart.md) → [순서대로 연결하는 꺾은선그래프](../content/concepts/line-chart.md) → [로그 눈금 축](../content/concepts/logarithmic-axis.md) |  |
 | 범주별 크기, 구성비, 두 기준의 교차값을 어떻게 비교할까요? | [가로 막대그래프](../content/concepts/horizontal-bar-chart.md) → [누적 막대그래프](../content/concepts/stacked-bar-chart.md) → [값의 크기를 색으로 나타내는 열지도](../content/concepts/matrix-heatmap.md) |  |
+| 여러 글을 한 번에 처리할 때 제목과 평가가 뒤섞이지 않게 하려면요? | [n8n Split Out으로 목록 펼치기](../content/concepts/n8n-split-out.md) → [n8n Merge의 위치와 일치 필드](../content/concepts/n8n-merge-fields.md) → [n8n Aggregate로 항목 모으기](../content/concepts/n8n-aggregate-items.md) |  |
 
 ## 네트워크 · 69편
 
@@ -181,7 +183,7 @@
 
 **세 분야를 연결하는 연습** · 두 번의 독서 기록과 한 번의 저장 요청을 두 번 보낸 경우를 구분해 보세요. 도서 번호만 집합에 담으면 읽은 횟수가 사라집니다. 대출 번호처럼 각 사건을 구별할 키가 필요합니다. 이 앱에서 같은 복습을 다시 보낼 때 어떤 키를 유지하고, 새로 평가할 때 무엇을 바꾸는지 멱등성 글로 확인하세요.
 
-## 웹 개발 · 95편
+## 웹 개발 · 98편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
@@ -210,6 +212,7 @@
 | 접힌 설명과 대화 상자, 안내문을 키보드로도 이용하려면 어떻게 할까? | [접고 펼치는 부가 설명](../content/concepts/html-details.md) → [모달 대화 상자](../content/concepts/html-dialog.md) → [비활성 하위 영역](../content/concepts/html-inert.md) → [변경 내용을 알리는 영역](../content/concepts/aria-live.md) |  |
 | 화면을 기다린 시간 중 어디에 시간이 걸렸는지 어떻게 측정할까? | [경과 시간용 고해상도 시계](../content/concepts/performance-clock.md) → [작업 구간의 시간 측정](../content/concepts/user-timing.md) → [리소스별 요청 시간](../content/concepts/resource-timing.md) → [성능 기록 구독](../content/concepts/performance-observer.md) |  |
 | 작은 화면에서 필요한 이미지만 빨리 보여 주려면 어떻게 할까? | [픽셀 밀도별 그림 후보](../content/concepts/image-density.md) → [표시 너비에 따른 그림 선택](../content/concepts/image-sizes.md) → [화면별 그림 구도 선택](../content/concepts/image-picture.md) → [화면 밖 그림의 지연 로딩](../content/concepts/image-lazy.md) |  |
+| 브라우저에서 큰 행성을 다시 만들고 부드럽게 탐색하려면 무엇을 나눠 처리할까요? | [절차적 지형 생성과 시드](../content/concepts/procedural-seed.md) → [Web Worker로 지도 타일 준비하기](../content/concepts/worker-tiles.md) → [WebGPU의 지형과 실시간 효과 분리](../content/concepts/webgpu-static-dynamic.md) | [함수의 매개변수와 반환값](../content/concepts/function-parameters-return.md) |
 
 ## 정보보안 · 58편
 
@@ -267,7 +270,7 @@
 | 앞으로 읽을 범위를 알면 운영체제에 어떤 정보를 줄 수 있을까? | [페이지의 메모리 상주 여부](../content/concepts/page-residency.md) → [매핑 영역의 접근 방식 힌트](../content/concepts/mapping-access-advice.md) → [열린 파일의 읽기 패턴 힌트](../content/concepts/file-access-advice.md) |
 | 시간이 조정되거나 기기가 잠들어도 원하는 간격을 재려면 어떤 시계를 쓸까? | [단조 시계](../content/concepts/monotonic-clock.md) → [절전 시간을 포함하는 시계](../content/concepts/suspend-aware-clock.md) → [절대 시각을 기준으로 한 대기](../content/concepts/absolute-wakeup.md) |
 
-## 소프트웨어 공학 · 115편
+## 소프트웨어 공학 · 127편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
@@ -305,6 +308,10 @@
 | 복잡한 계산에서 수식의 의도를 어떻게 읽히게 할까? | [변수 추출](../content/concepts/extract-variable.md) → [함수 추출](../content/concepts/extract-function.md) → [변수 분리](../content/concepts/split-variable.md) → [매직 리터럴을 상수로 바꾸기](../content/concepts/replace-magic-literal.md) |  |
 | 겹겹이 얽힌 분기에서 정상 경로와 예외를 어떻게 구별할까? | [조건문 분해](../content/concepts/decompose-condition.md) → [보호 절을 이용한 조기 반환](../content/concepts/guard-clauses.md) → [조건식 통합](../content/concepts/consolidate-condition.md) → [조회 함수와 변경 함수 분리](../content/concepts/separate-query-command.md) |  |
 | 설계 검토에서 관계와 호출 순서, 배포 위치를 어떤 그림으로 설명할까? | [클래스 다이어그램](../content/concepts/uml-class.md) → [순차 다이어그램](../content/concepts/uml-sequence.md) → [컴포넌트 다이어그램](../content/concepts/uml-component.md) → [배치 다이어그램](../content/concepts/uml-deployment.md) |  |
+| 코딩 에이전트가 매번 읽을 규칙과 필요할 때 불러올 작업 절차를 어떻게 나눌까요? | [Codex의 AGENTS.md 적용 범위](../content/concepts/codex-agents-md.md) → [Agent Skills의 단계별 문서 읽기](../content/concepts/agent-skill-loading.md) → [Claude Code 스킬의 호출 방식](../content/concepts/claude-skill-invocation.md) | [문맥 창](../content/concepts/context-window.md) |
+| 변경할 요구와 영향을 받을 코드를 어떤 근거로 연결할까요? | [OpenSpec의 변경 제안과 동작 명세](../content/concepts/openspec-change.md) → [Graphify 연결의 추출 근거와 추론](../content/concepts/graphify-evidence.md) → [GitNexus로 호출자와 변경 영향 구분](../content/concepts/gitnexus-impact.md) | [그래프와 방향 간선](../content/concepts/graph.md) |
+| 에이전트가 바꾼 화면을 어떤 순서로 확인할까요? | [OpenCode의 계획과 구현 역할](../content/concepts/opencode-plan.md) → [agent-browser의 화면 스냅샷과 요소 참조](../content/concepts/agent-browser-ref.md) → [Chrome DevTools MCP로 느린 동작 구분하기](../content/concepts/devtools-mcp-trace.md) | [모델 컨텍스트 프로토콜](../content/concepts/model-context-protocol.md) |
+| Python 실습을 다른 컴퓨터에서 다시 실행하려면 무엇을 맞춰야 할까요? | [uv의 의존성 잠금 파일](../content/concepts/uv-lockfile.md) → [uv sync와 uv run의 설치 범위](../content/concepts/uv-environment-sync.md) → [uvx의 독립 실행 환경](../content/concepts/uvx-tool.md) | [파이썬 모듈](../content/concepts/py-module.md) |
 
 ## 인프라·운영 · 86편
 
@@ -343,7 +350,7 @@
 | Kubernetes에서 서비스의 실제 목적지와 외부 요청의 진입 경로는 어디서 확인할까? | [서비스의 엔드포인트슬라이스](../content/concepts/kubernetes-endpoint-slice.md) → [클러스터 IP 없는 서비스](../content/concepts/kubernetes-headless-service.md) → [Kubernetes 인그레스](../content/concepts/kubernetes-ingress.md) |  |
 | 감시 지표가 기준을 넘을 때 어떤 경보를 언제 묶어서 알릴까? | [Prometheus 경보 지속 조건](../content/concepts/prometheus-alert-duration.md) → [Alertmanager 알림 묶기](../content/concepts/alertmanager-grouping.md) → [Alertmanager 알림 억제와 일시 중지](../content/concepts/alertmanager-inhibition.md) |  |
 
-## 인공지능·LLM · 124편
+## 인공지능·LLM · 136편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
@@ -388,6 +395,10 @@
 | 드문 양성을 찾는 분류기의 판정 결과와 정렬 능력을 어떻게 구분해 평가할까요? | [정밀도와 재현율을 결합하는 F1 점수](../content/concepts/f1-score.md) → [균형 정확도](../content/concepts/balanced-accuracy.md) → [ROC 곡선 아래 면적](../content/concepts/roc-auc.md) → [양성 순위를 평가하는 평균 정밀도](../content/concepts/average-precision.md) | [조화평균](../content/concepts/harmonic-mean.md) |
 | 예측 확률의 확신과 실제 발생 빈도가 맞는지 어떻게 평가할까요? | [이진 로그 손실](../content/concepts/binary-log-loss.md) → [이진 브라이어 점수](../content/concepts/binary-brier-score.md) → [예측 확률의 보정 곡선](../content/concepts/calibration-curve.md) |  |
 | 입력의 차원을 줄이거나 예측에 기여하는 열을 조사할 때 무엇을 확인할까요? | [주성분 분석](../content/concepts/principal-component-analysis.md) → [주성분의 설명 분산 비율](../content/concepts/explained-variance-ratio.md) → [열을 섞어 재는 특성 중요도](../content/concepts/permutation-importance.md) | [모분산](../content/concepts/population-variance.md) |
+| 모델 이름만 보고 입력 종류와 실행 규모를 판단해도 될까요? | [Gemma 4의 입력 형식 선택](../content/concepts/gemma4-inputs.md) → [DeepSeek V4의 전체·활성 매개변수](../content/concepts/deepseek-v4-active.md) → [Qwen4의 모델 이름과 구성별 매개변수](../content/concepts/qwen4-components.md) |  |
+| 같은 모델을 다시 실행했는데 응답 속도가 달라진 이유를 어떻게 찾을까요? | [Transformers 모델 버전 고정](../content/concepts/model-revision.md) → [llama.cpp의 입력 처리와 토큰 생성 측정](../content/concepts/llama-bench-stages.md) → [vLLM 첫 응답 시간과 출력 토큰 간격](../content/concepts/vllm-stream-latency.md) | [Git 커밋](../content/concepts/git-commit.md) |
+| 방문자 수를 예측할 때 어떤 정보를 쓰고 결과를 어떻게 점검할까요? | [TimesFM 3.0의 예측 길이와 다변량 입력](../content/concepts/timesfm-horizon.md) → [예측 시점에 알 수 있는 보조 변수](../content/concepts/timesfm-covariates.md) → [분위수 예측과 실제 포함률](../content/concepts/timesfm-quantiles.md) | [표본 분위수](../content/concepts/sample-quantile.md) |
+| 노트를 이어 읽을 때 연결 방향, 원문 위치, 유효 기간을 어떻게 남길까요? | [Obsidian과 JSON Canvas의 연결 방향](../content/concepts/json-canvas-edge.md) → [PageIndex의 목차 기반 문서 탐색](../content/concepts/pageindex-tree.md) → [Graphiti의 시간에 따라 바뀌는 관계](../content/concepts/graphiti-validity.md) | [그래프와 방향 간선](../content/concepts/graph.md) · [트리](../content/concepts/tree.md) |
 
 ## IT 전략·관리 · 33편
 
@@ -408,4 +419,4 @@
 
 [제137~140회 문항 색인](exam-topics.md)에서 주제를 고릅니다. 앱의 ‘답안 연습’에서 분야를 선택하고 연결된 개념과 기출을 고른 뒤 공식 문제지를 엽니다. 예를 들어 제140회 1교시 6번을 읽고, 코드가 일치하는 글과 표현이 달라도 뜻이 가까운 글을 함께 찾는 이유를 설명해 보세요. ‘핵심 내용 비교하기’에는 해당 글이 다루는 범위와 연습 예시가 나옵니다. 문제에서 더 요구하는 조건은 공식 문제지와 대조하세요.
 
-[자료 확장 계획](plans/content-expansion.md)에는 1,000편의 조사 범위와 [출처 검토](content-review.md)·[등록](content-workflow.md) 절차가 있습니다.
+[자료 확장 계획](plans/content-expansion.md)에는 1,030편의 조사 범위와 [출처 검토](content-review.md)·[등록](content-workflow.md) 절차가 있습니다.

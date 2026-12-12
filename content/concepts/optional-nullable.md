@@ -10,6 +10,8 @@
   ],
   "tags": [
     "Star 실습",
+    "스타 실습",
+    "colinhacks/zod",
     "Zod"
   ],
   "domains": [

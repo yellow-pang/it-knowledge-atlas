@@ -187,5 +187,14 @@
       "stacked-bar-chart",
       "matrix-heatmap"
     ]
+  },
+  {
+    "id": "n8n-data-flow",
+    "question": "여러 글을 한 번에 처리할 때 제목과 평가가 뒤섞이지 않게 하려면요?",
+    "conceptIds": [
+      "n8n-split-out",
+      "n8n-merge-fields",
+      "n8n-aggregate-items"
+    ]
   }
 ]

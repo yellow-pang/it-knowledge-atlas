@@ -196,3 +196,16 @@ AI가 분야별 원자료를 대조하고 새 원고를 작성했다. 다른 에
 | 웹·개발 도구·설계·관리 152편 | WebKit으로 양식·레이아웃·탐색 기록을 확인했다. 임시 Git 저장소, npm 버전 조건, Jest 예제 6개와 Playwright의 응답·새 창 처리도 검증했다. 설계 패턴과 스크럼은 문서 및 사례 대조가 중심이다. | [그리드 간격](../content/concepts/grid-gap.md)은 열 너비를 구한 뒤 반대로 바깥 여백까지 포함한 전체 너비를 계산하도록 바꿨다. [스프린트 목표](../content/concepts/sprint-goal.md)의 별칭이던 [스프린트 백로그](../content/concepts/sprint-backlog.md)를 별도 개념으로 구분했다. |
 
 [자격별 실습](plans/applied-learning.md)에서 기존 Star 프로젝트 다섯 개를 확장한 과제를 찾을 수 있다. 584편은 기존 교재의 빈 부분과 공식 문서, 공개 구현에서 가져온 학습 주제를 함께 다뤘다. 전체를 Star 목록에서 뽑거나 자격별 공식 출제 범위로 분류한 것은 아니다.
+
+## 2026-12-12 · 모델과 공개 프로젝트 30편
+
+[열 가지 질문과 프로젝트별 글](plans/applied-learning.md#모델과-도구로-연습하기)에 각 개념 파일을 연결했다. 각 글의 `sources`에 확인한 문서와 범위를 적었다. AI가 원고를 작성하고 공개 자료와 대조했으며 사람의 독립 검토 전까지 `needs_review`를 유지한다. 앱에서 자료를 읽는 동작과 외부 도구 자체의 실행은 구분한다.
+
+| 검토한 글 | 확인한 조건과 남은 한계 |
+| --- | --- |
+| 모델 카드·추론 6편 | [Qwen4](../content/concepts/qwen4-components.md)의 활성 3B는 35B에 포함한다. 별도 임베딩과 MTP를 더한 표기 합계는 57B다. [vLLM](../content/concepts/vllm-stream-latency.md)의 TPOT는 첫 출력을 제외해 분모가 출력 수보다 하나 작다. 실제 장비 성능은 재지 않았다. |
+| 시계열·지식 그래프 6편 | [TimesFM](../content/concepts/timesfm-horizon.md)의 미래 단계 수와 [분위수 구간](../content/concepts/timesfm-quantiles.md)을 구별했다. [JSON Canvas](../content/concepts/json-canvas-edge.md)의 연결 방향은 ID로 기록하며 선행의 의미는 실습에서 정한 규칙이다. |
+| 소프트웨어 공학 12편 | [Codex](../content/concepts/codex-agents-md.md)의 폴더별 탐색, [Claude Code](../content/concepts/claude-skill-invocation.md)의 스킬 호출 설정, [uv](../content/concepts/uv-environment-sync.md)의 기본 동기화 범위를 문서와 대조했다. [Graphify](../content/concepts/graphify-evidence.md)의 추론된 연결은 실제 호출 기록과 구분한다. |
+| 데이터 자동화·웹 개발 6편 | [n8n](../content/concepts/n8n-merge-fields.md)의 두 입력에 서로 다른 ID 필드명을 줘 위치 결합 시 덮어쓰지 않도록 했다. [지도 타일](../content/concepts/worker-tiles.md)은 경계 정렬 조건에서 여섯 장 중 오른쪽 한 칸 이동 시 두 장이 새로 필요하다. 예시 프레임 간격은 목표치다. |
+
+새 글에 연결된 모델과 프로젝트를 설치하거나 벤치마크하지 않았다. 기술 문서가 바뀌면 모델 카드와 도구 설정의 확인일, 적용 범위를 함께 갱신한다.

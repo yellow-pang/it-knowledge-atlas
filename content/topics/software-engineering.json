@@ -317,5 +317,41 @@
       "uml-component",
       "uml-deployment"
     ]
+  },
+  {
+    "id": "agent-instructions",
+    "question": "코딩 에이전트가 매번 읽을 규칙과 필요할 때 불러올 작업 절차를 어떻게 나눌까요?",
+    "conceptIds": [
+      "codex-agents-md",
+      "agent-skill-loading",
+      "claude-skill-invocation"
+    ]
+  },
+  {
+    "id": "change-evidence",
+    "question": "변경할 요구와 영향을 받을 코드를 어떤 근거로 연결할까요?",
+    "conceptIds": [
+      "openspec-change",
+      "graphify-evidence",
+      "gitnexus-impact"
+    ]
+  },
+  {
+    "id": "agent-browser-check",
+    "question": "에이전트가 바꾼 화면을 어떤 순서로 확인할까요?",
+    "conceptIds": [
+      "opencode-plan",
+      "agent-browser-ref",
+      "devtools-mcp-trace"
+    ]
+  },
+  {
+    "id": "uv-project",
+    "question": "Python 실습을 다른 컴퓨터에서 다시 실행하려면 무엇을 맞춰야 할까요?",
+    "conceptIds": [
+      "uv-lockfile",
+      "uv-environment-sync",
+      "uvx-tool"
+    ]
   }
 ]

@@ -243,5 +243,14 @@
       "image-picture",
       "image-lazy"
     ]
+  },
+  {
+    "id": "procedural-planet",
+    "question": "브라우저에서 큰 행성을 다시 만들고 부드럽게 탐색하려면 무엇을 나눠 처리할까요?",
+    "conceptIds": [
+      "procedural-seed",
+      "worker-tiles",
+      "webgpu-static-dynamic"
+    ]
   }
 ]

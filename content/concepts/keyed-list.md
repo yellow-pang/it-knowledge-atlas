@@ -9,6 +9,8 @@
   ],
   "tags": [
     "Star 실습",
+    "스타 실습",
+    "sveltejs/svelte",
     "Svelte"
   ],
   "domains": [
