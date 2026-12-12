@@ -39,6 +39,8 @@ function sendReview(id, conceptId, rating, options = { cookie: sessionCookie }) 
   return post('/api/reviews', { id, conceptId, rating }, options);
 }
 
+const get = path => fetch(new URL(path, appUrl), { headers: { Cookie: sessionCookie } });
+
 async function readPage(path) {
   const response = await fetch(new URL(path, appUrl), { headers: { Cookie: sessionCookie }, redirect: 'manual' });
   assert.equal(response.status, 200, path);
@@ -224,6 +226,19 @@ test('문항별 답안 저장, 개정 뒤 재전송, 이전 답안 열람이 복
   assert.deepEqual((await pool.query('SELECT task_snapshot FROM practice_attempt WHERE id=$1', [legacy.id])).rows, [
     { task_snapshot: null },
   ]);
+  const path = '/api/practice?concept=transaction';
+  assert.equal((await fetch(new URL(path, appUrl))).status, 401);
+  assert.deepEqual(await (await get(path)).json(), [{ id: 'recall', title: prompt.title }]);
+  const task = path + '&task=recall';
+  const attempts = await (await get(task)).json();
+  assert.equal(attempts.length, 4);
+  assert.ok(attempts.every(item => !('outline' in item) && !('body' in item)));
+  assert.equal(attempts.find(item => item.id === legacy.id).revision, null);
+  assert.equal(attempts.find(item => item.id === previous.id).revision, previous.taskRevision);
+  assert.equal((await (await get(task + '&id=' + legacy.id)).json()).outline, legacy.outline);
+  assert.equal((await get(task.replace('transaction', 'udp') + '&id=' + legacy.id)).status, 404);
+  assert.equal((await get(task.replace('recall', 'other') + '&id=' + legacy.id)).status, 404);
+  assert.ok(!(await readPage('/practice?concept=transaction')).includes(legacy.outline));
   assert.deepEqual(await reviewSnapshot(attempt.conceptId), before);
 });
 
@@ -265,4 +280,93 @@ test('노트 재전송·수정 충돌과 승인본 교체 후에도 가져온 �
   assert.equal((await file('approved?revision=1')).status, 409);
   assert.equal((await file('approved')).status, 400);
   assert.equal(await (await file('original')).text(), original.text);
+});
+
+test('최초 응답과 후속 조회는 화면에서 쓸 자료만 포함한다', async () => {
+  const unrelated = getConcepts().find(c => c.id === 'udp');
+  for (const path of ['/', '/path?concept=mvcc', '/concepts/mvcc', '/practice', '/notes']) {
+    const page = await readPage(path);
+    assert.ok(!page.includes(unrelated.definition), path);
+    assert.ok(!page.includes(unrelated.body.split('\n')[0]), path);
+  }
+  for (const path of ['/api/chapters?domain=network', '/api/catalog?list=all', '/api/reading?id=udp&view=connections']) {
+    assert.equal((await fetch(new URL(path, appUrl))).status, 401);
+    assert.match((await get(path)).headers.get('cache-control'), /no-store/);
+  }
+  assert.equal((await get('/api/chapters?domain=nonexistent')).status, 404);
+  assert.equal((await get('/api/catalog?list=all&offset=-1')).status, 400);
+  const practice = await readPage('/practice?concept=udp');
+  assert.ok(!practice.includes(unrelated.body.split('\n')[0]));
+  const chapter = await (await get('/api/chapters?domain=network')).json();
+  assert.ok(chapter.steps.some(step => step.id === 'udp'));
+  assert.ok(chapter.steps.every(step => !('body' in step) && !('recall' in step)));
+  const reading = await (await get('/api/reading?id=udp&view=connections')).json();
+  assert.equal(reading.body, unrelated.body);
+  assert.ok(reading.links.some(link => link.target.id === 'tcp'));
+  assert.ok(reading.links.every(link => !('body' in link.target)));
+  assert.ok(!('recall' in reading));
+  const first = await (await get('/api/catalog?list=all')).json();
+  const second = await (await get('/api/catalog?list=all&offset=20')).json();
+  assert.equal(first.total, getConcepts().length);
+  assert.equal(first.items.length, 20);
+  assert.equal(new Set([...first.items, ...second.items].map(item => item.id)).size, 40);
+});
+
+test('검색은 세션을 확인하고 페이지별 발췌와 근거만 반환한다', async () => {
+  const search = (query, offset = 0) => post('/api/search', { query, offset }, { cookie: sessionCookie });
+  assert.equal((await post('/api/search', { query: '검색', offset: 0 })).status, 401);
+  assert.equal((await search(' ', 0)).status, 400);
+  assert.equal((await search('검색', -1)).status, 400);
+  const result = await search('Read  Committed');
+  assert.equal(result.status, 200);
+  assert.match(result.headers.get('cache-control'), /no-store/);
+  const match = (await result.json()).items.find(({ concept }) => concept.id === 'isolation-level');
+  assert.ok(match.concept.examSources.length);
+  assert.ok(!('body' in match.concept) && !('recall' in match.concept));
+  assert.match(match.excerpt, /Read Committed/i);
+  const first = await (await search('다')).json();
+  assert.equal(first.items.length, 20);
+  assert.ok(first.total > first.items.length);
+  const second = await (await search('다', 20)).json();
+  assert.equal(new Set([...first.items, ...second.items].map(item => item.concept.id)).size, 40);
+});
+
+test('노트 목록은 최신순으로 본문 없이 20개씩 내려준다', async () => {
+  assert.equal((await fetch(new URL('/api/notes', appUrl))).status, 401);
+  assert.equal((await get('/api/notes?offset=-1')).status, 400);
+  await pool.query(`INSERT INTO study_note (id, draft, updated_at)
+    SELECT gen_random_uuid(), jsonb_build_object('title', '합성 노트 ' || n, 'body', '합성 본문'),
+      '2000-01-01'::date + n FROM generate_series(1, 21) n`);
+  const first = await (await get('/api/notes')).json();
+  const last = await (await get('/api/notes?offset=20')).json();
+  assert.equal(first.items.length, 20);
+  assert.ok(first.more && !last.more);
+  const items = [...first.items, ...last.items];
+  assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  assert.ok(items.every(item => !('draft' in item) && !('approval' in item) && !('body' in item)));
+  assert.equal(last.items.at(-1).title, '합성 노트 1');
+});
+
+test('오늘 복습은 교재 밖의 개념과 추천 한 편을 빼고 과거 평가 이력은 보존한다', async () => {
+  const ids = getConcepts().map(c => c.id).filter(id => !['transaction', 'isolation-level'].includes(id)).sort().slice(0, 23);
+  await pool.query(`INSERT INTO learning_state
+    SELECT id, now(), now(), '2000-01-01', 'test' FROM unnest($1::text[]) id`, [['absent', ...ids]]);
+  const first = await (await get('/api/catalog?list=due')).json();
+  const last = await (await get('/api/catalog?list=due&offset=20')).json();
+  assert.match(await readPage('/'), /오늘의 복습[\s\S]*?23/);
+  assert.equal(first.items.length, 20);
+  assert.deepEqual([...first.items, ...last.items].map(item => item.id), ids.slice(1));
+
+  await pool.query(`INSERT INTO review_event
+    SELECT gen_random_uuid(), 'archive-' || n, 'again', '2000-01-01 00:00+09'::timestamptz + n * interval '1 minute',
+      '2000-01-02', 'test' FROM generate_series(1, 21) n`);
+  // 같은 화면의 최근 8건과 구분해 선택한 날의 목록만 확인한다.
+  const day = async offset => {
+    const page = await readPage('/history?date=2000-01-01&offset=' + offset);
+    const section = page.match(/<section id="day"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section);
+    return section.match(/archive-\d+/g);
+  };
+  assert.deepEqual(await day(0), Array.from({ length: 20 }, (_, index) => 'archive-' + (21 - index)));
+  assert.deepEqual(await day(20), ['archive-1']);
 });
