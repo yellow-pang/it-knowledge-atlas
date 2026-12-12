@@ -86,5 +86,76 @@
       "test-driven-development",
       "end-to-end-testing"
     ]
+  },
+  {
+    "id": "search-source-and-history",
+    "question": "코드와 자료를 찾고 어느 변경에서 동작이 달라졌는지 어떻게 좁힐까?",
+    "conceptIds": [
+      "ripgrep",
+      "jq-json-filter",
+      "git-worktree",
+      "git-bisect"
+    ]
+  },
+  {
+    "id": "compare-code-checks",
+    "question": "서식과 규칙, 타입 검사는 각각 어떤 문제를 찾을까?",
+    "conceptIds": [
+      "prettier",
+      "eslint",
+      "typescript-no-emit"
+    ]
+  },
+  {
+    "id": "repeat-ci-workflow",
+    "question": "환경을 새로 준비하고 자동 검사를 어떤 순서로 실행할까?",
+    "conceptIds": [
+      "npm-ci",
+      "github-actions"
+    ]
+  },
+  {
+    "id": "test-dependencies",
+    "question": "가짜 함수와 시계로 확인할 수 있는 동작은 어디까지이며 언제 실제 DB가 필요할까?",
+    "conceptIds": [
+      "jest-mock-function",
+      "jest-fake-timers",
+      "testcontainers-database"
+    ]
+  },
+  {
+    "id": "browser-test-stability",
+    "question": "목록 순서와 응답 속도, 앞선 로그인 기록이 달라져도 같은 화면 동작을 시험하려면 어떻게 할까?",
+    "conceptIds": [
+      "playwright-locator",
+      "playwright-retrying-assertion",
+      "playwright-browser-context"
+    ]
+  },
+  {
+    "id": "performance-test-design",
+    "question": "응답이 느려질 때도 계획한 부하를 보냈는지, 시험을 통과했는지 어떻게 구분할까?",
+    "conceptIds": [
+      "k6-load-model",
+      "k6-checks-thresholds"
+    ]
+  },
+  {
+    "id": "uml-behavior-models",
+    "question": "같은 대출 업무를 이용자의 목표, 일의 순서, 한 권의 상태로 각각 어떻게 그릴까?",
+    "conceptIds": [
+      "uml-use-case",
+      "uml-activity",
+      "uml-state-machine"
+    ]
+  },
+  {
+    "id": "cost-of-change",
+    "question": "코드를 바꾸기 어렵다는 판단에 어떤 근거를 붙일 수 있을까?",
+    "conceptIds": [
+      "cyclomatic-complexity",
+      "code-smell",
+      "technical-debt"
+    ]
   }
 ]
