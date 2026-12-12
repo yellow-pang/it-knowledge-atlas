@@ -1,0 +1,230 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState, type FormEvent } from "react";
+import type { Concept } from "@/lib/concepts";
+import {
+  emptyPracticeAnswer, hasPracticeAnswer, improvementLimit, practiceChecks, practiceFields,
+  type PracticeAnswer, type PracticeAttempt, type PracticeCheck, type PracticeRequest, type PracticeTask,
+} from "@/lib/practice";
+import { AnswerText, PracticeHistory } from "./practice-history";
+
+export type PracticeReference = {
+  answer: string;
+  verification: Concept["verification"];
+  aiAssistance: string;
+  sources: Concept["sources"];
+};
+
+const verificationLabels = { draft: "초안", needs_review: "검토 필요", verified: "검증 완료" };
+
+function TaskPrompt({ task }: { task: PracticeTask }) {
+  return (
+    <div className="practice-prompt">
+      <h3>{task.title}</h3>
+      {task.kind === "recall" ? <p>{task.question}</p> : (
+        <>
+          <p>공식 기출문제 · {task.location}</p>
+          <p>원문은 공식 문제지에서 확인하세요. 아래 핵심 내용은 연결된 개념의 참고 설명이며 공식 해설이 아닙니다.</p>
+          <a className="practice-link" href={task.url} target="_blank" rel="noreferrer">공식 문제지 열기 ↗</a>
+          <details>
+            <summary>출처 확인 기록</summary>
+            <p>확인일 {task.checked} · {task.review}</p>
+          </details>
+        </>
+      )}
+    </div>
+  );
+}
+
+function CompareReference({ answer, reference, conceptId }: {
+  answer: PracticeAnswer;
+  reference: PracticeReference;
+  conceptId: string;
+}) {
+  return (
+    <div className="practice-columns">
+      <div>
+        <h4>내 답안</h4>
+        {hasPracticeAnswer(answer) ? <AnswerText answer={answer} /> : <p>떠올린 내용과 개념 원본을 비교해 보세요.</p>}
+      </div>
+      <div>
+        <h4>개념 원본의 핵심 내용</h4>
+        <p>{reference.answer}</p>
+        <Link className="practice-link" href={`/concepts/${conceptId}#principles`} target="_blank" rel="noreferrer">
+          개념의 원리와 사례 보기 (새 탭)
+        </Link>
+        <details>
+          <summary>출처와 검토 상태</summary>
+          <p>{verificationLabels[reference.verification]} · AI 작성 보조 {reference.aiAssistance}</p>
+          <ul>
+            {reference.sources.map(({ url, title, scope, checked }) => (
+              <li key={url}>
+                <a className="practice-link" href={url} target="_blank" rel="noreferrer">{title} ↗</a>
+                <p>{scope} · 확인 {checked}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </div>
+  );
+}
+
+export function PracticeEditor({
+  conceptId, task, reference, revealed, onReveal, initialAttempts,
+}: {
+  conceptId: string;
+  task: PracticeTask;
+  reference: PracticeReference;
+  revealed: boolean;
+  onReveal: (show: boolean) => void;
+  initialAttempts: PracticeAttempt[] | null;
+}) {
+  const [answer, setAnswer] = useState(emptyPracticeAnswer);
+  const [savedAttempts, setSavedAttempts] = useState<PracticeAttempt[]>([]);
+  const [saved, setSaved] = useState(false);
+  const [retry, setRetry] = useState<PracticeRequest | null>(null);
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState("");
+  const busy = useRef(false);
+  const firstInput = useRef<HTMLTextAreaElement>(null);
+  const comparisonId = `practice-comparison-${task.id}`;
+  const attempts = [
+    ...savedAttempts,
+    ...(initialAttempts ?? []).filter(({ id }) => !savedAttempts.some((attempt) => attempt.id === id)),
+  ].sort((left, right) => right.submittedAt.localeCompare(left.submittedAt) || right.id.localeCompare(left.id));
+
+  function toggleCheck(check: PracticeCheck) {
+    setAnswer((previous) => ({
+      ...previous,
+      checks: previous.checks.includes(check)
+        ? previous.checks.filter((item) => item !== check)
+        : [...previous.checks, check],
+    }));
+  }
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current || saved || !revealed || !hasPracticeAnswer(answer)) return;
+    busy.current = true;
+    setPending(true);
+    setMessage("");
+
+    try {
+      const attempt = retry ?? { ...answer, id: crypto.randomUUID(), conceptId, taskId: task.id };
+      setRetry(attempt);
+      const response = await fetch("/api/practice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(attempt),
+      });
+
+      if (response.status === 401) {
+        setMessage("세션이 만료되었습니다. 새 탭에서 로그인한 뒤 같은 답안을 다시 저장해 주세요.");
+        return;
+      }
+
+      const result: unknown = await response.json();
+      if ([400, 403, 404, 409].includes(response.status)) {
+        setRetry(null);
+        setMessage(
+          result && typeof result === "object" && "error" in result && typeof result.error === "string"
+            ? result.error : "요청을 확인해 주세요.",
+        );
+        return;
+      }
+      if (!response.ok || !result || typeof result !== "object" ||
+          !("submittedAt" in result) || typeof result.submittedAt !== "string") {
+        throw new Error("저장 결과 확인 실패");
+      }
+
+      const savedAttempt = { ...attempt, submittedAt: result.submittedAt };
+      setSavedAttempts((previous) => [savedAttempt, ...previous]);
+      setSaved(true);
+      setRetry(null);
+      setMessage("답안 시도를 저장했습니다.");
+    } catch {
+      setMessage("저장 여부를 확인하지 못했습니다. 연결을 확인하고 같은 답안을 다시 저장해 주세요.");
+    } finally {
+      busy.current = false;
+      setPending(false);
+    }
+  }
+
+  function startAgain() {
+    setAnswer(emptyPracticeAnswer);
+    setSaved(false);
+    setMessage("");
+    onReveal(false);
+    requestAnimationFrame(() => firstInput.current?.focus());
+  }
+
+  return (
+    <section className="practice-editor" aria-label={task.title}>
+      <TaskPrompt task={task} />
+      <form onSubmit={save}>
+        <p className="practice-instruction">먼저 내 말로 설명해 보세요. 떠올리기만 했다면 입력 없이 핵심 내용을 열 수 있습니다.</p>
+        <fieldset className="practice-fields" disabled={saved || pending || Boolean(retry)}>
+          <legend>내 답안 작성</legend>
+          <p>답안은 비교 단계에서 직접 저장합니다. 저장 전에 페이지를 떠나면 작성한 내용이 사라집니다.</p>
+          {practiceFields.map(({ key, label, maxLength, rows }, index) => (
+            <label key={key}>{label}
+              <textarea
+                ref={index === 0 ? firstInput : undefined}
+                name={key}
+                rows={rows}
+                maxLength={maxLength}
+                value={answer[key]}
+                onChange={(event) => setAnswer({ ...answer, [key]: event.target.value })}
+              />
+            </label>
+          ))}
+        </fieldset>
+        <button
+          type="button"
+          className="practice-button"
+          aria-expanded={revealed}
+          aria-controls={comparisonId}
+          onClick={() => onReveal(!revealed)}
+        >{revealed ? "핵심 내용 접기" : "떠올린 뒤 핵심 내용 비교하기"}</button>
+        <div id={comparisonId} hidden={!revealed}>
+          {revealed && (
+            <section className="practice-comparison">
+              <h3>내 답안과 원본 비교</h3>
+              <CompareReference answer={answer} reference={reference} conceptId={conceptId} />
+              <fieldset className="practice-fields practice-checks" disabled={saved || pending || Boolean(retry)}>
+                <legend>직접 점검</legend>
+                {practiceChecks.map(({ key, label, prompt }) => (
+                  <label key={key} className="practice-check">
+                    <input type="checkbox" checked={answer.checks.includes(key)} onChange={() => toggleCheck(key)} />
+                    <span><strong>{label}</strong> {prompt}</span>
+                  </label>
+                ))}
+                <label>다음 시도의 개선점
+                  <textarea
+                    rows={3}
+                    maxLength={improvementLimit}
+                    value={answer.improvement}
+                    onChange={(event) => setAnswer({ ...answer, improvement: event.target.value })}
+                  />
+                </label>
+              </fieldset>
+              <div className="practice-save">
+                {saved ? (
+                  <button type="button" className="practice-button" onClick={startAgain}>새 시도 시작</button>
+                ) : (
+                  <button type="submit" className="practice-button" disabled={pending || !hasPracticeAnswer(answer)}>
+                    {retry ? "같은 답안 다시 저장" : "답안 저장"}
+                  </button>
+                )}
+                <p role="status">{pending ? "답안을 저장하는 중입니다…" : message}</p>
+              </div>
+            </section>
+          )}
+        </div>
+      </form>
+      {revealed && <PracticeHistory attempts={attempts} loadFailed={initialAttempts === null} />}
+    </section>
+  );
+}
