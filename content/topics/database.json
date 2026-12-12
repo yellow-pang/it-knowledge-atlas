@@ -9,6 +9,15 @@
     ]
   },
   {
+    "id": "model-identity",
+    "question": "회원 한 명과 수강 신청 한 건을 무엇으로 구별할까?",
+    "conceptIds": [
+      "data-entity",
+      "entity-attribute",
+      "candidate-key"
+    ]
+  },
+  {
     "id": "selecting-rows",
     "question": "가장 싼 책이 여러 권이면 어떤 한 권을 고를까?",
     "conceptIds": [
@@ -23,6 +32,15 @@
       "sql-changes",
       "sql-null",
       "check-constraint"
+    ]
+  },
+  {
+    "id": "relational-cardinality",
+    "question": "여러 강좌를 신청할 수 있게 하면서 같은 강좌의 중복 신청은 어떻게 막을까?",
+    "conceptIds": [
+      "relationship-cardinality",
+      "junction-table",
+      "unique-constraint"
     ]
   },
   {
@@ -50,12 +68,30 @@
     ]
   },
   {
+    "id": "safe-data-changes",
+    "question": "참조한 행을 지우거나 작업을 되돌리거나 다시 보낼 때 어떤 기록이 남을까?",
+    "conceptIds": [
+      "foreign-key-actions",
+      "savepoint",
+      "postgres-upsert"
+    ]
+  },
+  {
     "id": "concurrent-updates",
     "question": "같은 재고를 두 번 읽을 때 다른 주문의 변경은 언제 보일까?",
     "conceptIds": [
       "locking",
       "mvcc",
       "isolation-level"
+    ]
+  },
+  {
+    "id": "replay-and-restore",
+    "question": "서버가 갑자기 멈췄을 때와 실수로 삭제를 확정했을 때 어떻게 복구할까?",
+    "conceptIds": [
+      "write-ahead-log",
+      "database-checkpoint",
+      "point-in-time-recovery"
     ]
   },
   {
