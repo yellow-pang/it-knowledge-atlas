@@ -39,6 +39,18 @@
 | [Node.js · 스트림 테스트](https://github.com/nodejs/node/blob/main/test/parallel/test-stream-pipeline.js)에서 읽기·쓰기 연결과 완료 처리 | [문자 복원](../../content/concepts/stream-decoding.md) → [배압](../../content/concepts/stream-backpressure.md) → [파이프라인](../../content/concepts/stream-pipeline.md) | 한글 한 글자를 두 조각으로 나눠 보내고, 쓰기가 느리거나 중간 변환이 실패할 때 완료를 판단한다. |
 | [Svelte · 목록 구현](https://github.com/sveltejs/svelte/blob/main/packages/svelte/src/internal/client/dom/blocks/each.js)에서 항목을 키로 찾는 부분 | [반응형 상태](../../content/concepts/reactive-state.md) → [파생 값](../../content/concepts/derived-state.md) → [목록 키](../../content/concepts/keyed-list.md) | 두 번째 행에서 입력하다 첫 행을 삭제한다. 남는 행의 ID와 입력값, 합계를 함께 확인한다. |
 
+### 같은 프로젝트로 한 단계 더 연습하기
+
+위 예제에서 입력 한 가지를 바꾸고 결과를 먼저 예측한다. 이번에 추가한 글 중 틀린 이유를 설명하는 데 필요한 글을 이어 읽는다.
+
+| 프로젝트 | 바꿀 조건 | 확인할 결과 |
+| --- | --- | --- |
+| FastAPI | 정상 응답과 404 응답을 브라우저에서 각각 받는다. | [응답 상태](../../content/concepts/fetch-status.md)와 [JSON 해석](../../content/concepts/fetch-json.md) 중 어디에서 실패를 구분할지 설명한다. |
+| Zod | 허용된 필드에 없는 내부 항목이 응답에 섞이게 한다. | [부분 일치](../../content/concepts/jest-partial.md)만 검사할 때 통과하는 사례를 만들고 실제 키 목록과 비교한다. |
+| Protobuf | 점수가 0인 경우와 필드가 빠진 경우를 화면에 표시한다. | [값의 존재](../../content/concepts/protobuf-presence.md)를 구별할 수 있는 설정에서 두 경우를 먼저 구분한 뒤 [널 병합](../../content/concepts/js-nullish.md)으로 빈 값에만 안내를 붙인다. |
+| Node.js | 입력 파일이 비어 있는 경우와 중간 단계가 실패하는 경우를 따로 만든다. | [프로미스의 결과](../../content/concepts/js-promise.md)를 기다리고 [비동기 테스트](../../content/concepts/jest-asynchronous.md)가 거절을 놓치지 않는지 확인한다. |
+| Svelte | 행을 한 개 추가한 뒤 그 행의 버튼 안에 있는 그림을 누른다. | [이벤트 대상](../../content/concepts/event-target.md)과 [위임](../../content/concepts/event-delegation.md)을 이용해 행 번호를 찾고 목록 순서가 바뀌어도 같은 항목을 가리키는지 확인한다. |
+
 ## 분야를 연결하는 일주일 실습
 
 가상의 수강 신청 서비스를 만든다. 하루에 첫 번째 글을 읽고 답을 말해 본다. 시간이 남으면 화살표 뒤의 글과 연결한다. 매일 전날에 정한 규칙을 한 가지씩 바꿔 결과를 비교한다.
