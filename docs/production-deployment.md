@@ -17,18 +17,54 @@ DB 최초 생성 후 환경 파일만 바꿔서는 DB 비밀번호가 바뀌지 
 
 ## 백업과 복원
 
-볼륨은 백업이 아니다. 백업 주기와 허용 손실량을 정하고 암호화된 Mac 외부 저장소에도 보관한다. 아래 예시는 접근 제한된 디렉터리에 덤프를 저장한다. 파일에는 개인 기록이 포함된다. 대상 DB와 출력 위치를 확인하고 기존 백업을 덮어쓰지 않는다.
+[#10](https://github.com/yellow-pang/it-knowledge-atlas/issues/10)의 **운영 정책은 미확정**이다. 하루 1회와 스키마 변경 직전 백업, 30일 보관, 허용 손실 24시간을 제안한다. 1회만 실패해도 목표를 넘길 수 있어 마지막으로 복원 가능한 외부 사본의 기준 시각을 확인한다. 이 절차는 실행이나 알림, 만료된 사본의 삭제를 자동화하지 않는다.
+
+### 개발용 복원 연습
+
+개발 체크아웃에서 Node.js 22.12 이상(권장 24), 로컬 Unix 소켓을 사용하는 Docker 컨텍스트와 `postgres:16.11-alpine` 이미지를 준비한다. `npm ci` 후 [검증 스크립트](../scripts/verify-dev-backup.mjs)를 `node scripts/verify-dev-backup.mjs`로 실행한다. 별도 빌드나 운영 환경 파일은 필요 없다.
+
+5-B에서는 같은 테스트 인스턴스의 다른 DB에 복원한 이력 건수만 확인했다. 이번 연습은 일회용 PostgreSQL 16 인스턴스 두 개와 별도 볼륨을 사용한다. 다음 세 검사를 모두 통과하고 임시 자원 정리까지 성공해야 한다.
+
+1. 복원한 모의 복습 이력 2건, 학습 상태 1건과 마이그레이션 이력이 원본과 같다.
+2. 잘린 덤프의 복원은 롤백되고 이미 있는 DB에 다시 복원하려는 시도는 거부된다. 정상 복원본은 유지된다.
+3. 환경 파일 없는 임시 폴더에서 개발 모드 앱으로 로그인한다. 홈의 복습 예정일과 학습 시작 1개 표시가 맞고 조회 전후 원본과 복원본의 학습 기록이 그대로다.
+
+### 운영 백업과 외부 보관
+
+운영 체크아웃에서 대상 프로젝트와 DB를 확인한다. [pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html)는 한 DB의 일관된 사본을 만들며 전역 역할은 포함하지 않는다. 아래 명령은 **암호화 전** 덤프만 만든다. 접근이 제한된 암호화 디스크에 두고 비밀번호·접속 문자열·덤프·개인 기록은 저장소, 이슈, 로그에 남기지 않는다.
 
 ```sh
-umask 077
-mkdir -p "$HOME/atlas-backups"
-chmod 700 "$HOME/atlas-backups"
-( set -C; docker compose --env-file .env.production -f compose.production.yaml exec -T db pg_dump -U atlas_owner -d atlas_prod -Fc > "$HOME/atlas-backups/atlas-$(date +%Y%m%d-%H%M%S).dump" )
+(
+  set -eC
+  umask 077
+  mkdir -p "$HOME/atlas-backups"
+  chmod 700 "$HOME/atlas-backups"
+  directory=$(mktemp -d "$HOME/atlas-backups/atlas-$(date +%Y%m%d-%H%M%S)-XXXXXX")
+  dump="$directory/atlas.partial"
+  docker compose --env-file .env.production -f compose.production.yaml exec -T db pg_dump -U atlas_owner -d atlas_prod -Fc > "$dump"
+  test -s "$dump"
+  docker compose --env-file .env.production -f compose.production.yaml exec -T db pg_restore --list < "$dump" > /dev/null
+  mv "$dump" "$directory/atlas.dump"
+)
 ```
 
-명령 성공 여부와 파일 크기를 확인하고 실패한 덤프는 백업으로 취급하지 않는다. PostgreSQL 버전·배포 커밋과 콘텐츠 리비전을 별도 기록한다. `pg_dump`는 전역 역할을 포함하지 않는다. 복원은 별도의 빈 PostgreSQL 16 DB와 볼륨에서 `pg_restore --no-owner --no-privileges -U <복원계정> -d <격리DB> <백업파일>`로 수행하고 마이그레이션, 최근 복습 이력 및 앱 조회를 확인한다. 역할·권한은 별도로 재구성한다. 운영 DB에 덮어쓰지 않는다. 운영 DB에는 이미 개인 기록이 있으나 Mac 외부 보관과 실제 격리 복원은 미확인이다. 데이터 보존을 위해 5-D에서 우선 확인한다.
+1. 종료 코드와 경고를 확인한다. 실패한 `.partial` 파일은 사용하지 않는다. 파일 크기와 목록 확인만으로 복원 성공을 판정하지 않는다. 백업 시각, PostgreSQL 버전, 배포 커밋과 콘텐츠 리비전을 비공개 점검표에 남긴다.
+2. 덤프를 암호화해 본인만 접근하는 Mac 외부 저장소에 복사한다. 복구 키는 사본과 분리해 Mac을 잃어도 꺼낼 수 있게 보관한다. 외부에서 다시 받은 암호문의 체크섬을 전송 전 값과 대조한다.
+3. 덤프·암호화·전송·복원 중 실패하면 실패한 파일을 정상본에서 제외한다. 마지막 정상본을 유지하고 실패 단계와 손실 가능 시간을 알린다. 용량·권한·연결·키 접근을 확인한 뒤 새 이름으로 재시도한다. 정상본을 확보하기 전에는 스키마 변경을 보류한다.
 
-5-B에서는 테스트 덤프를 같은 테스트 인스턴스의 별도 빈 DB에 복원해 복습 이력 건수를 확인했다. 운영 백업의 별도 볼륨·인스턴스 복원, 복원된 앱 연결과 Mac 외부 보관은 미검증이다.
+### 외부 사본으로 격리 복원
+
+1. 운영과 분리된 PostgreSQL 16 인스턴스에 새 볼륨과 빈 DB, 전용 복원 계정을 준비한다. 운영 DB를 덮어쓰지 않는다. 신뢰할 수 있는 외부 사본을 격리 환경에서만 복호화하고 복원 대상 호스트·포트·DB를 재확인한다.
+2. [pg_restore](https://www.postgresql.org/docs/16/app-pgrestore.html)로 한 트랜잭션에서 복원한다. 아래 변수는 모두 격리 환경의 값으로 지정한다.
+
+   ```sh
+   pg_restore --single-transaction --no-owner --no-privileges \
+     -h "${RESTORE_HOST:?}" -p "${RESTORE_PORT:?}" -U "${RESTORE_USER:?}" \
+     -d "${RESTORE_DB:?}" "${RESTORE_DUMP:?}"
+   ```
+
+3. 백업 시점의 마이그레이션과 [앱 권한](../scripts/deploy/migrate.mjs)을 대조해 격리용 앱 역할에 필요한 권한만 부여한다. 운영 마이그레이션 명령을 그대로 실행하지 않는다. 별도 자격 증명과 같은 코드·콘텐츠 리비전으로 외부에 공개하지 않은 앱을 격리 DB에만 연결한다.
+4. 최근 복습 이력과 학습 상태·다음 예정일을 대조하고 앱에서 로그인 후 오늘의 복습과 학습 현황이 일치하는지 확인한다. [점검표](deployment-checklist.md)에 확인일, 외부 사본 접근·복호화·복원·조회별 성공/실패/미검증, 재시도 결과만 기록한다. **운영 백업, 외부 보관과 격리 복원은 미검증이다.**
 
 ## 5-C-2 배포와 검증 결과
 
