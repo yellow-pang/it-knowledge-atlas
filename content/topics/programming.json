@@ -1,0 +1,38 @@
+[
+  {
+    "id": "reading-python-values",
+    "question": "숫자를 입력하고 대입하면 이름마다 어떤 값과 자료형이 남을까?",
+    "conceptIds": [
+      "variable-assignment",
+      "data-type-conversion",
+      "floor-division-modulo"
+    ]
+  },
+  {
+    "id": "trace-control-flow",
+    "question": "조건을 검사하는 순서와 반복 범위에 따라 어느 문장이 몇 번 실행될까?",
+    "conceptIds": [
+      "short-circuit-evaluation",
+      "conditional-branch",
+      "for-loop-range"
+    ]
+  },
+  {
+    "id": "follow-function-calls",
+    "question": "함수를 호출하거나 목록을 복사한 뒤 원래 값은 어떻게 달라질까?",
+    "conceptIds": [
+      "function-parameters-return",
+      "local-variable-scope",
+      "list-aliasing-copy"
+    ]
+  },
+  {
+    "id": "object-dispatch",
+    "question": "같은 메서드를 호출해도 객체에 따라 결과가 다른 이유는 무엇일까?",
+    "conceptIds": [
+      "class-instance",
+      "method-overriding",
+      "polymorphism"
+    ]
+  }
+]
