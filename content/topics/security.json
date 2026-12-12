@@ -68,5 +68,113 @@
       "log-redaction",
       "log-retention"
     ]
+  },
+  {
+    "id": "cybersecurity-framework-use",
+    "question": "보안 활동의 범위와 개선 목표를 조직 안에서 어떻게 설명할까?",
+    "conceptIds": [
+      "nist-csf-functions",
+      "nist-csf-profile",
+      "nist-csf-tiers"
+    ]
+  },
+  {
+    "id": "security-risk-decisions",
+    "question": "보호할 자산의 우선순위를 정하고 남는 위험과 예외를 어떻게 다룰까?",
+    "conceptIds": [
+      "security-asset-priority",
+      "security-risk-response",
+      "security-policy-exception"
+    ]
+  },
+  {
+    "id": "supplier-security-lifecycle",
+    "question": "외부 서비스를 도입하고 사용한 뒤 종료할 때 어떤 보안 책임이 남을까?",
+    "conceptIds": [
+      "supplier-security-criticality",
+      "supplier-security-requirements",
+      "supplier-offboarding"
+    ]
+  },
+  {
+    "id": "incident-management-decisions",
+    "question": "이상 징후를 사고로 판단하고 대응 순서와 복구 완료를 어떻게 정할까?",
+    "conceptIds": [
+      "security-incident-declaration",
+      "incident-triage",
+      "incident-recovery-verification"
+    ]
+  },
+  {
+    "id": "continuity-preparation",
+    "question": "업무 중단의 영향을 평가하고 복구 계획을 어떻게 연습할까?",
+    "conceptIds": [
+      "business-impact-analysis",
+      "maximum-tolerable-downtime",
+      "contingency-exercises"
+    ]
+  },
+  {
+    "id": "security-account-controls",
+    "question": "계정의 필요성이 달라지거나 여러 사람이 같은 일을 할 때 권한을 어떻게 관리할까?",
+    "conceptIds": [
+      "security-account-lifecycle",
+      "temporary-emergency-account",
+      "shared-account-accountability"
+    ]
+  },
+  {
+    "id": "security-configuration-controls",
+    "question": "운영 설정을 변경할 때 어떤 기준과 권한, 영향 평가가 필요할까?",
+    "conceptIds": [
+      "security-baseline-configuration",
+      "security-change-impact",
+      "security-change-access"
+    ]
+  },
+  {
+    "id": "privacy-engineering-objectives",
+    "question": "개인정보를 다루는 서비스에서 이용자의 예측과 선택, 불필요한 연결을 어떻게 고려할까?",
+    "conceptIds": [
+      "privacy-predictability",
+      "privacy-manageability",
+      "privacy-disassociability"
+    ]
+  },
+  {
+    "id": "software-release-assurance",
+    "question": "배포한 소프트웨어의 구성과 출처, 기본 설정에 어떤 근거를 남길까?",
+    "conceptIds": [
+      "software-bill-materials",
+      "release-integrity-evidence",
+      "software-secure-defaults"
+    ]
+  },
+  {
+    "id": "authenticated-message-properties",
+    "question": "통신 자료의 변조 여부와 기밀성을 구분하고 반복되는 메시지를 어떻게 다룰까?",
+    "conceptIds": [
+      "hmac-authentication",
+      "authenticated-encryption",
+      "aead-nonce"
+    ]
+  },
+  {
+    "id": "encryption-key-lifecycle",
+    "question": "오랫동안 보관할 암호문의 키를 어떻게 분리하고 교체하며 복구할까?",
+    "conceptIds": [
+      "envelope-encryption",
+      "encryption-key-rotation",
+      "encryption-key-recovery"
+    ]
+  },
+  {
+    "id": "certificate-validation-scope",
+    "question": "인증서의 발급 경로와 시간, 허용 목적은 각각 어떻게 판단할까?",
+    "conceptIds": [
+      "certificate-trust-anchor",
+      "certificate-validity-window",
+      "certificate-key-purpose"
+    ]
   }
 ]
