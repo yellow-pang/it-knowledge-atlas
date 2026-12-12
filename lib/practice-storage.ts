@@ -1,6 +1,6 @@
 import "server-only";
 import { getDb } from "@/lib/db";
-import { practiceFields, type PracticeAttempt, type PracticeCheck, type PracticeRequest } from "@/lib/practice";
+import { practiceFields, type PracticeAttempt, type PracticeCheck, type PracticeRequest, type PracticeTaskSnapshot } from "@/lib/practice";
 
 type AttemptRow = {
   id: string;
@@ -12,13 +12,17 @@ type AttemptRow = {
   improvement: string;
   checks: PracticeCheck[];
   submitted_at: Date;
+  task_snapshot: PracticeTaskSnapshot | null;
 };
 
-const attemptColumns = "id, concept_id, task_id, outline, keywords, body, improvement, checks, submitted_at";
+const attemptColumns = "id, concept_id, task_id, outline, keywords, body, improvement, checks, submitted_at, task_snapshot";
 
 function toAttempt(row: AttemptRow): PracticeAttempt {
-  const { id, concept_id, task_id, outline, keywords, body, improvement, checks, submitted_at } = row;
-  return { id, conceptId: concept_id, taskId: task_id, outline, keywords, body, improvement, checks, submittedAt: submitted_at.toISOString() };
+  const { id, concept_id, task_id, outline, keywords, body, improvement, checks, submitted_at, task_snapshot } = row;
+  return {
+    id, conceptId: concept_id, taskId: task_id, outline, keywords, body, improvement, checks,
+    submittedAt: submitted_at.toISOString(), taskSnapshot: task_snapshot,
+  };
 }
 
 export async function listPracticeAttempts(conceptId: string): Promise<PracticeAttempt[]> {
@@ -40,26 +44,31 @@ async function findPracticeAttempt(id: string) {
 function matchStoredRequest(row: AttemptRow, attempt: PracticeRequest) {
   const sameAnswer = practiceFields.every(({ key }) => row[key] === attempt[key]);
   const sameChecks = row.checks.length === attempt.checks.length && row.checks.every((check) => attempt.checks.includes(check));
-  if (row.concept_id !== attempt.conceptId || row.task_id !== attempt.taskId || row.improvement !== attempt.improvement || !sameAnswer || !sameChecks) {
+  const sameTask = row.concept_id === attempt.conceptId && row.task_id === attempt.taskId &&
+    row.task_snapshot?.revision === attempt.taskRevision;
+  if (!sameTask || !sameAnswer || !sameChecks || row.improvement !== attempt.improvement) {
     return { status: "conflict" } as const;
   }
   return { status: "saved", submittedAt: row.submitted_at.toISOString() } as const;
 }
 
-export async function savePracticeAttempt(attempt: PracticeRequest, taskExists: boolean) {
-  if (!taskExists) {
-    // A committed request can still be retried after its task is removed from the content.
+export async function savePracticeAttempt(attempt: PracticeRequest, currentTask: PracticeTaskSnapshot | undefined) {
+  if (!currentTask || (attempt.taskRevision && attempt.taskRevision !== currentTask.revision)) {
+    // A committed request can still be retried after its task changes or is removed.
     const previous = await findPracticeAttempt(attempt.id);
-    return previous ? matchStoredRequest(previous, attempt) : { status: "missing" } as const;
+    if (previous) return matchStoredRequest(previous, attempt);
+    return currentTask ? { status: "revised" } as const : { status: "missing" } as const;
   }
 
   const { id, conceptId, taskId, outline, keywords, body, improvement, checks } = attempt;
+  // Legacy requests cannot establish which prompt the user saw.
+  const snapshot = attempt.taskRevision ? currentTask : null;
   const result = await getDb().query<{ submitted_at: Date }>(
-    `INSERT INTO practice_attempt (id, concept_id, task_id, outline, keywords, body, improvement, checks)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+    `INSERT INTO practice_attempt (id, concept_id, task_id, outline, keywords, body, improvement, checks, task_snapshot)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      ON CONFLICT (id) DO NOTHING
      RETURNING submitted_at`,
-    [id, conceptId, taskId, outline, keywords, body, improvement, checks],
+    [id, conceptId, taskId, outline, keywords, body, improvement, checks, snapshot],
   );
   if (result.rows[0]) return { status: "saved", submittedAt: result.rows[0].submitted_at.toISOString() } as const;
 

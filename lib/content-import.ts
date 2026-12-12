@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, openSync, closeSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { parseConcepts } from "./concepts.ts";
@@ -8,14 +9,27 @@ function markdownFiles(path: string): File[] {
   if (stat.isSymbolicLink()) throw new Error(`심볼릭 링크는 지원하지 않습니다: ${path}`);
   if (stat.isDirectory()) return readdirSync(path).sort().flatMap(name => markdownFiles(join(path, name)));
   if (!stat.isFile() || !path.toLowerCase().endsWith(".md")) return [];
-  return [{ name: path, text: readFileSync(path, "utf8") }];
+  const bytes = readFileSync(path);
+  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  return [{ name: path, text }];
 }
 function existingFiles(dir: string): File[] {
   return readdirSync(dir).filter(name => name.endsWith(".md")).sort().map(name => ({ name: join(dir, name), text: readFileSync(join(dir, name), "utf8") }));
 }
-export function planImport(source: string, dir: string) {
+export function checkApprovedFile(contents: string | Buffer, sha256: string) {
+  if (!/^[0-9a-f]{64}$/.test(sha256)) throw new Error("승인본의 SHA-256 값 64자리를 확인하세요.");
+  if (createHash("sha256").update(contents).digest("hex") !== sha256) {
+    throw new Error("승인한 Markdown과 내용이 다릅니다. 승인한 버전의 파일과 확인값을 다시 확인하세요.");
+  }
+}
+
+export function planImport(source: string, dir: string, expectedSha256?: string) {
   const incoming = markdownFiles(resolve(source));
   if (!incoming.length) throw new Error("가져올 Markdown 파일이 없습니다.");
+  if (expectedSha256 !== undefined) {
+    if (incoming.length !== 1 || !lstatSync(source).isFile()) throw new Error("승인본 대조는 Markdown 파일 하나만 지원합니다.");
+    checkApprovedFile(incoming[0].text, expectedSha256);
+  }
   const existing = existingFiles(dir);
   const current = parseConcepts(existing);
   const skipped: string[] = [];
@@ -41,13 +55,13 @@ export function planImport(source: string, dir: string) {
   }
   return { candidates, added, destinations, skipped, warnings };
 }
-export function applyImport(source: string, dir: string) {
+export function applyImport(source: string, dir: string, expectedSha256?: string) {
   // Lock cooperating imports, then re-read and revalidate immediately before writes.
   const lock = join(dir, ".content-import-lock");
   mkdirSync(lock);
   const created: string[] = [];
   try {
-    const plan = planImport(source, dir);
+    const plan = planImport(source, dir, expectedSha256);
     for (let i = 0; i < plan.candidates.length; i++) {
       const fd = openSync(plan.destinations[i], "wx");
       created.push(plan.destinations[i]);

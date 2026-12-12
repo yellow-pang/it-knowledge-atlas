@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes, scryptSync } from "node:crypto";
 import { once } from "node:events";
-import { cp, mkdtemp, rm, symlink } from "node:fs/promises";
+import { cp, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -89,6 +89,8 @@ function sql(db, name, statement) {
   ]), "검증용 SQL 실행 실패").toString().trim();
 }
 
+const noteId = "00000000-0000-4000-8000-000000000003";
+
 function seed(db) {
   sql(db, sourceDb, `
     BEGIN;
@@ -98,6 +100,20 @@ function seed(db) {
       ('00000000-0000-4000-8000-000000000002', 'transaction', 'hard', '2025-01-03T03:00:00Z', '${dueDate}', 'fixed-1-3-7-v1');
     INSERT INTO learning_state (concept_id, first_reviewed_at, last_reviewed_at, next_review_date, rule_version)
     VALUES ('transaction', '2025-01-01T03:00:00Z', '2025-01-03T03:00:00Z', '${dueDate}', 'fixed-1-3-7-v1');
+    INSERT INTO study_note_original (id, filename, markdown)
+    VALUES (repeat('a', 64), 'example.md', '가져온 전체 원문');
+    INSERT INTO study_note (id, draft, original_id, original_section, approval)
+    VALUES ('${noteId}', '{"title":"보존할 초안","body":"선택한 부분","conceptIds":["transaction"],
+      "domains":"database","sources":[],"conceptId":"example","definition":"","summary":"",
+      "recallQuestion":"","recallAnswer":"","aiAssistance":""}', repeat('a', 64), '부분',
+      '{"filename":"example.md","markdown":"승인 당시의 본문","approvedAt":"2025-01-02T00:00:00Z"}');
+    INSERT INTO study_note_operation (id, fingerprint, result)
+    VALUES (gen_random_uuid(), repeat('b', 64), jsonb_build_object('id', '${noteId}', 'revision', 1));
+    INSERT INTO practice_attempt (id, concept_id, task_id, outline, keywords, body, improvement, checks)
+    VALUES (gen_random_uuid(), 'transaction', 'recall', '복원한 목차', '', '', '', ARRAY['structure']);
+    INSERT INTO practice_attempt (id, concept_id, task_id, outline, keywords, body, improvement, checks, task_snapshot)
+    VALUES (gen_random_uuid(), 'transaction', 'recall', '개정 전 답안', '', '', '', '{}',
+      jsonb_build_object('kind', 'recall', 'title', '일반 회상 과제', 'question', '저장할 때 본 질문', 'revision', repeat('c', 64)));
     COMMIT;
   `);
 }
@@ -107,6 +123,10 @@ function snapshot(db, name) {
     SELECT jsonb_build_object(
       'events', (SELECT coalesce(jsonb_agg(r ORDER BY reviewed_at, id), '[]') FROM review_event r),
       'states', (SELECT coalesce(jsonb_agg(s ORDER BY concept_id), '[]') FROM learning_state s),
+      'notes', (SELECT jsonb_agg(n ORDER BY id) FROM study_note n),
+      'originals', (SELECT jsonb_agg(o ORDER BY id) FROM study_note_original o),
+      'operations', (SELECT jsonb_agg(op ORDER BY id) FROM study_note_operation op),
+      'attempts', (SELECT jsonb_agg(a ORDER BY id) FROM practice_attempt a),
       'migrations', (SELECT coalesce(jsonb_agg(m ORDER BY id), '[]') FROM pgmigrations m)
     );
   `));
@@ -153,7 +173,10 @@ async function verifyApp(db) {
     process.send(port);
   `;
   interrupt.signal.throwIfAborted();
-  app = spawn(process.execPath, ["--input-type=module", "--eval", server], {
+  // 동적 경로를 컴파일하는 Next.js의 자식 프로세스가 --eval 실행 인자를 물려받지 않게 한다.
+  const entry = join(appDirectory, "verify-server.mjs");
+  await writeFile(entry, server);
+  app = spawn(process.execPath, [entry], {
     cwd: appDirectory, env, detached: true, stdio: ["ignore", "ignore", "ignore", "ipc"],
   });
   const startupSignal = AbortSignal.any([interrupt.signal, AbortSignal.timeout(60_000)]);
@@ -181,6 +204,24 @@ async function verifyApp(db) {
   const cards = html.matchAll(/<a\b[^>]*href="\/practice\?concept=transaction"[^>]*>([\s\S]*?)<\/a>/g);
   assert.ok(Array.from(cards).some(([, card]) => card.includes(`복습 예정일: ${dueDate}`)), "트랜잭션 복습 예정일 표시 실패");
   assert.match(html, /학습 시작 1개/, "홈 학습 시작 1개 표시 실패");
+
+  for (const [path, expected] of [
+    [`/api/notes/${noteId}/original`, "가져온 전체 원문"],
+    [`/api/notes/${noteId}/approved?revision=1`, "승인 당시의 본문"],
+  ]) {
+    const file = await request(path, { headers: { Cookie: cookie } });
+    assert.equal(file.status, 200, "복원한 노트 파일 조회 실패");
+    assert.equal(await file.text(), expected, "원문과 승인본의 구분 실패");
+  }
+  const note = await request(`/notes?note=${noteId}`, { headers: { Cookie: cookie } });
+  assert.equal(note.status, 200);
+  assert.match(await note.text(), /선택한 부분/, "복원된 초안 표시 실패");
+  const practice = await request("/practice?concept=transaction", { headers: { Cookie: cookie } });
+  assert.equal(practice.status, 200);
+  const history = await practice.text();
+  assert.match(history, /복원한 목차/, "문항 버전 미상 답안 전달 실패");
+  assert.match(history, /저장할 때 본 질문/, "개정 전 문항 전달 실패");
+  assert.match(history, /개정 전 답안/, "개정 전 답안 전달 실패");
 }
 
 async function cleanup() {
@@ -226,7 +267,7 @@ async function verify() {
   const archive = success(pgCommand(source, "pg_dump", sourceDb, ["--format=custom"]), "개발 DB 덤프 생성 실패");
   restore(target, restoredDb, archive);
   assert.deepEqual(snapshot(target, restoredDb), original, "복원 기록이 원본과 다릅니다.");
-  console.log("복습 이력·학습 상태·마이그레이션 복원 확인");
+  console.log("복습 이력·학습 상태·노트·원문·저장 요청·답안·마이그레이션 복원 확인");
 
   // 목차는 읽히지만 복원 중 데이터 읽기에 실패하는 덤프를 사용한다.
   const damaged = archive.subarray(0, -8);

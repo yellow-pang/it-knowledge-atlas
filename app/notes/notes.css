@@ -45,8 +45,9 @@
 .notes-saved a span { color: #4a5f50; }
 .notes-metadata { display: grid; grid-template-columns: minmax(75px, auto) minmax(0, 1fr); gap: 6px 10px; }
 .notes-metadata dt { font-weight: 650; }
-.notes-materials { max-height: 260px; overflow: auto; }
-.notes-materials li, .notes-warnings li { margin-top: 7px; }
+.notes-materials { list-style: none; padding: 0; }
+.notes-materials li { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid #e3ebe4; }
+.notes-warnings li { margin-top: 7px; }
 .notes-warnings { list-style: disc; padding-left: 20px; }
 
 @media (max-width: 720px) {

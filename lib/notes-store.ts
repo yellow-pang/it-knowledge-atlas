@@ -36,7 +36,9 @@ export async function listNotes() {
 
 export async function getNote(id: string): Promise<StudyNote | null> {
   const { rows: [row] } = await getDb().query<NoteRow>(`SELECT
-    n.id, n.draft->>'title' AS title, n.revision, n.updated_at, n.approval - 'markdown' AS approval,
+    n.id, n.draft->>'title' AS title, n.revision, n.updated_at, n.approval - 'markdown' || jsonb_build_object(
+      'sha256', coalesce(n.approval->>'sha256', encode(sha256(convert_to(n.approval->>'markdown', 'UTF8')), 'hex'))
+    ) AS approval,
     n.draft, o.filename AS original_name, n.original_section
     FROM study_note n LEFT JOIN study_note_original o ON o.id = n.original_id WHERE n.id = $1`, [id]);
   if (!row) return null;
@@ -89,7 +91,10 @@ async function approveNote(client: PoolClient, id: string, revision: number, dig
     const { rows: [row] } = await client.query<SummaryRow>(`SELECT ${summaryColumns} FROM study_note WHERE id = $1`, [id]);
     return summary(row);
   }
-  const approved = { filename: preview.filename, markdown: preview.markdown, approvedAt: new Date().toISOString() };
+  const approved = {
+    filename: preview.filename, markdown: preview.markdown, approvedAt: new Date().toISOString(),
+    sha256: createHash("sha256").update(preview.markdown).digest("hex"),
+  };
   const { rows: [row] } = await client.query<SummaryRow>(`UPDATE study_note SET
     approval = $2, updated_at = now() WHERE id = $1 RETURNING ${summaryColumns}`, [id, JSON.stringify(approved)]);
   return summary(row);
@@ -125,14 +130,19 @@ export async function mutateNote(request: NoteMutation): Promise<NoteSummary> {
   }
 }
 
-export async function downloadNote(id: string, file: "approved" | "original") {
-  if (file === "original") {
-    const { rows: [row] } = await getDb().query<{ filename: string; markdown: string }>(`SELECT o.filename, o.markdown
-      FROM study_note n JOIN study_note_original o ON o.id = n.original_id WHERE n.id = $1`, [id]);
-    return row;
-  }
-  const { rows: [row] } = await getDb().query<{ approval: Approval | null }>(
-    "SELECT approval FROM study_note WHERE id = $1", [id],
+export async function downloadNoteOriginal(id: string) {
+  const { rows: [row] } = await getDb().query<{ filename: string; markdown: string }>(`SELECT o.filename, o.markdown
+    FROM study_note n JOIN study_note_original o ON o.id = n.original_id WHERE n.id = $1`, [id]);
+  return row;
+}
+
+export async function downloadApprovedNote(id: string, revision: number) {
+  const { rows: [row] } = await getDb().query<Pick<NoteRow, "revision" | "approval">>(
+    "SELECT revision, CASE WHEN revision = $2 THEN approval END AS approval FROM study_note WHERE id = $1",
+    [id, revision],
   );
+  if (row && row.revision !== revision) {
+    throw new NoteProblem(409, "노트 버전이 바뀌었습니다. 최신 노트를 열고 승인본을 확인해 주세요.", row.revision);
+  }
   return row?.approval;
 }

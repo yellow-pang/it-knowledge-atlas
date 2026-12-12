@@ -83,7 +83,7 @@ function HistoryContent({ history, today, selected, concepts }: {
             <ul className="study-list">
               {daySchedule.map(state => (
                 <li key={state.concept_id}>
-                  <Link className="study-link" href={`/concepts/${state.concept_id}`}>{concepts.get(state.concept_id)!.name}</Link>
+                  <Link className="study-link" href={`/practice?concept=${state.concept_id}`}>{concepts.get(state.concept_id)!.name}</Link>
                 </li>
               ))}
             </ul>

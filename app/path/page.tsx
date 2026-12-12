@@ -24,7 +24,7 @@ function PathConcept({ concept, conceptsById, states, today, recommended, unreso
   return (
     <li className="study-path-node" data-recommended={recommended || undefined}>
       <div className="study-list-line">
-        <Link className="study-link" href={`/concepts/${concept.id}`}>{concept.name}</Link>
+        <Link className="study-link" href={due ? `/practice?concept=${concept.id}` : `/concepts/${concept.id}`}>{concept.name}{due && " 복습하기"}</Link>
         <span className="study-status">{states ? due ? "복습 필요" : state ? "학습 시작" : "미학습" : "학습 상태 확인 불가"}</span>
       </div>
       {prerequisites.length ? (
@@ -57,7 +57,7 @@ export default async function PathPage() {
   } catch {
     return (
       <StudyScreen title="학습 경로">
-        <p role="alert" className="study-data-unavailable">개념과 선행 관계를 불러오지 못했습니다. 개념 원본을 확인한 뒤 다시 열어 주세요.</p>
+        <p role="alert" className="study-data-unavailable">개념과 선행 관계를 불러오지 못했습니다. 개념 원본에서 선행 개념 ID와 대상 파일이 있는지 확인해 주세요.</p>
       </StudyScreen>
     );
   }
@@ -67,6 +67,7 @@ export default async function PathPage() {
   const byId = states && new Map(states.map(state => [state.concept_id, state]));
   const next = states && recommend(concepts, states, today);
   const nextState = next && byId?.get(next.concept.id);
+  const allStarted = concepts.length > 0 && concepts.every(concept => byId?.has(concept.id));
   const { ordered, unresolved } = orderStudyPath(concepts);
   const unresolvedIds = new Set(unresolved.map(concept => concept.id));
   const nodes = [...ordered, ...unresolved];
@@ -89,6 +90,8 @@ export default async function PathPage() {
               </Link>
               <p>{next.reason}</p>
             </>
+          ) : allStarted ? (
+            <p>모든 개념을 한 번 이상 평가했습니다. 오늘 복습할 개념이 없습니다.</p>
           ) : <p>지금 추천할 개념이 없습니다. 아래 경로에서 공부할 개념을 고를 수 있습니다.</p>}
         </section>
       )}

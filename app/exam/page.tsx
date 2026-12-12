@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { getConcepts, type Concept } from "@/lib/concepts";
-import { getExamData, getVerifiedExamConnections, type ExamData } from "@/lib/exams";
+import { getExamData, type ExamData } from "@/lib/exams";
 import { seoulDate } from "@/lib/review";
+import { getExamScope, type AreaConnection } from "@/lib/study-exam";
 import { getStudyStates, needsRelearning, ratingLabels, type StudyState } from "@/lib/study-state";
 import { StudyDataUnavailable, StudyScreen } from "../study-screen";
 
@@ -12,7 +13,6 @@ export const metadata = { title: "정보관리기술사 출제기준 · IT Knowl
 const trackId = "information-management";
 type Syllabus = ExamData["syllabi"][number];
 type Area = ExamData["areas"][number];
-type AreaConnection = ReturnType<typeof getVerifiedExamConnections>["areas"][number] & { concept: Concept };
 
 function applicationStatus(syllabus: Syllabus, today: string) {
   if (today < syllabus.start) return "적용 전";
@@ -111,20 +111,9 @@ async function ExamScope({ active, versions, exams, concepts, today }: {
   const states = await getStudyStates().then(rows => new Map(rows.map(state => [state.concept_id, state]))).catch(() => undefined);
   const areas = exams.areas.filter(area => area.syllabusId === active.id && area.verification === "verified");
   const areaIds = new Set(areas.map(area => area.id));
-  const linksByArea = new Map<string, AreaConnection[]>();
-  const linked = new Set<string>();
-
-  for (const concept of concepts) {
-    for (const connection of getVerifiedExamConnections(exams, concept.id).areas) {
-      if (connection.syllabus.id !== active.id) continue;
-      const links = linksByArea.get(connection.area.id) ?? [];
-      links.push({ ...connection, concept });
-      linksByArea.set(connection.area.id, links);
-      linked.add(concept.id);
-    }
-  }
-  const notStarted = states && [...linked].filter(id => !states.has(id)).length;
-  const difficult = states && [...linked].filter(id => needsRelearning(states.get(id)?.latest_rating ?? null)).length;
+  const { linksByArea, linkedConceptIds } = getExamScope(exams, concepts, active.id);
+  const notStarted = states && [...linkedConceptIds].filter(id => !states.has(id)).length;
+  const difficult = states && [...linkedConceptIds].filter(id => needsRelearning(states.get(id)?.latest_rating ?? null)).length;
 
   return (
     <>
@@ -150,7 +139,7 @@ async function ExamScope({ active, versions, exams, concepts, today }: {
       <section className="study-panel" aria-labelledby="exam-areas-title">
         <h2 id="exam-areas-title">출제기준 영역과 학습 현황</h2>
         <p>
-          확인된 연결 <strong>{linked.size}개</strong>
+          연결을 확인한 개념 <strong>{linkedConceptIds.size}개</strong>
           {states && <> · 미학습 <strong>{notStarted}개</strong> · 최근 ‘다시’·‘어려움’ <strong>{difficult}개</strong></>}
         </p>
         {areas.length ? areas.filter(area => !area.parentId || !areaIds.has(area.parentId)).map(area => (

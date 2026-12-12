@@ -19,12 +19,16 @@ export type PracticeAnswer = Record<typeof practiceFields[number]["key"], string
   improvement: string;
   checks: PracticeCheck[];
 };
-export type PracticeRequest = PracticeAnswer & { id: string; conceptId: string; taskId: string };
-export type PracticeAttempt = PracticeRequest & { submittedAt: string };
+type PracticeSubmission = PracticeAnswer & { id: string; conceptId: string; taskId: string };
+export type PracticeRequest = PracticeSubmission & { taskRevision?: string };
+export type PracticeAttempt = PracticeSubmission & { submittedAt: string; taskSnapshot: PracticeTaskSnapshot | null };
 
-export type PracticeTask =
-  | { id: string; kind: "recall"; title: string; question: string }
-  | { id: string; kind: "exam"; title: string; url: string; location: string; checked: string; review: string };
+export type PracticePrompt =
+  | { kind: "recall"; title: string; question: string }
+  | { kind: "exam"; title: string; url: string; location: string };
+
+export type PracticeTaskSnapshot = PracticePrompt & { revision: string };
+export type PracticeTask = { id: string; snapshot: PracticeTaskSnapshot; evidence?: { checked: string; review: string } };
 
 export const emptyPracticeAnswer: PracticeAnswer = {
   outline: "",

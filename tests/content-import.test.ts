@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -30,4 +31,24 @@ test("미리보기와 일괄 등록, 재등록, 참조 및 원본 보존", () =>
     assert.match(readFileSync(join(root, "draft.md"), "utf8"), /원본 내용/);
     assert.throws(() => prepareDraft(join(root, "note.md"), join(root, "draft.md")));
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("승인 파일이 미리보기 이후 바뀌면 등록하지 않고 원래 파일은 한 번만 등록한다", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "atlas-approval-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, "content");
+  mkdirSync(dir);
+  writeFileSync(join(dir, "existing.md"), content({ ...base, id: "existing", name: "기존" }));
+  const path = join(root, "one.md");
+  const approved = content(base);
+  const digest = createHash("sha256").update(approved).digest("hex");
+  writeFileSync(path, approved);
+  assert.equal(planImport(path, dir, digest).added.length, 1);
+  writeFileSync(path, approved + "추가된 문장");
+  assert.throws(() => applyImport(path, dir, digest), /승인한 Markdown과 내용이 다릅니다/);
+  assert.deepEqual(readdirSync(dir), ["existing.md"]);
+  writeFileSync(path, approved);
+  assert.equal(applyImport(path, dir, digest).added.length, 1);
+  assert.equal(applyImport(path, dir, digest).skipped.length, 1);
+  assert.equal(readFileSync(join(dir, "one.md"), "utf8"), approved);
 });

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StudyLink } from "../study-navigation";
 import { requireAuth } from "@/lib/auth";
 import { getConcepts } from "@/lib/concepts";
 import { getExamData } from "@/lib/exams";
@@ -9,9 +9,10 @@ import "./practice.css";
 
 export const dynamic = "force-dynamic";
 
-export default async function PracticePage({ searchParams }: { searchParams: Promise<{ concept?: string | string[] }> }) {
+export default async function PracticePage({ searchParams }: { searchParams: Promise<{ concept?: string | string[]; task?: string | string[] }> }) {
   await requireAuth();
-  const { concept: conceptId } = await searchParams;
+  const { concept: conceptId, task } = await searchParams;
+  const requestedTaskId = typeof task === "string" ? task : undefined;
   const concepts = getConcepts();
   const concept = concepts.find(({ id }) => id === conceptId);
   const attempts = concept ? await listPracticeAttempts(concept.id).catch(() => null) : null;
@@ -19,12 +20,12 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
   return (
     <main className="shell practice-shell">
       <header className="site-header">
-        <Link className="brand" href="/">IT KNOWLEDGE ATLAS</Link>
-        <Link className="back" href="/">← 오늘의 학습</Link>
+        <StudyLink className="brand" href="/">IT KNOWLEDGE ATLAS</StudyLink>
+        <StudyLink className="back" href="/">← 오늘의 학습</StudyLink>
       </header>
       <div className="practice-title">
         <h1>기술사 답안 연습</h1>
-        <Link href="/history#difficult">어려운 개념 다시 학습하기</Link>
+        <StudyLink href="/history#difficult">어려운 개념 다시 학습하기</StudyLink>
       </div>
       <form action="/practice" className="practice-concept-picker">
         <label htmlFor="practice-concept">연습할 개념</label>
@@ -37,11 +38,12 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
       {conceptId !== undefined && !concept && <p role="status">해당 개념을 찾을 수 없습니다. 목록에서 선택해 주세요.</p>}
       {concept && (
         <PracticeWorkspace
-          key={concept.id}
+          key={`${concept.id}:${requestedTaskId ?? ""}`}
           conceptId={concept.id}
           conceptName={concept.name}
           tasks={getPracticeTasks(concept, getExamData(concepts))}
           initialAttempts={attempts}
+          requestedTaskId={requestedTaskId}
           reference={{
             answer: concept.recall.answer,
             verification: concept.verification,

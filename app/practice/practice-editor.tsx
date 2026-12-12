@@ -19,18 +19,21 @@ export type PracticeReference = {
 const verificationLabels = { draft: "초안", needs_review: "검토 필요", verified: "검증 완료" };
 
 function TaskPrompt({ task }: { task: PracticeTask }) {
+  const { snapshot, evidence } = task;
   return (
     <div className="practice-prompt">
-      <h3>{task.title}</h3>
-      {task.kind === "recall" ? <p>{task.question}</p> : (
+      <h3>{snapshot.title}</h3>
+      {snapshot.kind === "recall" ? <p>{snapshot.question}</p> : (
         <>
-          <p>공식 기출문제 · {task.location}</p>
+          <p>공식 기출문제 · {snapshot.location}</p>
           <p>원문은 공식 문제지에서 확인하세요. 아래 핵심 내용은 연결된 개념의 참고 설명이며 공식 해설이 아닙니다.</p>
-          <a className="practice-link" href={task.url} target="_blank" rel="noreferrer">공식 문제지 열기 ↗</a>
-          <details>
-            <summary>출처 확인 기록</summary>
-            <p>확인일 {task.checked} · {task.review}</p>
-          </details>
+          <a className="practice-link" href={snapshot.url} target="_blank" rel="noreferrer">공식 문제지 열기 ↗</a>
+          {evidence && (
+            <details>
+              <summary>출처 확인 기록</summary>
+              <p>확인일 {evidence.checked} · {evidence.review}</p>
+            </details>
+          )}
         </>
       )}
     </div>
@@ -72,7 +75,7 @@ function CompareReference({ answer, reference, conceptId }: {
 }
 
 export function PracticeEditor({
-  conceptId, task, reference, revealed, onReveal, initialAttempts,
+  conceptId, task: currentTask, reference: currentReference, revealed, onReveal, initialAttempts,
 }: {
   conceptId: string;
   task: PracticeTask;
@@ -81,6 +84,8 @@ export function PracticeEditor({
   onReveal: (show: boolean) => void;
   initialAttempts: PracticeAttempt[] | null;
 }) {
+  // A history refresh can bring new props while the draft still belongs to the opened prompt.
+  const [{ task, reference }] = useState({ task: currentTask, reference: currentReference });
   const [answer, setAnswer] = useState(emptyPracticeAnswer);
   const [savedAttempts, setSavedAttempts] = useState<PracticeAttempt[]>([]);
   const [saved, setSaved] = useState(false);
@@ -88,6 +93,7 @@ export function PracticeEditor({
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const busy = useRef(false);
+  const writing = useRef<HTMLDetailsElement>(null);
   const firstInput = useRef<HTMLTextAreaElement>(null);
   const comparisonId = `practice-comparison-${task.id}`;
   const attempts = [
@@ -95,7 +101,9 @@ export function PracticeEditor({
     ...(initialAttempts ?? []).filter(({ id }) => !savedAttempts.some((attempt) => attempt.id === id)),
   ].sort((left, right) => right.submittedAt.localeCompare(left.submittedAt) || right.id.localeCompare(left.id));
 
-  const hasUnsavedInput = !saved && (hasPracticeAnswer(answer) || !!answer.improvement || answer.checks.length > 0);
+  const hasAnswer = hasPracticeAnswer(answer);
+  const hasSelfReview = Boolean(answer.improvement) || answer.checks.length > 0;
+  const hasUnsavedInput = !saved && (hasAnswer || hasSelfReview);
   useEffect(() => {
     if (!hasUnsavedInput) return;
     function warn(event: BeforeUnloadEvent) {
@@ -117,13 +125,15 @@ export function PracticeEditor({
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy.current || saved || !revealed || !hasPracticeAnswer(answer)) return;
+    if (busy.current || saved || !revealed || !hasAnswer) return;
     busy.current = true;
     setPending(true);
     setMessage("");
 
     try {
-      const attempt = retry ?? { ...answer, id: crypto.randomUUID(), conceptId, taskId: task.id };
+      const attempt = retry ?? {
+        ...answer, id: crypto.randomUUID(), conceptId, taskId: task.id, taskRevision: task.snapshot.revision,
+      };
       setRetry(attempt);
       const response = await fetch("/api/practice", {
         method: "POST",
@@ -150,7 +160,7 @@ export function PracticeEditor({
         throw new Error("저장 결과 확인 실패");
       }
 
-      const savedAttempt = { ...attempt, submittedAt: result.submittedAt };
+      const savedAttempt = { ...attempt, submittedAt: result.submittedAt, taskSnapshot: task.snapshot };
       setSavedAttempts((previous) => [savedAttempt, ...previous]);
       setSaved(true);
       setRetry(null);
@@ -168,30 +178,37 @@ export function PracticeEditor({
     setSaved(false);
     setMessage("");
     onReveal(false);
+    if (writing.current) writing.current.open = true;
     requestAnimationFrame(() => firstInput.current?.focus());
   }
 
   return (
-    <section className="practice-editor" aria-label={task.title}>
+    <section className="practice-editor" aria-label={task.snapshot.title}>
       <TaskPrompt task={task} />
+      {currentTask.snapshot.revision !== task.snapshot.revision && (
+        <p role="status">문항이 바뀌었습니다. 작성한 답안을 복사한 뒤 새로고침해 새 문항을 확인해 주세요.</p>
+      )}
       <form onSubmit={save}>
         <p className="practice-instruction">먼저 내 말로 설명해 보세요. 떠올리기만 했다면 입력 없이 핵심 내용을 열 수 있습니다.</p>
-        <fieldset className="practice-fields" disabled={saved || pending || Boolean(retry)}>
-          <legend>내 답안 작성</legend>
-          <p>답안은 비교 단계에서 직접 저장합니다. 저장 전에 페이지를 떠나면 작성한 내용이 사라집니다.</p>
-          {practiceFields.map(({ key, label, maxLength, rows }, index) => (
-            <label key={key}>{label}
-              <textarea
-                ref={index === 0 ? firstInput : undefined}
-                name={key}
-                rows={rows}
-                maxLength={maxLength}
-                value={answer[key]}
-                onChange={(event) => setAnswer({ ...answer, [key]: event.target.value })}
-              />
-            </label>
-          ))}
-        </fieldset>
+        <details ref={writing}>
+          <summary>내 답안 작성 (선택)</summary>
+          <fieldset className="practice-fields" disabled={saved || pending || Boolean(retry)}>
+            <legend>내 답안 작성</legend>
+            <p>답안은 비교 단계에서 직접 저장합니다. 저장 전에 페이지를 떠나면 작성한 내용이 사라집니다.</p>
+            {practiceFields.map(({ key, label, maxLength, rows }, index) => (
+              <label key={key}>{label}
+                <textarea
+                  ref={index === 0 ? firstInput : undefined}
+                  name={key}
+                  rows={rows}
+                  maxLength={maxLength}
+                  value={answer[key]}
+                  onChange={(event) => setAnswer({ ...answer, [key]: event.target.value })}
+                />
+              </label>
+            ))}
+          </fieldset>
+        </details>
         <button
           type="button"
           className="practice-button"
@@ -204,38 +221,49 @@ export function PracticeEditor({
             <section className="practice-comparison">
               <h3>내 답안과 원본 비교</h3>
               <CompareReference answer={answer} reference={reference} conceptId={conceptId} />
-              <fieldset className="practice-fields practice-checks" disabled={saved || pending || Boolean(retry)}>
-                <legend>직접 점검</legend>
-                {practiceChecks.map(({ key, label, prompt }) => (
-                  <label key={key} className="practice-check">
-                    <input type="checkbox" checked={answer.checks.includes(key)} onChange={() => toggleCheck(key)} />
-                    <span><strong>{label}</strong> {prompt}</span>
-                  </label>
-                ))}
-                <label>다음 시도의 개선점
-                  <textarea
-                    rows={3}
-                    maxLength={improvementLimit}
-                    value={answer.improvement}
-                    onChange={(event) => setAnswer({ ...answer, improvement: event.target.value })}
-                  />
-                </label>
-              </fieldset>
-              <div className="practice-save">
+              {(hasAnswer || hasSelfReview) && (
+                <details>
+                  <summary>답안 직접 점검 (선택)</summary>
+                  <fieldset className="practice-fields practice-checks" disabled={saved || pending || Boolean(retry)}>
+                    <legend>직접 점검</legend>
+                    {practiceChecks.map(({ key, label, prompt }) => (
+                      <label key={key} className="practice-check">
+                        <input type="checkbox" checked={answer.checks.includes(key)} onChange={() => toggleCheck(key)} />
+                        <span><strong>{label}</strong> {prompt}</span>
+                      </label>
+                    ))}
+                    <label>다음 시도의 개선점
+                      <textarea
+                        rows={3}
+                        maxLength={improvementLimit}
+                        value={answer.improvement}
+                        onChange={(event) => setAnswer({ ...answer, improvement: event.target.value })}
+                      />
+                    </label>
+                  </fieldset>
+                </details>
+              )}
+              {(hasAnswer || saved) && <div className="practice-save">
                 {saved ? (
                   <button type="button" className="practice-button" onClick={startAgain}>새 시도 시작</button>
                 ) : (
-                  <button type="submit" className="practice-button" disabled={pending || !hasPracticeAnswer(answer)}>
+                  <button type="submit" className="practice-button" disabled={pending}>
                     {retry ? "같은 답안 다시 저장" : "답안 저장"}
                   </button>
                 )}
                 <p role="status">{pending ? "답안을 저장하는 중입니다…" : message}</p>
-              </div>
+              </div>}
             </section>
           )}
         </div>
       </form>
-      {revealed && <PracticeHistory attempts={attempts} loadFailed={initialAttempts === null} />}
+      {(revealed || attempts.length > 0 || initialAttempts === null) && (
+        <PracticeHistory
+          attempts={attempts}
+          currentRevision={currentTask.snapshot.revision}
+          loadFailed={initialAttempts === null}
+        />
+      )}
     </section>
   );
 }

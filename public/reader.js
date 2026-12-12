@@ -7,6 +7,7 @@ const submit = form.querySelector("button");
 const removeButton = document.querySelector("#remove");
 const content = document.querySelector("article");
 const message = document.querySelector("#message");
+const retry = document.querySelector("#retry");
 const selected = new URL(location.href).searchParams.get("pick");
 const encoder = new TextEncoder();
 let candidate;
@@ -19,7 +20,7 @@ function line(tag, text) {
 }
 
 async function readOnline(id) {
-  const response = await fetch("/api/reading?id=" + encodeURIComponent(id), { cache: "no-store" });
+  const response = await fetch("/api/reading?id=" + encodeURIComponent(id), { cache: "no-store", signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error(response.status === 401 ? "다시 로그인해 주세요." : "온라인 원본을 불러오지 못했습니다.");
   return response.json();
 }
@@ -80,27 +81,50 @@ function present(copy) {
   line("a", "온라인 개념 열기").href = "/concepts/" + encodeURIComponent(copy.id);
 }
 
-async function start() {
-  removeButton.hidden = !localStorage.getItem(slot);
-  if (!crypto.subtle || !("serviceWorker" in navigator)) throw new Error("이 브라우저나 연결에서는 오프라인 보관을 사용할 수 없습니다.");
-  if (selected) {
-    candidate = await readOnline(selected);
-    await navigator.serviceWorker.register("/reader-worker.js");
-    await navigator.serviceWorker.ready;
-    message.textContent = candidate.name;
-    document.querySelector("#instruction").textContent =
-      "이 기기에 선택한 글 한 편을 암호화해 보관합니다. 기존 보관본은 교체됩니다. 로그인과 다른 암호를 12자 이상 입력하세요. 암호 복구는 지원하지 않습니다. 로그아웃하면 삭제됩니다.";
-    submit.textContent = removeButton.hidden ? "이 글 보관" : "기존 보관본 교체";
-  } else if (!removeButton.hidden) {
-    document.querySelector("#instruction").textContent = "이 기기에 보관한 글을 열려면 보관할 때 정한 암호를 입력하세요.";
-    submit.textContent = "보관본 열기";
-  } else {
-    message.textContent = "보관한 글이 없습니다. 온라인에서 개념을 열고 ‘오프라인 보관’을 선택하세요.";
-    return;
+async function prepareReader() {
+  let timer;
+  try {
+    await Promise.race([
+      navigator.serviceWorker.register("/reader-worker.js").then(() => navigator.serviceWorker.ready),
+      new Promise((_, reject) => { timer = setTimeout(reject, 15000); }),
+    ]);
+  } finally {
+    clearTimeout(timer);
   }
-  form.hidden = false;
 }
 
+async function start() {
+  removeButton.hidden = !localStorage.getItem(slot);
+  if (!crypto.subtle) throw new Error();
+  const instruction = document.querySelector("#instruction");
+  if (selected) {
+    message.textContent = "온라인 원본과 오프라인 읽기 화면을 준비하고 있습니다.";
+    try {
+      const article = await readOnline(selected);
+      await prepareReader();
+      candidate = article;
+      message.textContent = candidate.name;
+      instruction.textContent =
+        "이 기기에 선택한 글 한 편을 암호화해 보관합니다. 기존 보관본은 교체됩니다. 로그인과 다른 암호를 12자 이상 입력하세요. 암호 복구는 지원하지 않습니다. 로그아웃하면 삭제됩니다.";
+      submit.textContent = removeButton.hidden ? "이 글 보관" : "기존 보관본 교체";
+      form.hidden = false;
+      return;
+    } catch (error) {
+      message.textContent = error?.message === "다시 로그인해 주세요."
+        ? error.message : "새 글을 준비하지 못했습니다. 연결과 브라우저의 오프라인 저장 권한을 확인하세요.";
+      retry.hidden = false;
+    }
+  }
+  if (!removeButton.hidden) {
+    instruction.textContent = "기존 보관본을 열려면 보관할 때 정한 암호를 입력하세요.";
+    submit.textContent = "보관본 열기";
+    form.hidden = false;
+  } else if (!selected) {
+    message.textContent = "보관한 글이 없습니다. 온라인에서 개념을 열고 ‘오프라인 보관’을 선택하세요.";
+  }
+}
+
+retry.onclick = () => location.reload();
 form.onsubmit = async event => {
   event.preventDefault();
   submit.disabled = true;
@@ -131,4 +155,4 @@ window.addEventListener("storage", event => {
 });
 window.addEventListener("pagehide", () => { content.replaceChildren(); passphrase.value = ""; });
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
-start().catch(error => { message.textContent = "열 수 없습니다. 온라인 연결과 로그인, 저장소 권한을 확인하세요. " + (error.message === "다시 로그인해 주세요." ? error.message : ""); });
+start().catch(() => { message.textContent = "이 브라우저에서 보관본을 열 수 없습니다. 보안 연결과 저장소 권한을 확인하세요."; });

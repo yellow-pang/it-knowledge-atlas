@@ -20,7 +20,7 @@ export type NoteDraft = {
 
 export type NoteConcept = { id: string; name: string; aliases?: string[] };
 export type NoteOriginal = { name: string; text: string; section: string };
-export type NoteApproval = { filename: string; approvedAt: string };
+export type NoteApproval = { filename: string; approvedAt: string; sha256?: string };
 
 export type NoteSummary = {
   id: string;

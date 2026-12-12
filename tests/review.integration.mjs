@@ -3,6 +3,7 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import pg from 'pg';
+import { getConcepts } from '../lib/concepts.ts';
 
 const { TEST_DATABASE_URL, TEST_APP_URL, TEST_APP_ORIGIN, TEST_AUTH_USERNAME, TEST_AUTH_PASSWORD } = process.env;
 if (!TEST_DATABASE_URL || !TEST_APP_URL || !TEST_AUTH_USERNAME || !TEST_AUTH_PASSWORD) {
@@ -172,4 +173,93 @@ test('시험 연계 화면 조회가 기존 복습 이력과 예정일을 변경
   assert.match(detail, /3교시/);
   assert.match(detail, /4번/);
   assert.deepEqual(await reviewSnapshot(concept), before);
+});
+
+test('문항별 답안 저장, 개정 뒤 재전송, 이전 답안 열람이 복습 일정과 분리된다', async () => {
+  const attempt = {
+    id: randomUUID(), conceptId: 'transaction', taskId: 'recall',
+    outline: '첫 목차', keywords: '', body: '', improvement: '', checks: ['structure'],
+  };
+  const concept = getConcepts().find(({ id }) => id === attempt.conceptId);
+  assert.ok(concept);
+  const prompt = { kind: 'recall', title: '일반 회상 과제', question: concept.recall.question };
+  const previousPrompt = { ...prompt, question: '개정 전 문항의 합성 질문' };
+  const revision = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const current = { ...attempt, taskRevision: revision(prompt) };
+  const previous = { ...attempt, id: randomUUID(), taskRevision: revision(previousPrompt) };
+  const before = await reviewSnapshot(attempt.conceptId);
+  const save = (body) => post('/api/practice', body, { cookie: sessionCookie });
+
+  const [first, repeated] = await Promise.all([save(current), save(current)]);
+  assert.equal(first.status, 200);
+  assert.equal(repeated.status, 200);
+  assert.deepEqual(await repeated.json(), await first.json());
+  assert.equal((await save({ ...current, outline: '수정한 목차' })).status, 409);
+  assert.equal((await save(attempt)).status, 409);
+  assert.equal((await save({ ...current, id: randomUUID(), outline: '두 번째 목차' })).status, 200);
+
+  const stale = await save(previous);
+  assert.equal(stale.status, 409);
+  assert.match((await stale.json()).error, /문항이 바뀌었습니다/);
+  const stored = await pool.query('SELECT outline, task_snapshot FROM practice_attempt WHERE id=$1', [attempt.id]);
+  assert.deepEqual(stored.rows, [{ outline: attempt.outline, task_snapshot: { ...prompt, revision: current.taskRevision } }]);
+
+  // Mimic a request committed before its question was revised. The retry retains the old snapshot and date.
+  const { rows: [oldRow] } = await pool.query(
+    `INSERT INTO practice_attempt (id, concept_id, task_id, outline, keywords, body, improvement, checks, task_snapshot)
+     VALUES ($1, $2, $3, $4, '', '', '', $5, $6) RETURNING submitted_at`,
+    [previous.id, attempt.conceptId, attempt.taskId, attempt.outline, attempt.checks, { ...previousPrompt, revision: previous.taskRevision }],
+  );
+  const oldRetry = await save(previous);
+  assert.equal(oldRetry.status, 200);
+  assert.deepEqual(await oldRetry.json(), { submittedAt: oldRow.submitted_at.toISOString() });
+
+  const legacy = { ...attempt, id: randomUUID(), outline: '버전 미상 목차' };
+  const legacySave = await save(legacy);
+  assert.equal(legacySave.status, 200);
+  assert.deepEqual(await (await save(legacy)).json(), await legacySave.json());
+  assert.deepEqual((await pool.query('SELECT task_snapshot FROM practice_attempt WHERE id=$1', [legacy.id])).rows, [
+    { task_snapshot: null },
+  ]);
+  assert.deepEqual(await reviewSnapshot(attempt.conceptId), before);
+});
+
+test('노트 재전송·수정 충돌과 승인본 교체 후에도 가져온 원문과 승인 버전을 구별한다', async () => {
+  const id = randomUUID();
+  const original = { name: 'example.md', section: '예제', text: '# 예제\n첫 본문\n# 둘째\n둘째 본문' };
+  const draft = {
+    title: '합성 노트', body: '첫 본문', domains: 'database', conceptIds: ['transaction'],
+    conceptId: 'sample-' + id, definition: '예제 정의', summary: '예제 요약',
+    recallQuestion: '예제 질문', recallAnswer: '예제 핵심', aiAssistance: '합성 자료',
+    sources: [{ title: '자료', url: 'https://example.org/', checked: '2026-01-01', scope: '예시' }],
+  };
+  const send = (data) => post('/api/notes', { id, ...data }, { cookie: sessionCookie });
+  const file = (path) => fetch(new URL(`/api/notes/${id}/${path}`, appUrl), { headers: { Cookie: sessionCookie } });
+  async function approve(revision) {
+    const response = await send({ action: 'preview', revision });
+    assert.equal(response.status, 200);
+    const { preview } = await response.json();
+    const approved = await send({ action: 'approve', revision, requestId: randomUUID(), confirmed: true, digest: preview.digest });
+    assert.equal(approved.status, 200);
+    const { note } = await approved.json();
+    assert.equal(note.approval.sha256, createHash('sha256').update(preview.markdown).digest('hex'));
+    const download = await file(`approved?revision=${revision}`);
+    assert.equal(download.status, 200);
+    assert.equal(await download.text(), preview.markdown);
+  }
+
+  const create = { action: 'save', requestId: randomUUID(), revision: 0, draft, original };
+  const first = await send(create);
+  assert.equal(first.status, 200);
+  assert.deepEqual(await (await send(create)).json(), await first.json());
+  assert.equal((await send({ ...create, draft: { ...draft, body: '다른 본문' } })).status, 409);
+  await approve(1);
+  const edit = { action: 'save', requestId: randomUUID(), revision: 1, draft: { ...draft, body: '수정한 본문' } };
+  assert.equal((await send(edit)).status, 200);
+  assert.equal((await send({ ...edit, requestId: randomUUID() })).status, 409);
+  assert.equal((await file('approved?revision=2')).status, 404);
+  await approve(2);
+  assert.equal((await file('approved?revision=1')).status, 409);
+  assert.equal((await file('approved')).status, 400);
+  assert.equal(await (await file('original')).text(), original.text);
 });
