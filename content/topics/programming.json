@@ -142,5 +142,113 @@
       "py-main-guard",
       "py-package"
     ]
+  },
+  {
+    "id": "js-variable-values",
+    "question": "자바스크립트에서 변수의 이름과 값이 같다는 건 무슨 뜻일까?",
+    "conceptIds": [
+      "js-const",
+      "js-strict-equality",
+      "js-typeof"
+    ]
+  },
+  {
+    "id": "js-missing-values",
+    "question": "입력이 빠진 경우와 의도적으로 비워 둔 경우를 어떻게 구별할까?",
+    "conceptIds": [
+      "js-number-conversion",
+      "js-nullish",
+      "js-optional-chaining"
+    ]
+  },
+  {
+    "id": "js-object-fields",
+    "question": "자바스크립트 객체에서 필요한 속성만 읽고 바꿀 때 어떤 값이 남을까?",
+    "conceptIds": [
+      "js-destructuring",
+      "js-object-spread",
+      "js-has-own"
+    ]
+  },
+  {
+    "id": "js-array-transform",
+    "question": "배열의 항목을 바꾸고 고르고 합치는 과정에서 결과 모양은 어떻게 달라질까?",
+    "conceptIds": [
+      "js-array-map",
+      "js-array-filter",
+      "js-array-reduce"
+    ]
+  },
+  {
+    "id": "js-quantifiers",
+    "question": "조건을 만족하는 첫 항목과 존재 여부, 전체 통과 여부를 어떻게 나눌까?",
+    "conceptIds": [
+      "js-array-find",
+      "js-array-some",
+      "js-array-every"
+    ]
+  },
+  {
+    "id": "js-keyed-collections",
+    "question": "키가 숫자나 객체일 때 어떤 자바스크립트 컬렉션에 저장할까?",
+    "conceptIds": [
+      "js-map-keys",
+      "js-set-values",
+      "js-weak-map"
+    ]
+  },
+  {
+    "id": "js-function-context",
+    "question": "함수에 남는 바깥 변수와 호출할 때 정해지는 정보는 어떻게 다를까?",
+    "conceptIds": [
+      "js-closure",
+      "js-this-binding",
+      "js-rest"
+    ]
+  },
+  {
+    "id": "js-promise-chain",
+    "question": "비동기 처리 결과는 다음 함수로 어떻게 이어질까?",
+    "conceptIds": [
+      "js-promise",
+      "js-promise-then",
+      "js-promise-catch"
+    ]
+  },
+  {
+    "id": "js-async-coordination",
+    "question": "여러 비동기 작업이 끝난 뒤 어떤 성공과 실패를 전달받을까?",
+    "conceptIds": [
+      "js-await",
+      "js-promise-all",
+      "js-promise-all-settled"
+    ]
+  },
+  {
+    "id": "js-text-units",
+    "question": "화면에 보이는 글자와 프로그램이 세거나 비교하는 단위는 어떻게 다를까?",
+    "conceptIds": [
+      "js-string-length",
+      "js-string-normalize",
+      "js-regexp-capture"
+    ]
+  },
+  {
+    "id": "js-number-precision",
+    "question": "큰 정수와 소수의 계산 결과가 예상과 달라지는 이유는 무엇일까?",
+    "conceptIds": [
+      "js-bigint",
+      "js-float-tolerance",
+      "js-math-round"
+    ]
+  },
+  {
+    "id": "js-array-editing",
+    "question": "자바스크립트에서 배열 순서를 바꾸거나 구간을 떼어 내면 원본에는 무엇이 남을까?",
+    "conceptIds": [
+      "js-numeric-sort",
+      "js-array-slice",
+      "js-array-splice"
+    ]
   }
 ]
