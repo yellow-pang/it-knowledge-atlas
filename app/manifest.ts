@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "IT Atlas",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8f8f3",
-    theme_color: "#132339",
+    background_color: "#0c1828",
+    theme_color: "#0c1828",
     icons: [{ src: "/reader.svg", type: "image/svg+xml", sizes: "any" }],
   };
 }

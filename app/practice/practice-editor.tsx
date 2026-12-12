@@ -21,12 +21,12 @@ const verificationLabels = { draft: "초안", needs_review: "검토 필요", ver
 function TaskPrompt({ task }: { task: PracticeTask }) {
   const { snapshot, evidence } = task;
   return (
-    <div className="practice-prompt">
+    <div className="practice-prompt" data-kind={snapshot.kind}>
       <h3>{snapshot.title}</h3>
       {snapshot.kind === "recall" ? <p>{snapshot.question}</p> : (
         <>
           <p>공식 기출문제 · {snapshot.location}</p>
-          <p>원문은 공식 문제지에서 확인하세요. 아래 핵심 내용은 연결된 개념의 참고 설명이며 공식 해설이 아닙니다.</p>
+          <p>핵심 내용은 연결된 개념의 참고 설명입니다. 공식 해설은 제공하지 않습니다.</p>
           <a className="practice-link" href={snapshot.url} target="_blank" rel="noreferrer">공식 문제지 열기 ↗</a>
           {evidence && (
             <details>
@@ -86,6 +86,7 @@ export function PracticeEditor({
 }) {
   // A history refresh can bring new props while the draft still belongs to the opened prompt.
   const [{ task, reference }] = useState({ task: currentTask, reference: currentReference });
+  const [attemptNumber, setAttemptNumber] = useState(1);
   const [answer, setAnswer] = useState(emptyPracticeAnswer);
   const [savedAttempts, setSavedAttempts] = useState<PracticeAttempt[]>([]);
   const [saved, setSaved] = useState(false);
@@ -174,6 +175,7 @@ export function PracticeEditor({
   }
 
   function startAgain() {
+    setAttemptNumber(number => number + 1);
     setAnswer(emptyPracticeAnswer);
     setSaved(false);
     setMessage("");
@@ -183,15 +185,15 @@ export function PracticeEditor({
   }
 
   return (
-    <section className="practice-editor" aria-label={task.snapshot.title}>
+    <section className="practice-editor" data-revealed={revealed} aria-label={task.snapshot.title}>
       <TaskPrompt task={task} />
       {currentTask.snapshot.revision !== task.snapshot.revision && (
         <p role="status">문항이 바뀌었습니다. 작성한 답안을 복사한 뒤 새로고침해 새 문항을 확인해 주세요.</p>
       )}
       <form onSubmit={save}>
-        <p className="practice-instruction">먼저 내 말로 설명해 보세요. 떠올리기만 했다면 입력 없이 핵심 내용을 열 수 있습니다.</p>
+        <p className="practice-instruction">핵심 키워드나 목차를 떠올려 말로 설명해 보세요. 입력은 선택입니다.</p>
         <details ref={writing}>
-          <summary>내 답안 작성 (선택)</summary>
+          <summary>{revealed ? "작성한 내용 확인·수정" : "내 답안 작성 (선택)"}</summary>
           <fieldset className="practice-fields" disabled={saved || pending || Boolean(retry)}>
             <legend>내 답안 작성</legend>
             <p>답안은 비교 단계에서 직접 저장합니다. 저장 전에 페이지를 떠나면 작성한 내용이 사라집니다.</p>
@@ -214,8 +216,13 @@ export function PracticeEditor({
           className="practice-button"
           aria-expanded={revealed}
           aria-controls={comparisonId}
-          onClick={() => onReveal(!revealed)}
-        >{revealed ? "핵심 내용 접기" : "떠올린 뒤 핵심 내용 비교하기"}</button>
+          onClick={event => {
+            if (writing.current) writing.current.open = false;
+            const editor = event.currentTarget.closest("section");
+            onReveal(!revealed);
+            requestAnimationFrame(() => editor?.scrollIntoView({ block: "nearest" }));
+          }}
+        >{revealed ? "비교 닫기" : "핵심 내용 비교하기 →"}</button>
         <div id={comparisonId} hidden={!revealed}>
           {revealed && (
             <section className="practice-comparison">
@@ -258,7 +265,7 @@ export function PracticeEditor({
         </div>
       </form>
       {(revealed || attempts.length > 0 || initialAttempts === null) && (
-        <PracticeHistory
+        <PracticeHistory key={attemptNumber}
           attempts={attempts}
           currentRevision={currentTask.snapshot.revision}
           loadFailed={initialAttempts === null}

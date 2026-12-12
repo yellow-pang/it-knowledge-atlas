@@ -60,7 +60,7 @@
     left: 0;
     width: min(60cqi, 6.1rem);
     text-align: start;
-    background: #f8f8f3;
+    background: var(--night);
   }
-  dialog .concept-comparison th:first-child { background: #132339; }
+  dialog .concept-comparison th:first-child { background: var(--surface); }
 }

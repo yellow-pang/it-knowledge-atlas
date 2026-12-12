@@ -162,11 +162,14 @@ test('첫 평가, 재평가, 멱등성, 원자성과 화면', async () => {
   assert.match(detail, /기억 상태를 평가해 주세요/);
 });
 
-test('시험 연계 화면 조회가 기존 복습 이력과 예정일을 변경하지 않는다', async () => {
+test('경로에서 특정 개념과 시험 연계를 열어도 복습 이력과 예정일이 유지된다', async () => {
   const concept = 'isolation-level';
   assert.equal((await sendReview(randomUUID(), concept, 'remembered')).status, 200);
   const before = await reviewSnapshot(concept);
   const detail = await readPage(`/concepts/${concept}`);
+  const lesson = await readPage(`/path?concept=${concept}&domain=database`);
+  const selected = getConcepts().find(item => item.id === concept);
+  assert.ok(lesson.includes(selected.definition));
   assert.match(detail, /2023-01-01/);
   assert.match(detail, /2027-01-01/);
   assert.match(detail, /im-2027-dbms-distributed-files|DBMS과 분산파일처리/);

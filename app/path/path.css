@@ -1,0 +1,61 @@
+.chapter {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.chapter h1 { margin: 8px 0 12px; }
+.chapter .sky { max-height: 218px; }
+.spread { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 7%; padding-top: 32px; }
+.route-index h2 { font-size: 1.24rem; }
+.route-index h3 { margin: 18px 0 4px; font-size: .9rem; color: var(--muted); }
+.steps li { position: relative; }
+.steps li:not(:last-child)::before {
+  content: ""; position: absolute; left: 16px; top: 50%; height: 100%; border-left: 1px solid var(--edge); z-index: -1;
+}
+.steps :is(button, a) {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px;
+  text-align: left; min-height: 60px; width: 100%; padding-block: 6px;
+}
+.step-number {
+  border-radius: 50%; border: 1px solid var(--edge); background: var(--night);
+  display: grid; place-items: center; height: 34px; font: .92rem Georgia, serif; color: var(--muted);
+}
+.steps small { color: var(--muted); font-size: .85rem; }
+.steps [aria-current], .steps [aria-current] small { color: var(--gold); }
+.steps [aria-current] .step-number { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.route-index details { border-top: 1px solid var(--line); color: var(--muted); }
+.route-index section:last-of-type { margin-bottom: 18px; }
+.route-index details a, .lesson .reading a { display: inline-block; min-height: 44px; color: var(--gold); padding-block: 8px; }
+.route-index details p { margin-bottom: 8px; }
+.lesson { min-width: 0; outline: none; }
+.lesson > h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); margin: 6px 0 16px; }
+.lesson > .primary { margin-top: 24px; }
+.lesson-tools { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.lesson .inline-actions, .return { color: var(--text); margin-top: 18px; }
+.lesson .inline-actions { border-top: 1px solid var(--line); padding-top: 10px; }
+.lesson .reading p { margin-block: 14px; line-height: 1.9; color: var(--text); }
+.lesson .reading h3 { margin-top: 24px; font-size: 1.18rem; }
+@media (min-width: 861px) {
+  .path[data-studying=true] .chapter { display: grid; grid-template-columns: 32% 1fr; gap: 7%; padding-block: 6px; }
+  .path[data-studying=true] .chapter h1 { font-size: 1.6rem; margin: 2px 0; }
+  .path[data-studying=true] .sky { max-height: 138px; }
+  .mobile-reason { display: none; }
+  .lesson-tools { display: none; }
+  .spread { padding-top: 44px; }
+  .lesson { padding: 8px 0; }
+  .path[data-studying=false] .lesson { border-left: 1px solid var(--line); padding: 24px 0 24px 9%; align-self: start; }
+}
+@media (max-width: 860px) {
+  .chapter, .spread { display: block; padding-block: 22px; }
+  .chapter h1 { font-size: 1.85rem; margin-block: 4px; }
+  .mobile-reason { margin-top: 8px; color: var(--text); }
+  .mobile-reason strong { color: var(--gold); }
+  .chapter .sky { margin-top: 8px; max-height: 154px; }
+  .path[data-studying=false] .lesson, .path[data-studying=true] :is(.chapter,.route-index) { display: none; }
+  .path[data-studying=true] .spread { padding-top: 4px; }
+  .lesson-tools { margin-bottom: 16px; }
+  .steps :is(button, a) { min-height: 54px; }
+  .lesson > .primary { display: flex; width: 100%; }
+}

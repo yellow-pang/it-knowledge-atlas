@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ReviewForm } from "@/app/concepts/[id]/review-form";
@@ -9,10 +8,9 @@ import { PracticeEditor, type PracticeReference } from "./practice-editor";
 import { PracticeHistory } from "./practice-history";
 
 export function PracticeWorkspace({
-  conceptId, conceptName, tasks, initialAttempts, requestedTaskId, reference,
+  conceptId, tasks, initialAttempts, requestedTaskId, reference,
 }: {
   conceptId: string;
-  conceptName: string;
   tasks: PracticeTask[];
   initialAttempts: PracticeAttempt[] | null;
   requestedTaskId?: string;
@@ -69,10 +67,6 @@ export function PracticeWorkspace({
 
   return (
     <>
-      <div className="practice-concept-heading">
-        <h2>{conceptName}</h2>
-        <Link href={`/concepts/${conceptId}`} target="_blank" rel="noreferrer">개념 상세 보기 (새 탭)</Link>
-      </div>
       {choices.length > 1 && (
         <div className="practice-task-picker" role="group" aria-label="연습 과제">
           {choices.map(({ id, title }) => (
@@ -111,7 +105,6 @@ export function PracticeWorkspace({
         </section>
       )}
       <div hidden={archived || !revealedTasks.has(activeTaskId)}>
-        <p>답안 저장과 복습 평가는 별도입니다. 아래에서 기억 상태를 선택하면 이 개념의 다음 복습일이 바뀝니다.</p>
         <ReviewForm conceptId={conceptId} />
       </div>
     </>

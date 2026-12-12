@@ -1,14 +1,7 @@
-.concept-search {
-  margin-top: 12px;
-  padding: 0 16px;
-  color: #f5f3e9;
-  background: #132339;
-  overflow-wrap: anywhere;
-}
 .concept-search summary {
   min-height: 44px;
   padding-block: 10px;
-  color: #f4cf82;
+  color: var(--gold);
   cursor: pointer;
 }
 .concept-search[open] { padding-bottom: 16px; }
@@ -18,35 +11,37 @@
   align-items: center;
   gap: 8px 20px;
   font-weight: bold;
-  color: #f4cf82;
+  color: var(--gold);
 }
 .concept-search input {
   flex: 1 1 220px;
   min-width: 0;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #8192a8;
+  border: 1px solid var(--edge);
   font: inherit;
   font-weight: normal;
-  color: #fff;
+  color: var(--ink);
 }
-.concept-search input::placeholder, .concept-search p { color: #d2dcea; }
-.concept-search :focus-visible { outline: 2px solid #f4cf82; outline-offset: 3px; }
+.concept-search input::placeholder, .concept-search p { color: var(--text); }
+.concept-search :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .concept-search p:not(:empty) { margin-top: 10px; line-height: 1.7; }
 .search-results, .search-exam-sources { margin: 0; padding: 0; list-style: none; }
-.search-results > li { border-top: 1px solid #50617b; margin-top: 12px; padding-bottom: 10px; }
+.search-results > li { border-top: 1px solid var(--line); margin-top: 12px; padding-bottom: 10px; }
 .search-result-concept { display: block; min-height: 44px; padding-block: 12px 0; }
 .search-result-concept:hover strong { text-decoration: underline; }
-.search-result-concept strong { font: bold 1.15rem Georgia, serif; margin-right: 12px; }
-.search-evidence { display: inline-block; color: #f4cf82; }
+.search-result-concept strong { font: bold 1.15rem var(--serif); margin-right: 12px; }
+.search-evidence { display: inline-block; color: var(--gold); }
 .search-exam-status summary { font-weight: bold; }
 .search-exam-sources > li + li { margin-top: 12px; }
 .search-exam-sources a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #f4cf82;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.search-exam-review { display: block; color: #d2dcea; }
+.search-exam-review { display: block; color: var(--text); }
+.concept-search { border-bottom: 1px solid var(--line); }
+.concept-search > summary { font-weight: 600; padding-block: 14px; color: var(--text); }

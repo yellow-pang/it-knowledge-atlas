@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import "./study-screen.css";
 
@@ -9,10 +8,6 @@ export function StudyScreen({ title, description, children }: {
 }) {
   return (
     <main className="shell study-screen">
-      <header className="site-header">
-        <Link className="brand" href="/">IT KNOWLEDGE ATLAS</Link>
-        <Link className="back" href="/">← 오늘의 학습</Link>
-      </header>
       <div className="study-screen-title">
         <h1>{title}</h1>
         {description && <p>{description}</p>}

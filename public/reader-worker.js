@@ -1,11 +1,11 @@
-const cacheName = "atlas-reader-v2";
+const cacheName = "atlas-reader-v3";
 const reader = "/reader.html";
 const files = [reader, "/reader.js", "/reader.svg", "/manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(Promise.all([self.clients.claim(), caches.delete("atlas-reader-v1")]));
+  event.waitUntil(Promise.all([self.clients.claim(), caches.delete("atlas-reader-v1"), caches.delete("atlas-reader-v2")]));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;

@@ -1,0 +1,41 @@
+.today-start {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  padding-block: clamp(38px, 5vw, 64px);
+  border-bottom: 1px solid var(--edge);
+}
+.today-start h1 { font-size: clamp(2.5rem, 5vw, 4.3rem); margin: 12px 0; line-height: 1.16; }
+.today-start p:not(.eyebrow) { color: var(--text); }
+.today-start .inline-actions { margin-top: 24px; }
+.today-start figcaption { color: var(--muted); font-size: .875rem; text-align: center; margin-top: 12px; }
+.today-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8%; }
+.today-grid section { margin-top: 36px; }
+.today-grid h2 { margin-bottom: 16px; }
+.today-grid h2 span { color: var(--gold); font: italic 1.2rem Georgia, serif; margin-left: 6px; }
+.concept-list li, .today-grid section > details, .offline { border-top: 1px solid var(--line); }
+.concept-list a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding-block: 15px;
+  font-weight: 600;
+}
+.concept-list small, .concept-list a span:last-child, .today-grid summary { color: var(--muted); font-size: .94rem; font-weight: 400; }
+.today-grid section > details > summary, .offline { display: block; padding-block: 14px; color: var(--text); font-size: 1rem; }
+.today-grid section > details > summary::after { content: "+"; float: right; color: var(--gold); }
+.today-grid section > details[open] > summary::after { content: "−"; }
+.today-grid section > details > summary::-webkit-details-marker { display: none; }
+.domain-count { margin-bottom: 16px; }
+.domain-count span { float: right; color: var(--text); font-family: Georgia, serif; }
+.domain-count progress { display: block; width: 100%; height: 4px; margin-top: 10px; border: 0; background: var(--line); }
+.domain-count progress::-webkit-progress-bar { background: var(--line); }
+.domain-count progress::-webkit-progress-value { background: var(--gold); }
+@media (max-width: 760px) {
+  .today-start, .today-grid { display: block; }
+  .today-start { padding-block: 30px; }
+  .today-start h1 { margin-top: 20px; font-size: 2.6rem; }
+  .today-start .inline-actions { gap: 8px 18px; }
+  .today-start figure { margin-top: 20px; }
+  .today-start .sky { max-height: 148px; margin: auto; }
+  .today-start figcaption { margin: 0; }
+  .today-grid section { margin-top: 26px; }
+}

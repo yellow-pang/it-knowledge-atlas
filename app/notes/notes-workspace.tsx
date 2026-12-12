@@ -200,12 +200,9 @@ export function NotesWorkspace({ notes, active, concepts, domains, concept, miss
 
   return (
     <main className="shell notes-shell">
-      <header className="site-header">
-        <Link className="brand" href="/" onNavigate={event => { if (!allowLeaving()) event.preventDefault(); }}>IT KNOWLEDGE ATLAS</Link>
-        <a className="back" href="#saved-notes">저장된 노트</a>
-      </header>
       <div className="notes-title">
         <h1>학습 노트</h1>
+        <a className="back" href="#saved-notes">저장된 노트 ↓</a>
         <button type="button" className="notes-secondary" disabled={busy} onClick={() => {
           if (allowLeaving()) startNew();
         }}>새 초안</button>

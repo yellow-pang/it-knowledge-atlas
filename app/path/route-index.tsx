@@ -1,0 +1,122 @@
+import Link from "next/link";
+import { stepLabel } from "../sky";
+import { StudyLink } from "../study-navigation";
+import type { Chapter } from "./chapters";
+
+export type ExamLink = { id: string; name: string; href: string; label: string; reason: string };
+
+type IndexProps = {
+  chapters: Chapter[];
+  today: string;
+  unavailable: boolean;
+  domain: string;
+  selectedId: string;
+  inLesson: boolean;
+  select: (domain: string, id: string) => void;
+  examLinks: ExamLink[];
+};
+
+function Evidence({
+  chapters,
+  unavailable,
+  examLinks,
+}: Pick<IndexProps, "chapters" | "unavailable" | "examLinks">) {
+  const steps = new Map(chapters.flatMap((group) => group.steps.map((step) => [step.id, step] as const)));
+  return (
+    <>
+      <details>
+        <summary>선행 관계 확인</summary>
+        <p>번호는 추천 순서입니다. 먼저 알아둘 개념은 아래에서 확인하세요.</p>
+        {[...steps.values()].map((item) => (
+          <p key={item.id}>
+            {item.name} ·{" "}
+            {item.prerequisites.length
+              ? item.prerequisites.map((link) =>
+                  link.name ? (
+                    <Link key={link.id} target="_blank" href={`/concepts/${link.id}`}>
+                      {link.name}
+                      {!unavailable && (link.date ? " (평가함)" : " (미학습)")} ↗{" "}
+                    </Link>
+                  ) : (
+                    `원본 없음 · ${link.id}`
+                  ),
+                )
+              : "선행 개념 없음"}
+          </p>
+        ))}
+      </details>
+      <details>
+        <summary>확인된 기술사 영역 연결</summary>
+        {examLinks.length ? (
+          examLinks.map((link) => (
+            <div key={link.id + link.href}>
+              <StudyLink href={link.href}>
+                {link.name} · {link.label}
+              </StudyLink>
+              <p>{link.reason}</p>
+            </div>
+          ))
+        ) : (
+          <p>확인된 연결이 없습니다.</p>
+        )}
+      </details>
+    </>
+  );
+}
+
+export function RouteIndex({
+  chapters,
+  today,
+  unavailable,
+  domain,
+  selectedId,
+  inLesson,
+  select,
+  examLinks,
+}: IndexProps) {
+  return (
+    <aside className="route-index">
+      <h2>추천 순서</h2>
+      {chapters.map((group) => (
+        <section key={group.domain}>
+          <h3>{group.title}</h3>
+          <ol className="steps">
+            {group.steps.map((item, i) => {
+              const active = group.domain === domain && item.id === selectedId;
+              const review = item.date && item.date <= today;
+              const status = unavailable ? "확인 불가" : review ? "복습" : item.date ? "평가함" : "새 개념";
+              const label = (
+                <>
+                  <span className="step-number">{stepLabel(i + 1)}</span>
+                  <strong>{item.name}</strong>
+                  <small>{item.unresolved ? "순서 확인 필요" : status}</small>
+                </>
+              );
+              return (
+                <li key={item.id}>
+                  {inLesson ? (
+                    <button
+                      aria-current={active ? "step" : undefined}
+                      onClick={() => select(group.domain, item.id)}
+                    >
+                      {label}
+                    </button>
+                  ) : (
+                    <Link
+                      aria-current={active ? "step" : undefined}
+                      prefetch={false}
+                      href={`/path?concept=${item.id}&domain=${group.domain}`}
+                    >
+                      {label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+      <Evidence chapters={chapters} unavailable={unavailable} examLinks={examLinks} />
+    </aside>
+  );
+}
