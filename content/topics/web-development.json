@@ -43,5 +43,105 @@
       "derived-state",
       "keyed-list"
     ]
+  },
+  {
+    "id": "semantic-structure",
+    "question": "페이지에서 제목을 훑고 주요 내용에 바로 가려면 어떤 구조가 필요할까?",
+    "conceptIds": [
+      "html-heading",
+      "html-landmark",
+      "html-link",
+      "html-button"
+    ]
+  },
+  {
+    "id": "image-text",
+    "question": "페이지에서 그림을 빼도 사용자가 같은 뜻을 이해하고 동작을 고를 수 있을까?",
+    "conceptIds": [
+      "alt-informative",
+      "alt-decorative",
+      "alt-functional",
+      "alt-complex"
+    ]
+  },
+  {
+    "id": "form-meaning",
+    "question": "입력 항목의 목적과 선택 범위를 어떻게 알려 줄까?",
+    "conceptIds": [
+      "html-label",
+      "html-fieldset",
+      "html-radio",
+      "html-checkbox"
+    ]
+  },
+  {
+    "id": "form-values",
+    "question": "폼에서 눈으로 본 값과 실제 전송되는 값은 왜 다를까?",
+    "conceptIds": [
+      "html-select",
+      "html-disabled",
+      "html-required",
+      "html-step"
+    ]
+  },
+  {
+    "id": "table-navigation",
+    "question": "표의 숫자를 읽거나 키보드로 화면을 이동할 때 현재 위치를 어떻게 알 수 있을까?",
+    "conceptIds": [
+      "table-caption",
+      "table-headers",
+      "keyboard-order",
+      "focus-visible"
+    ]
+  },
+  {
+    "id": "cascade-resolution",
+    "question": "같은 글자에 여러 색을 지정하면 무엇이 보일까?",
+    "conceptIds": [
+      "css-selector",
+      "css-inheritance",
+      "css-specificity",
+      "css-custom-property"
+    ]
+  },
+  {
+    "id": "layout-width",
+    "question": "너비 300픽셀인 상자가 왜 좁은 화면을 넘을까?",
+    "conceptIds": [
+      "css-box",
+      "css-box-sizing",
+      "css-margin-collapse",
+      "css-overflow"
+    ]
+  },
+  {
+    "id": "flex-sizing",
+    "question": "한 줄의 여유 공간과 모자란 공간을 자식 요소가 어떻게 나눌까?",
+    "conceptIds": [
+      "flex-direction",
+      "flex-basis",
+      "flex-grow",
+      "flex-shrink"
+    ]
+  },
+  {
+    "id": "grid-placement",
+    "question": "격자에서 열의 너비와 카드가 차지할 칸 수를 어떻게 정할까?",
+    "conceptIds": [
+      "grid-tracks",
+      "grid-gap",
+      "grid-repeat",
+      "grid-lines"
+    ]
+  },
+  {
+    "id": "responsive-ui",
+    "question": "기기 크기와 사용자 설정에 맞게 화면을 어떻게 조정할까?",
+    "conceptIds": [
+      "viewport-meta",
+      "media-query",
+      "container-query",
+      "reduced-motion"
+    ]
   }
 ]
