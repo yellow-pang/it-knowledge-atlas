@@ -14,6 +14,20 @@ jobs:
     name: 코드·콘텐츠 검사
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16.11-alpine
+        env:
+          POSTGRES_DB: atlas_test
+          POSTGRES_USER: atlas_test
+          POSTGRES_PASSWORD: atlas_test
+        ports:
+          - '127.0.0.1:55433:5432'
+        options: >-
+          --health-cmd "pg_isready -U atlas_test -d atlas_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - name: 소스 가져오기
         uses: actions/checkout@v6
@@ -35,3 +49,28 @@ jobs:
         run: npm run lint
       - name: 프로덕션 빌드
         run: npm run build
+      - name: 테스트 DB 마이그레이션과 로그인·복습 통합 검사
+        env:
+          TEST_DATABASE_URL: postgresql://atlas_test:atlas_test@127.0.0.1:55433/atlas_test
+          TEST_APP_URL: http://127.0.0.1:34019
+          # 프로덕션 인증에서 요구하는 HTTPS Origin을 루프백 요청 헤더에 넣는다.
+          TEST_APP_ORIGIN: https://127.0.0.1:34019
+          TEST_AUTH_USERNAME: atlas-ci
+        run: |
+          DATABASE_URL="$TEST_DATABASE_URL" node node_modules/node-pg-migrate/bin/node-pg-migrate.js up
+
+          TEST_AUTH_PASSWORD=$(node -p "require('node:crypto').randomBytes(18).toString('hex')")
+          export TEST_AUTH_PASSWORD
+          password_hash=$(node -e '
+            const { randomBytes, scryptSync } = require("node:crypto");
+            const salt = randomBytes(16);
+            const hash = scryptSync(process.env.TEST_AUTH_PASSWORD, salt, 64);
+            console.log(`scrypt:${salt.toString("hex")}:${hash.toString("hex")}`);
+          ')
+
+          DATABASE_URL="$TEST_DATABASE_URL" APP_ORIGIN="$TEST_APP_ORIGIN" AUTH_USERNAME="$TEST_AUTH_USERNAME" \
+            AUTH_PASSWORD_HASH="$password_hash" ./node_modules/.bin/next start --hostname 127.0.0.1 --port 34019 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true; wait "$app_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry-connrefused --retry 20 --retry-delay 1 --max-time 2 "$TEST_APP_URL/login" >/dev/null
+          node --test tests/review.integration.mjs

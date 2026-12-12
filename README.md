@@ -52,7 +52,7 @@ Node.js 22.12 이상과 npm이 필요합니다. `npm ci` 후 `npm run dev`를 �
 
 `npm test`, `npm run content:check`, `npm run typecheck`, `npm run lint`, `npm run build`로 검사합니다.
 
-GitHub Actions CI는 `main` 브랜치에 대한 push와 pull request에서 위 검사를 GitHub 호스팅 Linux 환경과 Node.js 24로 실행합니다. 운영 서버·DB·비밀정보에는 접근하지 않으며 자동 배포는 하지 않습니다. 별도 DB가 필요한 통합 테스트와 실제 Mac mini·스마트폰 검증은 이 CI에 포함되지 않습니다. 워크플로의 GitHub 실행 결과는 push 후 확인해야 합니다. 표준 호스팅 러너의 비용은 저장소 공개 여부와 계정 무료 사용량에 따라 달라질 수 있으므로 [GitHub 요금 안내](https://docs.github.com/en/actions/concepts/billing-and-usage)와 계정 사용량을 확인합니다.
+GitHub Actions CI는 `main` 브랜치에 대한 push와 pull request에서 위 검사를 GitHub 호스팅 Linux 환경과 Node.js 24로 실행합니다. 운영 서버·DB·비밀정보에는 접근하지 않으며 자동 배포는 하지 않습니다. 빌드 후 격리된 PostgreSQL 16에서 마이그레이션과 [복습 통합 테스트](#복습과-테스트)를 실행합니다. 실제 Mac mini와 스마트폰은 별도로 검증해야 합니다. 워크플로의 GitHub 실행 결과는 push 후 확인해야 합니다. 표준 호스팅 러너의 비용은 저장소 공개 여부와 계정 무료 사용량에 따라 달라질 수 있으므로 [GitHub 요금 안내](https://docs.github.com/en/actions/concepts/billing-and-usage)와 계정 사용량을 확인합니다.
 
 Codex 샌드박스에서는 기본 Turbopack 빌드가 내부 포트 바인딩 제한으로 `EPERM`을 반환할 수 있습니다. 5-C-1에서 `npx next build --webpack`이 성공했고, 5-C-2에서는 운영 Dockerfile의 기본 `npm run build`를 포함한 이미지 빌드가 성공했습니다.
 
@@ -93,7 +93,16 @@ Codex 샌드박스에서는 기본 Turbopack 빌드가 내부 포트 바인딩 �
 
 평가일은 Asia/Seoul 기준이며 다시·어려움·기억남은 각각 1·3·7일 뒤 복습합니다. 이 규칙은 개인화 알고리즘이 아니라 초기 학습 흐름을 위한 고정 규칙입니다. 이력과 현재 상태는 한 트랜잭션에 저장하며 삭제된 콘텐츠의 기록도 보존합니다. 저장 응답을 받지 못하면 현재 상세 화면에서 같은 요청으로 재시도할 수 있습니다. 요청 ID는 화면을 떠나거나 새로고침하면 유지되지 않으므로, 응답을 받지 못한 상태에서 화면을 벗어나면 기존 요청으로 재시도할 수 없고, 다시 평가하면 이력이 중복될 수 있습니다. DB 연결 또는 마이그레이션이 없으면 오늘의 진도를 표시하지 않습니다.
 
-통합 테스트 `tests/review.integration.mjs`는 마이그레이션을 적용한 **별도의 빈 로컬 `atlas_test` DB**와 그 DB에 연결한 테스트 서버가 필요합니다. `TEST_DATABASE_URL`과 `TEST_APP_URL`을 지정하여 `node --test tests/review.integration.mjs`로 실행합니다. 테스트는 이력과 테스트용 DB 트리거를 생성하므로 개발·운영 DB에서 실행하지 마세요. 테스트 덤프의 별도 DB 복원을 확인했으며 운영 백업의 별도 볼륨 복원은 아직 검증하지 않았습니다.
+[복습 통합 테스트](tests/review.integration.mjs)는 로그인과 세션 쿠키, 잘못된 Origin·미인증 요청 차단, 첫 평가와 재평가, 중복 요청 처리를 확인합니다. DB 쓰기를 강제로 실패시켜 이력과 상태가 함께 롤백되는지, 같은 요청으로 재시도할 수 있는지도 검사합니다. 홈·상세 HTML을 확인하고 시험 연계 화면 조회 전후의 이력·예정일을 비교합니다.
+
+**개발·운영 DB에서는 실행하지 마세요.** 테스트가 이력을 쓰고 임시 트리거를 만듭니다. 로컬에서 [CI](.github/workflows/ci.yml)를 재현하려면 다음 순서를 따릅니다.
+
+1. 개인 설정 파일과 운영 환경 변수가 없는 작업 폴더에서 Node.js 24로 `npm ci`와 `npm run build`를 실행합니다. CI의 PostgreSQL 16 서비스와 같은 설정으로 별도의 빈 `atlas_test` DB를 `127.0.0.1:55433`에 준비합니다.
+2. 별도 Bash 셸에서 CI의 통합 검사 단계에 있는 `TEST_DATABASE_URL`, `TEST_APP_URL`, `TEST_APP_ORIGIN`, `TEST_AUTH_USERNAME`을 각각 명시된 값으로 `export`하고 해당 단계의 `run` 블록을 실행합니다. 마이그레이션 후 일회용 `TEST_AUTH_PASSWORD`와 서버용 해시를 생성하고 테스트 서버를 띄워 `node --test tests/review.integration.mjs`를 실행합니다.
+
+CI는 로컬 HTTP(`TEST_APP_URL`)로 접속하고 HTTPS 주소(`TEST_APP_ORIGIN`)를 서버의 `APP_ORIGIN`과 요청의 Origin 헤더에 설정합니다. Node가 쿠키를 직접 전달하므로 실제 TLS 연결과 브라우저의 쿠키 전송 동작은 별도로 확인해야 합니다.
+
+테스트 덤프의 별도 DB 복원을 확인했으며 운영 백업의 별도 볼륨 복원은 아직 검증하지 않았습니다.
 
 ## 개인 로그인 설정
 

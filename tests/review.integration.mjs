@@ -1,61 +1,175 @@
 // 별도의 빈 테스트 DB와 테스트 서버에서만 실행한다.
-import { test, after } from 'node:test';
+import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import pg from 'pg';
-const dbUrl = process.env.TEST_DATABASE_URL;
-const appUrl = process.env.TEST_APP_URL;
-if (!dbUrl || !appUrl) throw new Error('TEST_DATABASE_URL과 TEST_APP_URL이 필요합니다.');
-const parsed = new URL(dbUrl);
-if (!['localhost', '127.0.0.1'].includes(parsed.hostname) || parsed.pathname !== '/atlas_test' || !['localhost', '127.0.0.1'].includes(new URL(appUrl).hostname)) throw new Error('로컬 atlas_test 전용 DB와 서버만 허용합니다.');
-const pool = new pg.Pool({ connectionString: dbUrl });
+
+const { TEST_DATABASE_URL, TEST_APP_URL, TEST_APP_ORIGIN, TEST_AUTH_USERNAME, TEST_AUTH_PASSWORD } = process.env;
+if (!TEST_DATABASE_URL || !TEST_APP_URL || !TEST_AUTH_USERNAME || !TEST_AUTH_PASSWORD) {
+  throw new Error('TEST_DATABASE_URL, TEST_APP_URL, TEST_AUTH_USERNAME, TEST_AUTH_PASSWORD가 필요합니다.');
+}
+
+const dbUrl = new URL(TEST_DATABASE_URL);
+const appUrl = new URL(TEST_APP_URL);
+const origin = new URL(TEST_APP_ORIGIN ?? appUrl.origin);
+const loopbackHosts = ['localhost', '127.0.0.1'];
+if (!['postgres:', 'postgresql:'].includes(dbUrl.protocol)
+  || !loopbackHosts.includes(dbUrl.hostname) || dbUrl.pathname !== '/atlas_test'
+  || dbUrl.search || dbUrl.hash) {
+  throw new Error('로컬 atlas_test 전용 DB만 허용합니다.');
+}
+for (const url of [appUrl, origin]) {
+  if (!loopbackHosts.includes(url.hostname) || !['http:', 'https:'].includes(url.protocol)) {
+    throw new Error('로컬 테스트 서버와 Origin만 허용합니다.');
+  }
+}
+
+const pool = new pg.Pool({ connectionString: dbUrl.href });
+let sessionCookie;
 after(() => pool.end());
-const send = (id, conceptId, rating) => fetch(`${appUrl}/api/reviews`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, conceptId, rating }) });
+
+function post(path, body, { requestOrigin = origin.origin, cookie } = {}) {
+  const headers = { 'Content-Type': 'application/json', Origin: requestOrigin };
+  if (cookie) headers.Cookie = cookie;
+  return fetch(new URL(path, appUrl), { method: 'POST', headers, body: JSON.stringify(body), redirect: 'manual' });
+}
+
+function sendReview(id, conceptId, rating, options = { cookie: sessionCookie }) {
+  return post('/api/reviews', { id, conceptId, rating }, options);
+}
+
+async function readPage(path) {
+  const response = await fetch(new URL(path, appUrl), { headers: { Cookie: sessionCookie }, redirect: 'manual' });
+  assert.equal(response.status, 200, path);
+  return response.text();
+}
+
+async function reviewSnapshot(concept) {
+  const state = await pool.query(
+    `SELECT concept_id, first_reviewed_at, last_reviewed_at, next_review_date::text, rule_version
+     FROM learning_state WHERE concept_id = $1`,
+    [concept],
+  );
+  const events = await pool.query(
+    `SELECT id, concept_id, rating, reviewed_at, next_review_date::text, rule_version
+     FROM review_event WHERE concept_id = $1 ORDER BY id`,
+    [concept],
+  );
+  return { state: state.rows, events: events.rows };
+}
+
+before(async () => {
+  const { rows: [db] } = await pool.query(`
+    SELECT current_database() = 'atlas_test'
+      AND to_regclass('public.auth_attempt') IS NOT NULL
+      AND to_regclass('public.auth_session') IS NOT NULL
+      AND to_regclass('public.learning_state') IS NOT NULL
+      AND to_regclass('public.review_event') IS NOT NULL AS migrated
+  `);
+  assert.equal(db.migrated, true, 'atlas_test에 인증과 복습 마이그레이션이 적용되어야 합니다.');
+
+  const response = await post('/api/auth/login', { username: TEST_AUTH_USERNAME, password: TEST_AUTH_PASSWORD });
+  assert.equal(response.status, 200, '테스트 계정 로그인');
+  const setCookie = response.headers.getSetCookie().find((value) => value.startsWith('atlas_session='));
+  assert.ok(setCookie, '로그인 응답에 세션 쿠키가 있어야 합니다.');
+  const [cookie, ...attributes] = setCookie.split(';').map((part) => part.trim());
+  const cookieAttributes = attributes.map((value) => value.toLowerCase());
+  assert.ok(cookieAttributes.includes('httponly'));
+  assert.ok(cookieAttributes.includes('samesite=lax'));
+  if (origin.protocol === 'https:') assert.ok(cookieAttributes.includes('secure'));
+
+  const token = cookie.slice('atlas_session='.length);
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const { rows: [session] } = await pool.query(
+    'SELECT EXISTS(SELECT 1 FROM public.auth_session WHERE token_hash = $1) AS stored',
+    [tokenHash],
+  );
+  assert.equal(session.stored, true, '테스트 서버의 로그인 세션이 atlas_test에 저장되어야 합니다.');
+
+  // Node fetch에는 쿠키 저장소가 없어 로그인에서 받은 세션을 직접 전달한다.
+  sessionCookie = cookie;
+});
+
+test('잘못된 Origin과 미인증 요청은 복습을 저장할 수 없다', async () => {
+  const id = randomUUID();
+  const concept = 'transaction';
+  const before = await reviewSnapshot(concept);
+  assert.equal((await sendReview(id, concept, 'again', {
+    requestOrigin: 'https://wrong-origin.invalid',
+    cookie: sessionCookie,
+  })).status, 403);
+  assert.equal((await sendReview(id, concept, 'again', {})).status, 401);
+  assert.deepEqual(await reviewSnapshot(concept), before);
+});
+
 test('첫 평가, 재평가, 멱등성, 원자성과 화면', async () => {
   const concept = 'transaction';
-  const before = await pool.query('SELECT count(*)::int AS n FROM review_event WHERE concept_id=$1', [concept]);
+  const before = await reviewSnapshot(concept);
   const id = randomUUID();
-  const first = await send(id, concept, 'again');
+  const first = await sendReview(id, concept, 'again');
   assert.equal(first.status, 200);
   const firstResult = await first.json();
-  const replay = await send(id, concept, 'again');
+  const afterFirst = await reviewSnapshot(concept);
+  assert.equal(afterFirst.state[0].next_review_date, firstResult.nextReviewDate);
+  assert.equal(afterFirst.events.length, before.events.length + 1);
+
+  const replay = await sendReview(id, concept, 'again');
+  assert.equal(replay.status, 200);
   assert.deepEqual(await replay.json(), firstResult);
-  assert.equal((await send(id, concept, 'hard')).status, 409);
-  assert.equal((await send(randomUUID(), 'does-not-exist', 'again')).status, 404);
-  assert.equal((await send(randomUUID(), concept, 'invalid')).status, 400);
-  const second = await send(randomUUID(), concept, 'remembered');
+  assert.equal((await sendReview(id, concept, 'hard')).status, 409);
+  assert.equal((await sendReview(randomUUID(), 'does-not-exist', 'again')).status, 404);
+  assert.equal((await sendReview(randomUUID(), concept, 'invalid')).status, 400);
+  assert.deepEqual(await reviewSnapshot(concept), afterFirst);
+
+  const second = await sendReview(randomUUID(), concept, 'remembered');
   assert.equal(second.status, 200);
   const next = (await second.json()).nextReviewDate;
-  const state = await pool.query('SELECT next_review_date::text, rule_version, first_reviewed_at, last_reviewed_at FROM learning_state WHERE concept_id=$1', [concept]);
-  assert.equal(state.rows[0].next_review_date, next);
-  assert.equal(state.rows[0].rule_version, 'fixed-1-3-7-v1');
-  assert.ok(state.rows[0].first_reviewed_at <= state.rows[0].last_reviewed_at);
-  const count = await pool.query('SELECT count(*)::int AS n FROM review_event WHERE concept_id=$1', [concept]);
-  assert.equal(count.rows[0].n, before.rows[0].n + 2);
+  const afterSecond = await reviewSnapshot(concept);
+  const [state] = afterSecond.state;
+  assert.equal(state.next_review_date, next);
+  assert.equal(state.rule_version, 'fixed-1-3-7-v1');
+  assert.deepEqual(state.first_reviewed_at, afterFirst.state[0].first_reviewed_at);
+  assert.equal(afterSecond.events.length, afterFirst.events.length + 1);
+
   const failedId = randomUUID();
-  await pool.query(`CREATE FUNCTION atlas_test_reject_state() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'test failure'; END $$; CREATE TRIGGER atlas_test_reject_state BEFORE INSERT OR UPDATE ON learning_state FOR EACH ROW EXECUTE FUNCTION atlas_test_reject_state()`);
-  try { assert.equal((await send(failedId, concept, 'hard')).status, 503); }
-  finally { await pool.query('DROP TRIGGER atlas_test_reject_state ON learning_state; DROP FUNCTION atlas_test_reject_state()'); }
-  assert.equal((await pool.query('SELECT count(*)::int AS n FROM review_event WHERE id=$1', [failedId])).rows[0].n, 0);
-  assert.equal((await send(failedId, concept, 'hard')).status, 200);
-  const page = await (await fetch(appUrl)).text();
-  assert.match(page, /오늘의 복습/); assert.match(page, /새로운 학습/); assert.match(page, /학습 현황/);
-  const detail = await (await fetch(`${appUrl}/concepts/${concept}`)).text();
-  assert.match(detail, /생각한 뒤 핵심 내용 확인하기/); assert.match(detail, /기억 상태를 평가해 주세요/);
+  await pool.query(`
+    CREATE FUNCTION atlas_test_reject_state() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN RAISE EXCEPTION 'test failure'; END
+    $$;
+    CREATE TRIGGER atlas_test_reject_state BEFORE INSERT OR UPDATE ON learning_state
+    FOR EACH ROW EXECUTE FUNCTION atlas_test_reject_state();
+  `);
+  try {
+    assert.equal((await sendReview(failedId, concept, 'hard')).status, 503);
+  } finally {
+    await pool.query('DROP TRIGGER atlas_test_reject_state ON learning_state; DROP FUNCTION atlas_test_reject_state()');
+  }
+  assert.deepEqual(await reviewSnapshot(concept), afterSecond);
+  const retry = await sendReview(failedId, concept, 'hard');
+  assert.equal(retry.status, 200);
+  const recovered = await reviewSnapshot(concept);
+  assert.equal(recovered.events.length, afterSecond.events.length + 1);
+  assert.ok(recovered.events.some((event) => event.id === failedId));
+  assert.equal(recovered.state[0].next_review_date, (await retry.json()).nextReviewDate);
+
+  const page = await readPage('/');
+  assert.match(page, /오늘의 복습/);
+  assert.match(page, /새로운 학습/);
+  assert.match(page, /학습 현황/);
+  const detail = await readPage(`/concepts/${concept}`);
+  assert.match(detail, /생각한 뒤 핵심 내용 확인하기/);
+  assert.match(detail, /기억 상태를 평가해 주세요/);
 });
+
 test('시험 연계 화면 조회가 기존 복습 이력과 예정일을 변경하지 않는다', async () => {
   const concept = 'isolation-level';
-  assert.equal((await send(randomUUID(), concept, 'remembered')).status, 200);
-  const snapshot = async () => ({
-    state: (await pool.query('SELECT concept_id, first_reviewed_at, last_reviewed_at, next_review_date::text, rule_version FROM learning_state WHERE concept_id=$1', [concept])).rows,
-    events: (await pool.query('SELECT id, concept_id, rating, reviewed_at, next_review_date::text, rule_version FROM review_event WHERE concept_id=$1 ORDER BY id', [concept])).rows,
-  });
-  const before = await snapshot();
-  const response = await fetch(`${appUrl}/concepts/${concept}`);
-  assert.equal(response.status, 200);
-  const detail = await response.text();
-  assert.match(detail, /2023-01-01/); assert.match(detail, /2027-01-01/);
+  assert.equal((await sendReview(randomUUID(), concept, 'remembered')).status, 200);
+  const before = await reviewSnapshot(concept);
+  const detail = await readPage(`/concepts/${concept}`);
+  assert.match(detail, /2023-01-01/);
+  assert.match(detail, /2027-01-01/);
   assert.match(detail, /im-2027-dbms-distributed-files|DBMS과 분산파일처리/);
-  assert.match(detail, /3교시/); assert.match(detail, /4번/);
-  assert.deepEqual(await snapshot(), before);
+  assert.match(detail, /3교시/);
+  assert.match(detail, /4번/);
+  assert.deepEqual(await reviewSnapshot(concept), before);
 });
