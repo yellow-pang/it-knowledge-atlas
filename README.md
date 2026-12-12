@@ -18,7 +18,7 @@ Mobile First로 하루 5~10분 학습을 목표로 합니다. 상세 범위와 �
 
 ## 제안 구성과 진행 상태
 
-초기 데이터베이스로 PostgreSQL을 채택합니다. Mac mini와 OrbStack에서 기본 운영을 확인했으며 장기 운영과 복구는 추가 검증이 필요합니다. Markdown + Git을 콘텐츠 원본으로 유지하고 PostgreSQL은 개인 기록과 향후 재생성 가능한 검색 인덱스를 담당합니다. Next.js App Router, React, TypeScript와 Tailwind CSS로 개발 환경을 구성했으며 shadcn/ui는 필요한 컴포넌트가 생길 때만 검토합니다. 첫 MVP는 온라인 우선이며 서버 연결이 필요합니다. 오프라인 읽기와 복습 기록 동기화는 후속 단계입니다. 복습은 우선 단순한 명시적 규칙으로 시작하고 `ts-fsrs`는 실제 사용 후 평가합니다. 선택 근거와 대안은 [아키텍처](docs/architecture.md)와 [DB 선택 기록](docs/decisions/001-database-selection.md)에 정리했습니다.
+초기 데이터베이스로 PostgreSQL을 채택합니다. Mac mini와 OrbStack에서 기본 운영을 확인했으며 장기 운영과 복구는 추가 검증이 필요합니다. Markdown + Git을 콘텐츠 원본으로 유지하고 PostgreSQL은 개인 기록과 향후 재생성 가능한 검색 인덱스를 담당합니다. Next.js App Router, React, TypeScript와 Tailwind CSS로 개발 환경을 구성했으며 shadcn/ui는 필요한 컴포넌트가 생길 때만 검토합니다. 첫 MVP는 온라인 우선이며 서버 연결이 필요합니다. 로컬에서 개념 한 편을 오프라인으로 읽는 기능을 추가했으며 복습 저장과 동기화에는 사용할 수 없습니다. 복습은 우선 단순한 명시적 규칙으로 시작하고 `ts-fsrs`는 실제 사용 후 평가합니다. 선택 근거와 대안은 [아키텍처](docs/architecture.md)와 [DB 선택 기록](docs/decisions/001-database-selection.md)에 정리했습니다.
 
 현재는 개념 학습과 검색, 오늘의 학습·진도·복습, 로컬 Markdown 콘텐츠 등록과 소수의 공식 시험 자료 연계를 구현했습니다. 5-C-2에서 Mac mini에 운영 앱을 배포하고 기존 Cloudflare Tunnel을 통한 HTTPS 접속과 기본 인증·복습 저장을 확인했습니다. 백업·복원, 재부팅 복구와 삼성 인터넷 상세 사용성은 남았습니다. 확인 범위는 [운영 배포 안내](docs/production-deployment.md#5-c-2-배포와-검증-결과)를 따릅니다.
 
@@ -28,7 +28,16 @@ Mobile First로 하루 5~10분 학습을 목표로 합니다. 상세 범위와 �
 4. 로컬 Markdown 등록·가져오기 — 구현; 새 콘텐츠의 앱·DB 연계 흐름은 통합 검증 필요
 5. 기술사 출제기준·기출문제 참조 연계 — 구현; AI 원문 대조 후 독립 검토와 실제 스마트폰 검증 필요
 6. 운영 배포·기본 외부 접근 — 완료; 5-D에서 모바일 상세 사용성·백업·복원·재부팅 복구 검증
-7. 필요성에 따라 답안 연습과 오프라인 기능 확장 — 계획
+7. 문제 우선 복습·학습 경로·기록·시험 범위·답안 연습·노트·오프라인 읽기 — 로컬 구현, 실행 전
+
+### 2026-12-12 로컬 변경
+
+원격 main `752f01a`의 CI 결과는 로컬의 HTTP 개념·격리 수준 비교표(`8d9ef41`)와 그 뒤의 기능을 포함하지 않습니다. **이번 기능과 운영 도구는 실행·테스트·배포하지 않았습니다.** 운영 변경 전에 기존 DB 백업과 별도 사본 복원이 우선입니다. [기능별 사용·운영 안내](docs/feature-operations.md)와 [이슈 25건 현황판](docs/context/project-status.html)을 참고하세요.
+
+- 오늘의 복습에서 문제를 먼저 엽니다. `/path`는 선행 개념과 추천 이유를, `/exam`은 출제기준별로 근거가 있는 연결과 개인 학습 상태를 보여 줍니다.
+- `/history`에서 평가한 날과 복습 예정일을 구분하고, 어려운 개념을 `/practice`에서 다시 연습합니다. 답안은 선택해 저장하고 같은 과제의 두 시도를 비교합니다. 다음 복습일은 기억 상태를 평가할 때 바뀝니다.
+- `/notes`에서 개인 초안을 작성하거나 직접 고른 Notion Markdown 파일을 가져옵니다. 일부만 골라도 초안 저장 시 파일 원문 전체를 함께 보관합니다. 검토·승인한 Markdown은 내려받아 기존 `content:import` 절차로 등록합니다. 자동 게시나 배포는 하지 않습니다.
+- 개념 상세에서 선택한 한 편을 기기에 별도 암호로 보관하고 `/reader.html`에서 읽습니다. 최신 여부 확인에는 연결이 필요합니다.
 
 기존 `yellow-pang/yelloh-pang-lab`은 오픈소스 분석·실험 저장소로 유지하고, 이 프로젝트에서는 필요할 때 출처 링크로 참조합니다. 자동 수집은 MVP에 포함하지 않습니다.
 
@@ -59,7 +68,7 @@ Codex 샌드박스에서는 기본 Turbopack 빌드가 내부 포트 바인딩 �
 
 개발 DB는 프로젝트 전용 Compose 볼륨에 저장됩니다. `docker compose --env-file .env.local stop`은 컨테이너만 중지하며 데이터를 보존합니다. 볼륨은 백업이 아니고 `down -v`는 데이터를 삭제합니다. 비밀번호는 DB 최초 생성 시 적용되며 기존 볼륨의 비밀번호를 자동 변경하지 않습니다. 운영 데이터는 이 환경에 넣지 않습니다. DB 포트는 루프백에만 게시하지만 OrbStack의 컨테이너 직접 접근 등 다른 경로는 별도 점검이 필요합니다. DB 확인 경로는 개발 환경에서도 로그인해야 하며 운영에서는 404입니다.
 
-스키마 변경은 PostgreSQL 전용 `node-pg-migrate`를 사용합니다. ORM 없이 스키마 변경을 관리하기 위한 선택입니다. `npm run migrate -- create 변경이름`으로 마이그레이션을 만들고 검토한 뒤 `npm run migrate -- up`으로 적용합니다. 명령은 `.env.local`의 `DATABASE_URL`을 읽으므로 실행 전 반드시 개발 DB를 가리키는지 확인하세요. 학습 상태와 복습 이력 마이그레이션을 적용해야 저장할 수 있습니다. 운영 배포와 백업·복구는 [운영 배포 안내](docs/production-deployment.md)를 따릅니다.
+스키마 변경은 PostgreSQL 전용 `node-pg-migrate`를 사용합니다. ORM 없이 스키마 변경을 관리하기 위한 선택입니다. `npm run migrate -- create 변경이름`으로 마이그레이션을 만들고 검토한 뒤 `npm run migrate -- up`으로 적용합니다. 명령은 `.env.local`의 `DATABASE_URL`을 읽으므로 실행 전 반드시 개발 DB를 가리키는지 확인하세요. 학습 상태와 복습 이력 외에 노트와 답안 연습에도 각각의 마이그레이션이 필요합니다. 운영 배포와 백업·복구는 [운영 배포 안내](docs/production-deployment.md)를 따릅니다.
 
 운영 구성과 병합 후 배포·백업 절차는 [Mac mini 운영 배포](docs/production-deployment.md)를, 배포할 때의 설정·검증 기록은 [운영 배포 점검표](docs/deployment-checklist.md)를 참고하세요. 최종 운영 서비스는 병합된 main의 검증된 커밋으로 실행합니다.
 
@@ -67,6 +76,8 @@ Codex 샌드박스에서는 기본 Turbopack 빌드가 내부 포트 바인딩 �
 
 - [비전과 성공 기준](docs/vision.md)
 - [MVP와 완료 조건](docs/mvp.md)
+- [진행 기록과 다음 검증](docs/context/study-progress.md)
+- [후속 기술과 콘텐츠 이용 범위 검토](docs/adoption-decisions.md)
 - [학습 모델](docs/learning-model.md)
 - [콘텐츠 작성과 가져오기](docs/content-workflow.md)
 - [아키텍처와 운영 방향](docs/architecture.md)
@@ -86,7 +97,7 @@ Codex 샌드박스에서는 기본 Turbopack 빌드가 내부 포트 바인딩 �
 
 `domains`는 일반 분야 ID 배열, `relations`는 대상 ID와 `prerequisite`(이 개념의 선행 개념), `related`, `compare` 유형의 배열입니다. 역방향은 화면에서 계산하므로 원본에 반대쪽 관계를 추가할 필요가 없습니다. 검색용 `aliases`와 `tags`는 선택 항목으로 비어 있지 않은 문자열을 배열에 담습니다. `examAreaIds`는 예약 필드이며 현재 빈 배열만 허용합니다. 시험 연결은 별도 시험 자료에서 개념 ID를 참조합니다. 공식 원문을 대조하기 전에는 출제 사실을 추정하지 않습니다. `sources`에는 URL, 확인일과 대조 범위를 남기고, `verification`과 `aiAssistance`를 별도로 기록합니다. 검토 기록 기능이 아직 없으므로 `verified`는 허용하지 않습니다.
 
-`summary`는 30초 요약이고 본문은 원리와 사례를 담은 3분 학습 설명입니다. `recall.question`에는 개념별 회상 질문을, `recall.answer`에는 먼저 생각한 뒤 확인할 키워드 또는 목차를 작성합니다. 답안은 저장하지 않습니다.
+`summary`는 30초 요약이고 본문은 원리와 사례를 담은 3분 학습 설명입니다. `recall.question`에는 개념별 회상 질문을, `recall.answer`에는 먼저 생각한 뒤 확인할 키워드 또는 목차를 작성합니다. 상세에서 떠올린 답은 기록하지 않습니다. 별도 답안 연습에서 저장한 시도는 PostgreSQL에 남습니다.
 
 `npm run content:check`는 모든 파일의 형식, 필수 값, 중복 ID와 관계 참조를 검사합니다. 앱도 콘텐츠를 읽을 때 같은 검사를 수행하고 오류가 있으면 실패합니다. 콘텐츠 수정 후 `npm test`와 함께 실행하세요. 기술사 회상 질문은 일반 학습 과제이며 기출문제가 아닙니다. 시험 자료는 `content/exams/*.md`에 별도 버전과 출처로 관리하며 같은 명령으로 참조를 검사합니다. 격리 수준을 2023~2026 및 2027~2030 기준의 DBMS 관련 항목과 제137회 3교시 4번에 연결했습니다. 두 버전에서 격리 수준을 DBMS 항목에 연결한 것은 공식 원문의 직접 명시가 아닌 해석입니다. AI가 공식 원문과 대조했으며 독립 검토는 남았습니다.
 
