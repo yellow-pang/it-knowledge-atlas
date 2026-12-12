@@ -1,0 +1,75 @@
+[
+  {
+    "id": "decide-it-investments",
+    "question": "어떤 사업에 먼저 투자하고 누가 결정을 내릴까?",
+    "conceptIds": [
+      "project-governance",
+      "project-portfolio-management",
+      "programme-management"
+    ]
+  },
+  {
+    "id": "measure-business-benefits",
+    "question": "시스템을 바꿀 이유와 실제 효과를 어떻게 확인할까?",
+    "conceptIds": [
+      "business-case",
+      "benefits-management",
+      "stakeholder-engagement"
+    ]
+  },
+  {
+    "id": "define-and-control-scope",
+    "question": "맡은 일을 어디까지 나누고 새 요청은 어떻게 반영할까?",
+    "conceptIds": [
+      "project-scope",
+      "work-breakdown-structure",
+      "project-baseline",
+      "project-change-control"
+    ]
+  },
+  {
+    "id": "compute-project-duration",
+    "question": "어느 작업이 늦어지면 전체 일정도 밀릴까?",
+    "conceptIds": [
+      "schedule-dependency",
+      "critical-path",
+      "schedule-float"
+    ]
+  },
+  {
+    "id": "manage-risk-and-issues",
+    "question": "발생할 수 있는 일과 이미 드러난 문제를 어떻게 다룰까?",
+    "conceptIds": [
+      "project-risk-management",
+      "risk-register",
+      "project-issue-management"
+    ]
+  },
+  {
+    "id": "measure-earned-value",
+    "question": "돈을 덜 썼다면 예정대로 효율적으로 일한 걸까?",
+    "conceptIds": [
+      "earned-value-management",
+      "schedule-performance-index",
+      "cost-performance-index"
+    ]
+  },
+  {
+    "id": "scrum-commitments",
+    "question": "스크럼 팀은 이번에 무엇을 어디까지 끝낼지 어떻게 정할까?",
+    "conceptIds": [
+      "product-backlog",
+      "sprint-goal",
+      "definition-of-done"
+    ]
+  },
+  {
+    "id": "observe-kanban-flow",
+    "question": "시작한 일은 많은데 끝난 일이 적다면 어디를 살펴볼까?",
+    "conceptIds": [
+      "kanban",
+      "work-in-progress-limit",
+      "kanban-flow-metrics"
+    ]
+  }
+]

@@ -20,6 +20,7 @@ export function domainLabel(id: string) {
   if (id === "data-structures") return "자료구조·알고리즘";
   if (id === "database") return "데이터베이스";
   if (id === "infrastructure") return "인프라·운영";
+  if (id === "it-management") return "IT 전략·관리";
   if (id === "network") return "네트워크";
   if (id === "security") return "정보보안";
   if (id === "software-engineering") return "소프트웨어 공학";
