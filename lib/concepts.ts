@@ -15,8 +15,13 @@ export type Concept = {
 };
 
 export function domainLabel(id: string) {
+  if (id === "ai") return "인공지능·LLM";
+  if (id === "computer-systems") return "컴퓨터 구조·운영체제";
+  if (id === "data-structures") return "자료구조·알고리즘";
   if (id === "database") return "데이터베이스";
+  if (id === "infrastructure") return "인프라·운영";
   if (id === "network") return "네트워크";
+  if (id === "software-engineering") return "소프트웨어 공학";
   return id;
 }
 

@@ -14,23 +14,41 @@ const state = (concept_id: string, next_review_date = "2026-12-13"): State => ({
   rule_version: "fixed-1-3-7-v1",
 });
 
-test("첫 학습은 후속 개념의 조건을 가장 많이 채우는 선행 개념을 추천한다", () => {
-  const first = recommend(concepts, [], today);
-  assert.equal(first?.concept.id, "transaction");
-  assert.match(first?.reason ?? "", /후속 개념 4개/);
-
-  const second = recommend(concepts, [state("transaction"), state("http-idempotency")], today);
-  assert.ok(second);
-  assert.ok(second.concept.relations.some(relation => relation.type === "prerequisite" && relation.id === "transaction"));
-  assert.match(second.reason, /선행 개념에 학습 기록이 있습니다/);
-});
-
-test("순환과 누락을 보류하고 관계가 정상인 경로를 이어서 추천한다", () => {
-  const node = (id: string, ...prerequisites: string[]): Concept => ({
+function node(id: string, ...prerequisites: string[]): Concept {
+  return {
     ...concepts[0],
     id,
     relations: prerequisites.map(target => ({ type: "prerequisite", id: target })),
-  });
+  };
+}
+
+test("첫 학습은 후속 개념의 조건을 가장 많이 채우는 선행 개념을 추천한다", () => {
+  const graph = [
+    node("a"), node("b"), node("c", "a"), node("d", "b"), node("e", "b"), node("f", "a", "b"),
+  ];
+  const first = recommend(graph, [], today);
+  assert.equal(first?.concept.id, "b");
+  assert.match(first?.reason ?? "", /후속 개념 2개/);
+
+  const next = recommend(graph, [state("a"), state("b")], today);
+  assert.match(next?.reason ?? "", /선행 개념에 학습 기록이 있습니다/);
+});
+
+test("실제 개념은 모두 선행 학습을 마친 뒤 추천받을 수 있다", () => {
+  const learned = new Set<string>();
+  for (let i = 0; i < concepts.length; i++) {
+    const next = recommend(concepts, Array.from(learned, id => state(id)), today);
+    assert.ok(next, "남은 개념의 선행 관계를 확인하세요");
+    const { id, relations } = next.concept;
+    assert.ok(!learned.has(id), id);
+    for (const relation of relations) {
+      if (relation.type === "prerequisite") assert.ok(learned.has(relation.id), id);
+    }
+    learned.add(id);
+  }
+});
+
+test("순환과 누락을 보류하고 관계가 정상인 경로를 이어서 추천한다", () => {
   const graph = [
     node("cycle-a", "cycle-b"),
     node("cycle-b", "cycle-a"),

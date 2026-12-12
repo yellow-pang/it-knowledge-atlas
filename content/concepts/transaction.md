@@ -9,6 +9,10 @@
   "definition": "트랜잭션은 하나 이상의 데이터베이스 작업을 묶어 함께 확정하거나 취소하는 단위입니다.",
   "relations": [
     {
+      "type": "prerequisite",
+      "id": "sql-changes"
+    },
+    {
       "type": "related",
       "id": "acid"
     },

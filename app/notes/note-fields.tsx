@@ -13,7 +13,7 @@ type FieldsProps = {
 };
 
 const publicationFields = [
-  { key: "conceptId", label: "개념 ID", placeholder: "database-index", max: 100 },
+  { key: "conceptId", label: "개념 ID", placeholder: "my-index-note", max: 100 },
   { key: "definition", label: "정의" },
   { key: "summary", label: "30초 요약" },
   { key: "recallQuestion", label: "회상 질문" },
