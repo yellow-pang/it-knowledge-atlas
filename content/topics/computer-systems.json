@@ -120,5 +120,113 @@
       "twos-complement",
       "floating-point"
     ]
+  },
+  {
+    "id": "file-path-lookup",
+    "question": "터미널에서는 읽히는 파일을 서비스에서 찾지 못하는 이유는 무엇일까?",
+    "conceptIds": [
+      "absolute-relative-path",
+      "working-directory",
+      "path-resolution"
+    ]
+  },
+  {
+    "id": "unix-file-names",
+    "question": "이름을 바꾸거나 없앤 뒤에도 같은 파일이라고 판단할 수 있을까?",
+    "conceptIds": [
+      "inode-number",
+      "hard-link",
+      "symbolic-link"
+    ]
+  },
+  {
+    "id": "descriptor-lifetime",
+    "question": "같은 파일을 여는 방법에 따라 왜 다음에 읽는 글자가 달라질까?",
+    "conceptIds": [
+      "open-file-description",
+      "descriptor-duplication",
+      "unlinked-open-file"
+    ]
+  },
+  {
+    "id": "system-io-completion",
+    "question": "읽기와 쓰기 호출이 끝나면 요청한 양과 저장 결과를 어떻게 확인할까?",
+    "conceptIds": [
+      "short-read",
+      "short-write",
+      "file-fsync"
+    ]
+  },
+  {
+    "id": "file-regions",
+    "question": "긴 파일의 원하는 부분만 읽을 때 다른 작업의 읽기 위치를 바꾸지 않으려면?",
+    "conceptIds": [
+      "file-seek",
+      "positional-read",
+      "sparse-file"
+    ]
+  },
+  {
+    "id": "pipe-lifetime",
+    "question": "데이터를 다 보낸 것 같은데 파이프를 읽는 프로그램이 계속 기다리는 이유는?",
+    "conceptIds": [
+      "unix-pipe",
+      "pipe-eof",
+      "named-pipe"
+    ]
+  },
+  {
+    "id": "io-readiness",
+    "question": "여러 연결에서 지금 읽을 수 있는 대상을 어떻게 골라낼까?",
+    "conceptIds": [
+      "select-readiness",
+      "poll-events",
+      "epoll-trigger"
+    ]
+  },
+  {
+    "id": "process-image",
+    "question": "프로그램을 바꿔 실행할 때 메모리와 열린 파일 중 무엇이 이어질까?",
+    "conceptIds": [
+      "fork-copy-on-write",
+      "exec-program-image",
+      "close-on-exec"
+    ]
+  },
+  {
+    "id": "signal-intent",
+    "question": "왜 같은 알림을 여러 번 보냈는데도 처리한 횟수는 더 적을까?",
+    "conceptIds": [
+      "signal-disposition",
+      "signal-mask",
+      "standard-signal-coalescing"
+    ]
+  },
+  {
+    "id": "mapped-file-updates",
+    "question": "메모리로 연 파일을 고치면 다른 작업과 저장 장치에는 언제 보일까?",
+    "conceptIds": [
+      "file-memory-mapping",
+      "mapping-sharing",
+      "mapped-sync"
+    ]
+  },
+  {
+    "id": "page-residency-hints",
+    "question": "앞으로 읽을 범위를 알면 운영체제에 어떤 정보를 줄 수 있을까?",
+    "conceptIds": [
+      "page-residency",
+      "mapping-access-advice",
+      "file-access-advice"
+    ]
+  },
+  {
+    "id": "linux-time-bases",
+    "question": "시간이 조정되거나 기기가 잠들어도 원하는 간격을 재려면 어떤 시계를 쓸까?",
+    "conceptIds": [
+      "monotonic-clock",
+      "suspend-aware-clock",
+      "absolute-wakeup"
+    ]
   }
 ]
