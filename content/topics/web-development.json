@@ -143,5 +143,105 @@
       "container-query",
       "reduced-motion"
     ]
+  },
+  {
+    "id": "page-updates",
+    "question": "목록의 일부만 찾아 안전하게 화면에 반영하려면 어떻게 할까?",
+    "conceptIds": [
+      "dom-selector-list",
+      "dom-text",
+      "dom-class-list",
+      "dom-dataset"
+    ]
+  },
+  {
+    "id": "event-routing",
+    "question": "목록 안의 아이콘을 누르면 어느 요소가 클릭을 처리할까?",
+    "conceptIds": [
+      "event-propagation",
+      "event-target",
+      "event-default",
+      "event-delegation"
+    ]
+  },
+  {
+    "id": "form-submission",
+    "question": "입력 오류를 고친 뒤 서버에 보낼 값이 무엇인지 어떻게 확인할까?",
+    "conceptIds": [
+      "form-validity",
+      "form-custom-error",
+      "form-request-submit",
+      "form-entries"
+    ]
+  },
+  {
+    "id": "url-state",
+    "question": "필터를 바꾼 뒤 뒤로 가기로 이전 목록을 어떻게 되살릴까?",
+    "conceptIds": [
+      "url-resolution",
+      "url-parameters",
+      "history-write",
+      "history-restore"
+    ]
+  },
+  {
+    "id": "fetch-lifecycle",
+    "question": "요청이 끝났는데도 결과를 표시하지 못하면 어디부터 확인할까?",
+    "conceptIds": [
+      "fetch-options",
+      "fetch-status",
+      "fetch-json",
+      "fetch-abort"
+    ]
+  },
+  {
+    "id": "client-data",
+    "question": "새로 고침과 탭 이동 후에 남아 있어야 하는 값은 무엇일까?",
+    "conceptIds": [
+      "tab-storage",
+      "origin-storage",
+      "storage-event",
+      "indexed-db"
+    ]
+  },
+  {
+    "id": "page-observation",
+    "question": "화면의 움직임과 요소 변화를 매번 직접 읽지 않고 어떻게 알아낼까?",
+    "conceptIds": [
+      "animation-frame",
+      "resize-observer",
+      "intersection-observer",
+      "mutation-observer"
+    ]
+  },
+  {
+    "id": "native-controls",
+    "question": "접힌 설명과 대화 상자, 안내문을 키보드로도 이용하려면 어떻게 할까?",
+    "conceptIds": [
+      "html-details",
+      "html-dialog",
+      "html-inert",
+      "aria-live"
+    ]
+  },
+  {
+    "id": "performance-timeline",
+    "question": "화면을 기다린 시간 중 어디에 시간이 걸렸는지 어떻게 측정할까?",
+    "conceptIds": [
+      "performance-clock",
+      "user-timing",
+      "resource-timing",
+      "performance-observer"
+    ]
+  },
+  {
+    "id": "responsive-image",
+    "question": "작은 화면에서 필요한 이미지만 빨리 보여 주려면 어떻게 할까?",
+    "conceptIds": [
+      "image-density",
+      "image-sizes",
+      "image-picture",
+      "image-lazy"
+    ]
   }
 ]
