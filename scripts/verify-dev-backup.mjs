@@ -178,7 +178,7 @@ async function verifyApp(db) {
   const home = await request("/", { headers: { Cookie: cookie } });
   assert.equal(home.status, 200, "복원 DB 홈 조회 실패");
   const html = (await home.text()).replaceAll("<!-- -->", "");
-  const cards = html.matchAll(/<a\b[^>]*href="\/concepts\/transaction"[^>]*>([\s\S]*?)<\/a>/g);
+  const cards = html.matchAll(/<a\b[^>]*href="\/practice\?concept=transaction"[^>]*>([\s\S]*?)<\/a>/g);
   assert.ok(Array.from(cards).some(([, card]) => card.includes(`복습 예정일: ${dueDate}`)), "트랜잭션 복습 예정일 표시 실패");
   assert.match(html, /학습 시작 1개/, "홈 학습 시작 1개 표시 실패");
 }
