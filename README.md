@@ -79,6 +79,8 @@ GitHub Actions CI는 `main` 브랜치에 대한 push와 pull request에서 위 �
 
 ## 관련 문서
 
+새 세션에서 이 저장소를 열고 **“인수인계 최신 문서 찾아서 이어서 진행해줘”**라고 요청하면 [최신 인수인계](docs/context/latest.md)와 이후 변경을 확인하고 다음 작업을 이어갑니다.
+
 - [학습 기능 사용설명서](docs/user-guide.html)
 - [비전과 성공 기준](docs/vision.md)
 - [MVP와 완료 조건](docs/mvp.md)
