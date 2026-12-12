@@ -144,6 +144,23 @@
       },
       "verification": "verified",
       "review": "2026-11-01 AI 원문 대조: 교시·번호·주제; 독립 검토 전"
+    },
+    {
+      "id": "information-management-137-1-7",
+      "trackId": "information-management",
+      "session": 137,
+      "year": 2025,
+      "period": 1,
+      "question": 7,
+      "location": "첨부 PDF 1쪽 상단 1교시, 7번",
+      "source": {
+        "title": "Q-Net 제137회 정보관리기술사 문제지",
+        "url": "https://www.q-net.or.kr/cst006.do?artlSeq=5242749&brdId=Q006&code=1203&gSite=Q&id=cst00602",
+        "checked": "2026-12-12",
+        "scope": "제137회 1교시 7번 주제 대조 · 트랜스포머와 MoE"
+      },
+      "verification": "verified",
+      "review": "2026-12-12 AI가 공식 PDF의 교시 표시와 문항 번호·주제를 대조함. 사람의 독립 검토 전."
     }
   ],
   "questionRelations": [
@@ -153,6 +170,13 @@
       "reason": "문항이 트랜잭션 격리 수준과 그 수준에 따른 이상 현상을 직접 다룬다.",
       "verification": "verified",
       "review": "2026-11-01 AI 원문과 개념 대조; 독립 검토 전"
+    },
+    {
+      "conceptId": "transformer",
+      "paperId": "information-management-137-1-7",
+      "reason": "두 구조 중 트랜스포머의 구성과 동작을 연습한다. MoE의 전문가 선택은 별도 학습이 필요하다.",
+      "verification": "verified",
+      "review": "2026-12-12 AI가 문항과 개념의 공통 범위를 대조함. 사람의 독립 검토 전."
     }
   ]
 }

@@ -81,7 +81,7 @@ export async function StudyPath({
           initialAttempts={attempts}
           requestedTaskId={typeof query.task === "string" ? query.task : undefined}
           reference={{
-            answer: concept.recall.answer,
+            recall: concept.recall,
             verification: concept.verification,
             aiAssistance: concept.aiAssistance,
             sources: concept.sources,

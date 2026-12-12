@@ -28,7 +28,7 @@ export type PracticePrompt =
   | { kind: "exam"; title: string; url: string; location: string };
 
 export type PracticeTaskSnapshot = PracticePrompt & { revision: string };
-export type PracticeTask = { id: string; snapshot: PracticeTaskSnapshot; evidence?: { checked: string; review: string } };
+export type PracticeTask = { id: string; snapshot: PracticeTaskSnapshot; evidence?: { checked: string; review: string; reason: string } };
 
 export const emptyPracticeAnswer: PracticeAnswer = {
   outline: "",

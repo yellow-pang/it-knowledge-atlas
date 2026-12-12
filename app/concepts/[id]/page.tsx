@@ -99,7 +99,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
                           ))}
                         </ul>
                       ) : (
-                        <p>이 버전에서 확인된 개념 연결이 없습니다. 출제 여부는 미확인입니다.</p>
+                        <p>이 버전에서 확인한 출제기준 영역 연결은 없습니다.</p>
                       )}
                     </details>
                   );

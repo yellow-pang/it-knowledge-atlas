@@ -10,7 +10,7 @@ import {
 import { AnswerText, PracticeHistory } from "./practice-history";
 
 export type PracticeReference = {
-  answer: string;
+  recall: Concept["recall"];
   verification: Concept["verification"];
   aiAssistance: string;
   sources: Concept["sources"];
@@ -40,7 +40,8 @@ function TaskPrompt({ task }: { task: PracticeTask }) {
   );
 }
 
-function CompareReference({ answer, reference, conceptId }: {
+function CompareReference({ answer, reference, conceptId, evidence }: {
+  evidence?: PracticeTask["evidence"];
   answer: PracticeAnswer;
   reference: PracticeReference;
   conceptId: string;
@@ -52,8 +53,15 @@ function CompareReference({ answer, reference, conceptId }: {
         {hasPracticeAnswer(answer) ? <AnswerText answer={answer} /> : <p>떠올린 내용과 개념 원본을 비교해 보세요.</p>}
       </div>
       <div>
-        <h4>개념 원본의 핵심 내용</h4>
-        <p>{reference.answer}</p>
+        {evidence ? (
+          <>
+            <h4>기출과 연결되는 부분</h4>
+            <p>{evidence.reason}</p>
+            <h4>관련 개념 연습 예시</h4>
+            <p>{reference.recall.question}</p>
+          </>
+        ) : <h4>개념 원본의 핵심 내용</h4>}
+        <p>{reference.recall.answer}</p>
         <Link className="practice-link" href={`/concepts/${conceptId}#principles`} target="_blank" rel="noreferrer">
           개념의 원리와 사례 보기 (새 탭)
         </Link>
@@ -227,7 +235,7 @@ export function PracticeEditor({
           {revealed && (
             <section className="practice-comparison">
               <h3>내 답안과 원본 비교</h3>
-              <CompareReference answer={answer} reference={reference} conceptId={conceptId} />
+              <CompareReference evidence={task.evidence} answer={answer} reference={reference} conceptId={conceptId} />
               {(hasAnswer || hasSelfReview) && (
                 <details>
                   <summary>답안 직접 점검 (선택)</summary>

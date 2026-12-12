@@ -14,6 +14,19 @@ test("실제 자료의 검증된 출제기준과 문제 위치를 검색과 상�
   ]);
   assert.deepEqual(questions.map(({ paper }) => [paper.session, paper.period, paper.question]), [[137, 3, 4]]);
   assert.deepEqual(getVerifiedExamConnections(exams, "mvcc"), { areas: [], questions: [] });
+
+  // 같은 기출을 두 관점에서 연습해도 출제기준 영역으로 자동 분류하지 않는다.
+  const searchLinks = ["lexical-search", "semantic-search"].map((id) => {
+    const connections = getVerifiedExamConnections(exams, id);
+    assert.deepEqual(connections.areas, []);
+    return connections.questions.find(({ paper }) =>
+      paper.session === 140 && paper.period === 1 && paper.question === 6,
+    );
+  });
+  const [lexical, semantic] = searchLinks;
+  assert.ok(lexical && semantic);
+  assert.equal(lexical.paper.id, semantic.paper.id);
+  assert.notEqual(lexical.relation.reason, semantic.relation.reason);
 });
 test("버전 추가 시 기존 연결을 보존한다", () => { const d = parse(data); assert.equal(d.areaRelations[0].areaId, "area"); assert.equal(d.areas[0].syllabusId, "old"); assert.equal(d.syllabi.length, 2); });
 test("중복과 잘못된 참조, 기간, 출처 및 검토를 거부한다", () => {

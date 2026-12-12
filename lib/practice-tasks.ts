@@ -33,6 +33,7 @@ export function getPracticeTasks(concept: Concept, exams: ExamData): PracticeTas
       }),
       evidence: {
         checked: paper.source.checked,
+        reason: relation.reason,
         review: [paper.review, relation.review].filter(Boolean).join(" · "),
       },
     });
