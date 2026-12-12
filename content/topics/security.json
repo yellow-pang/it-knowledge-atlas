@@ -1,5 +1,14 @@
 [
   {
+    "id": "information-security-goals",
+    "question": "성적표가 노출되거나 바뀌거나 제때 열리지 않을 때 각각 무엇을 지켜야 할까?",
+    "conceptIds": [
+      "confidentiality",
+      "data-integrity",
+      "information-availability"
+    ]
+  },
+  {
     "id": "identity-and-sessions",
     "question": "로그인한 뒤 다음 요청에서도 같은 사용자임을 어떻게 확인할까?",
     "conceptIds": [
@@ -17,6 +26,24 @@
     ]
   },
   {
+    "id": "authorization-policies",
+    "question": "같은 역할의 두 사람에게도 승인 결과가 달라질 수 있는 이유는 무엇일까?",
+    "conceptIds": [
+      "attribute-based-access-control",
+      "deny-by-default",
+      "separation-of-duties"
+    ]
+  },
+  {
+    "id": "encryption-and-signatures",
+    "question": "파일을 비밀로 전송할 때와 배포한 파일의 출처를 확인할 때 누가 어떤 키를 쓸까?",
+    "conceptIds": [
+      "symmetric-encryption",
+      "public-key-encryption",
+      "digital-signature"
+    ]
+  },
+  {
     "id": "secure-transport",
     "question": "학습 사이트와 연결할 때 통신 내용과 서버 이름은 어떻게 확인할까?",
     "conceptIds": [
@@ -31,6 +58,15 @@
       "cryptographic-hash",
       "password-salt",
       "key-stretching"
+    ]
+  },
+  {
+    "id": "security-event-records",
+    "question": "변경 과정을 확인하려면 어떤 기록을 언제까지 남겨야 할까?",
+    "conceptIds": [
+      "audit-trail",
+      "log-redaction",
+      "log-retention"
     ]
   }
 ]
