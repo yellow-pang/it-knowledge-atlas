@@ -134,3 +134,37 @@ AI가 분야별 원자료를 대조하고 새 원고를 작성했다. 다른 에
 | 소프트웨어 공학·아키텍처 20편 | [ATAM](../content/concepts/atam.md)은 모든 설계 선택을 민감점으로 해석하지 않도록 목표 달성 여부를 좌우하는 요소로 범위를 좁혔다. [종단 간 테스트](../content/concepts/end-to-end-testing.md)는 실제로 시험하는 범위에 맞춰 새 세션에서 복습 예정일을 다시 볼 수 있는지로 목표를 한정했다. |
 
 [제137~140회 문제지](exam-topics.md)를 다시 열고 새로 연결한 12문항과 기존 제139회 4교시 4번의 추가 개념을 대조했다. 제140회 1교시 5번은 품질 특성의 일부 사례만 다룬다. 특정 판본을 문항이 지정했다고 가정하지 않았다. 소프트웨어 품질의 전체 분류와 각 기출의 모범 답안은 검증 범위에 포함하지 않았다.
+
+## 2026-12-12 · 200편에서 300편으로 확장
+
+세 명의 AI 작성자가 클라우드·분산 시스템, LLM·검색·에이전트, IT 전략·관리를 25편씩 작성했다. 도구 25편은 개발 9편, 테스트 8편, 운영 8편으로 나눴다. 다른 작성자가 각각 회상 문제의 조건, 본문, 비교표와 답을 대조했다. [질문 목차](learning-paths.md)에는 도구를 소프트웨어 공학과 인프라·운영 분야에 배치했다. 각 묶음을 미리보기로 확인하고 등록한 뒤 225·250·275·300편에서 콘텐츠 검사를 통과했다.
+
+새 글 100편은 서로 다른 출처 주소 117개를 144회 인용하며 19편에 비교표가 있다. GitHub Star로 찾은 공개 구현과 개발 도구에서 사례를 골랐고, 기술 설명에 사용한 근거와 적용 범위는 각 원고에 기록했다. 모델·도구의 인기도나 순위를 주장하지 않는다. 기출과 관련 있어 보이더라도 문제지와의 직접 연결은 추가하지 않았다. 전부 사람의 독립 검토 전인 `needs_review`로 뒀다.
+
+| 검토한 글 | 초안에서 혼동할 수 있던 부분 | 수정한 이유 |
+| --- | --- | --- |
+| [고가용성](../content/concepts/high-availability.md) | 중단 중 들어온 요청은 2초 안에 처리하지 못한다 | 1분 중단 직후의 요청으로 좁혔다. 복구 직전에 도착한 요청까지 같은 지연을 겪지는 않는다. |
+| [접두부 캐싱](../content/concepts/prefix-caching.md) | 네 토큰씩 꽉 찬 블록만 재사용한다 | 처음부터 연속으로 일치해야 한다는 조건을 넣었다. 12번째 토큰이 다르면 11개가 같아도 완전한 블록은 두 개다. |
+| [진행 중 작업 수 제한](../content/concepts/work-in-progress-limit.md) | 새 작업을 받을 수 있을까 | 구현을 시작할 수 있는지 묻는다. 접수만 하고 미착수로 둘 수도 있기 때문이다. |
+| [Jest 모의 함수](../content/concepts/jest-mock-function.md) | 인수 7이 두 번 남았다 | 호출 기록을 `[[7], [7]]`로 제시했다. 한 번 호출할 때 두 인수를 준 경우와 구별한다. |
+| [벡터 검색 필터](../content/concepts/vector-search-filter.md) | 가까운 세 편에서 작년 글을 뺀다 | ‘올해 글만 남기기’로 바로잡았다. 재작년 글을 남기면 비교 조건이 달라진다. |
+
+- [Kubernetes의 HPA 산식](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)에서 목표 수와 늘릴 수를 구분했다. 네 파드가 각각 초당 평균 75건을 처리하고 목표가 50건이면 단순 비율로 전체 여섯 개, 추가 두 개다. [Qwen3.5 모델 카드](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)에서 전체와 활성 매개변수 수를 구분하고 전체 가중치를 2바이트씩 저장하는 예를 계산했다.
+- [칸반 가이드](https://kanbanguides.org/english/)와 [LangGraph 중단·재개](https://docs.langchain.com/oss/python/langgraph/interrupts)를 대조하고 분야가 다른 동음이의어를 구분하도록 검색 별칭을 ‘Kanban Throughput’, ‘LangGraph interrupt’로 구체화했다.
+- 로컬에서 [ripgrep](../content/concepts/ripgrep.md)과 [jq](../content/concepts/jq-json-filter.md) 회상 예제를 실행했다. 격리한 PostgreSQL에서 [복합 고유 제약](../content/concepts/testcontainers-database.md)의 중복 한 건이 거절되고 두 행이 남는지 확인했다. 개별 도구 전체를 설치하거나 모델 추론과 실제 클라우드 배포를 한 것은 아니다.
+
+## 2026-12-12 · 300편에서 365편으로 확장
+
+세 AI 작성자가 21편, 22편, 22편을 나눠 쓰고 서로 다른 묶음의 정의·예시·회상 문답을 대조했다. 신규 65편에는 비교표 14개와 출처 91건이 있다. 중복 URL을 제외하면 75개다. 검토 중 발견한 조건과 계산 범위를 수정했다. 학습 경험을 검토한 다른 에이전트가 두 통계 문구를 다시 읽었다. 사람의 독립 검토를 기다리는 365편 모두 `needs_review`로 두었다.
+
+- [기출 색인](exam-topics.md)의 18문항에서 공부할 개념 35편을 골랐다. 예를 들어 제138회 4교시 4번은 [패리티 비트](../content/concepts/parity-bit.md)로 손상을 알아내는 경우부터 [Go-Back-N](../content/concepts/go-back-n.md)으로 여러 프레임을 다시 보내는 경우까지 나눠 읽는다. 공식 연습 과제 25문항의 범위는 유지했다.
+- 실무 15편은 인덱스와 실행 계획, 연결 풀, Elasticsearch 검색, Prometheus 지표를 다룬다. 기초 15편은 수 표현과 정렬 4편, 이더넷과 IP 5편, SQL과 조인 6편이다. [학습 순서](learning-paths.md)에 23개 질문을 추가했다.
+
+| 대조한 글 | 초안에서 혼동할 수 있던 부분 | 수정한 내용과 확인 근거 |
+| --- | --- | --- |
+| [집계별 FILTER](../content/concepts/sql-aggregate-filter.md) | WHERE로 취소 건만 남긴 다음 전체가 네 건 이상인 지점을 묻는다. | WHERE를 빼고 취소 건수에만 FILTER를 붙인다. [PostgreSQL 집계 문서](https://www.postgresql.org/docs/18/tutorial-agg.html)와 대조하고 PostgreSQL 16.11에서 HAVING을 적용해 전체 5건, 취소 2건인 A관만 남는 것을 확인했다. |
+| [검색 조건과 점수](../content/concepts/elasticsearch-filter-context.md) | 발행 여부만 검사해도 제목의 점수가 계산되는 것으로 읽힌다. | [검색과 필터 문맥](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-filter-context)에 따라 제목은 must에서 평가하고 발행 여부는 filter에서 검사한다고 명시했다. |
+| [지표의 시계열 수](../content/concepts/prometheus-cardinality.md) | 예약 완료 수에 실패도 포함했다. | 성공과 실패를 모두 세므로 예약 처리 시도 수로 고쳤다. 지점 3개와 결과 2개의 모든 조합이 관측되고 다른 레이블이 같으면 6개다. |
+| [UML 상태 기계](../content/concepts/uml-state-machine.md) | 대출을 시작하면서 반납일을 기록한다. | 실제 반납일과 구분해 반납 예정일을 기록한다고 썼다. 결제 예시도 마감 시각과 알림 도착 순서를 명시했다. |
+| [가변 길이 서브넷 마스크](../content/concepts/variable-length-subnet-mask.md) | 큰 곳부터 배치하라는 조건만으로 시작 주소를 하나로 정했다. | 192.0.2.0부터 순서대로 배치한다는 조건을 붙였다. |
+| [중심극한정리](../content/concepts/central-limit-theorem.md) | 여러 번 평균을 구하는 것만으로 분포가 달라지는 듯하다. | [표본평균의 분포](https://www.probabilitycourse.com/chapter7/7_1_2_central_limit_theorem.php)를 설명할 때 한 묶음 안의 관측 수를 늘린다는 조건을 강조했다. |

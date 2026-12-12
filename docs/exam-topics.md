@@ -36,6 +36,31 @@
 | [제140회](../content/exams/information-management-140.md) | 3교시 2번 | [메타모픽 테스트](../content/concepts/metamorphic-testing.md) |
 | [제140회](../content/exams/information-management-140.md) | 4교시 3번 | [소프트웨어 형상관리](../content/concepts/software-configuration-management.md) |
 
+## 기출을 읽기 전에 살펴볼 개념
+
+기존 색인에서 앱 연습 과제가 없는 18문항을 골라 배경 개념 35편을 연결했다. 아래 표는 공부할 순서를 제안한다. 각 글은 문제의 일부를 설명하며 공식 답안이나 앱에 등록된 기출 과제와 구별한다. 회차별 표 위의 Q-Net 링크에서 실제 요구 사항을 확인할 수 있다.
+
+| 회차 | 교시·번호 | 학습 주제 | 먼저 읽을 글 |
+| --- | --- | --- | --- |
+| 제137회 | 1교시 5번 | 그래프 신경망(GNN) | [그래프 신경망과 이웃 정보](../content/concepts/graph-neural-network.md) |
+| 제137회 | 1교시 9번 | A/B 테스트 | [A/B 테스트](../content/concepts/ab-test.md) |
+| 제137회 | 1교시 13번 | 연관 규칙의 평가 지표 | [연관 규칙의 지지도·신뢰도·향상도](../content/concepts/association-rule-metrics.md) |
+| 제137회 | 2교시 2번 | 전자상거래 서비스 수준 협약(SLA)과 측정 지표 | [서비스 수준 지표](../content/concepts/service-level-indicator.md) → [서비스 수준 목표와 오류 예산](../content/concepts/service-level-objective.md) → [서비스 수준 협약](../content/concepts/service-level-agreement.md) |
+| 제137회 | 4교시 4번 | UML 행위 모델링의 활동·상태·유스케이스 다이어그램 | [UML 유스케이스 다이어그램](../content/concepts/uml-use-case.md) → [UML 활동 다이어그램](../content/concepts/uml-activity.md) → [UML 상태 기계 다이어그램](../content/concepts/uml-state-machine.md) |
+| 제137회 | 4교시 5번 | 유전 알고리즘의 최적화 과정 | [유전 알고리즘과 후보 선택](../content/concepts/genetic-algorithm.md) |
+| 제138회 | 1교시 4번 | 조건부 확률과 베이즈 정리 | [조건부 확률](../content/concepts/conditional-probability.md) → [베이즈 정리](../content/concepts/bayes-theorem.md) |
+| 제138회 | 1교시 7번 | 시계열의 자기회귀(AR)와 이동평균(MA) 모형 | [자기회귀 모형](../content/concepts/autoregressive-model.md) → [이동평균 모형과 예측 오차](../content/concepts/moving-average-model.md) |
+| 제138회 | 4교시 4번 | 오류 검출·정정과 정지 대기·Go-Back-N 재전송 | [패리티 비트와 오류 검출](../content/concepts/parity-bit.md) → [반복 부호와 오류 정정](../content/concepts/repetition-code.md) → [정지 대기 자동 재전송](../content/concepts/stop-and-wait.md) → [Go-Back-N 재전송](../content/concepts/go-back-n.md) |
+| 제139회 | 1교시 2번 | 대수의 법칙과 중심극한정리의 차이 | [대수의 법칙](../content/concepts/law-of-large-numbers.md) → [중심극한정리](../content/concepts/central-limit-theorem.md) |
+| 제139회 | 1교시 5번 | 서비스 중단 없는 배포 전략 | [블루그린 배포](../content/concepts/blue-green-deployment.md) → [카나리 배포와 오류율 비교](../content/concepts/canary-deployment.md) |
+| 제139회 | 1교시 6번 | 엣지와 클라우드의 연산 위치 비교 | [엣지 컴퓨팅과 연산 위치](../content/concepts/edge-computing.md) |
+| 제139회 | 1교시 9번 | 맥케이브의 순환 복잡도 | [맥케이브 순환 복잡도](../content/concepts/cyclomatic-complexity.md) |
+| 제139회 | 3교시 2번 | 분석 결과에 미치는 이상치·편향의 영향과 처리 | [표본 선택 편향](../content/concepts/sampling-bias.md) → [이상치와 대표값](../content/concepts/statistical-outlier.md) |
+| 제139회 | 3교시 3번 | 불명확한 요구사항과 기술 부채·코드 스멜·리팩터링 | [코드 냄새와 설계 점검](../content/concepts/code-smell.md) → [기술 부채와 변경 비용](../content/concepts/technical-debt.md) |
+| 제139회 | 4교시 1번 | 빅데이터의 군집화·필터링·이상치 탐지 | [K평균 군집화](../content/concepts/k-means-clustering.md) → [DBSCAN과 밀도 기반 군집화](../content/concepts/dbscan.md) |
+| 제139회 | 4교시 6번 | 슈퍼네팅·서브네팅과 가변 길이 서브넷 마스크(VLSM) | [IPv4 서브넷과 호스트 수](../content/concepts/ipv4-subnetting.md) → [가변 길이 서브넷 마스크](../content/concepts/variable-length-subnet-mask.md) → [슈퍼네팅과 경로 요약](../content/concepts/route-aggregation.md) |
+| 제140회 | 4교시 2번 | AI 학습 데이터의 확률·비확률 표본추출 | [확률 표본추출](../content/concepts/probability-sampling.md) → [비확률 표본추출](../content/concepts/nonprobability-sampling.md) |
+
 ## 제137회
 
 [Q-Net 제137회 정보관리기술사 문제지](https://www.q-net.or.kr/cst006.do?artlSeq=5242749&brdId=Q006&code=1203&gSite=Q&id=cst00602)
