@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>오프라인 읽기 · IT Knowledge Atlas</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+body{margin:0 auto;padding:20px;max-width:42rem;color:#1d3029;background:#f8f8f3;font:1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.4}header{background:#132339;color:#fff;padding:20px}header a{color:#ffdb8e}a{color:#265344}
+input,button{font:inherit;min-height:44px;box-sizing:border-box;padding:6px 12px;max-width:100%}input{width:100%}
+button{background:#254d42;color:white;border:0;margin:8px 0;cursor:pointer}button:disabled{opacity:.6}
+label{display:block}p{white-space:pre-line}#message{font-weight:bold}#remove{background:#783f30}
+</style>
+<script defer src="/reader.js"></script>
+</head>
+<body>
+<header><a href="/">← 온라인 학습</a><h1>오프라인 읽기</h1>보관 시점의 글을 읽습니다. 이 화면에서는 평가와 학습 기록을 저장할 수 없습니다.</header>
+<main>
+<p id="message" role="status"></p>
+<form hidden>
+  <p id="instruction"></p>
+  <label>오프라인 전용 암호
+    <input type="password" minlength="12" required autocomplete="off" maxlength="256">
+  </label>
+  <button type="submit"></button>
+</form>
+<button hidden id="remove">이 기기의 보관본 삭제</button>
+<article hidden></article>
+</main>
+</body></html>
