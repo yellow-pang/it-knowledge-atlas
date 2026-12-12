@@ -1,20 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import type { Domain } from "@/lib/chapters";
 import { useEffect, useRef, useState } from "react";
 import {
   emptyDraft, type NoteConcept, type NoteDraft, type NoteMutation, type NoteOriginal,
-  type NotePreview, type NoteRequest, type NoteSummary, type StudyNote,
+  type NotePage, type NotePreview, type NoteRequest, type NoteSummary, type StudyNote,
 } from "@/lib/notes";
+import { signInAgain } from "../use-resource";
 import { NoteFields } from "./note-fields";
 import { NotionImport } from "./notion-import";
 import { Publication } from "./publication";
 
 type NotesProps = {
-  notes: NoteSummary[];
+  notes: NotePage;
   active: StudyNote | null;
   concepts: NoteConcept[];
-  domains: { id: string; label: string }[];
+  domains: Domain[];
   concept?: NoteConcept;
   missing: boolean;
 };
@@ -49,7 +51,10 @@ function Notice({ message }: { message: Feedback }) {
 }
 
 export function NotesWorkspace({ notes, active, concepts, domains, concept, missing }: NotesProps) {
-  const [list, setList] = useState(notes);
+  const [list, setList] = useState(notes.items);
+  const [hasMore, setHasMore] = useState(notes.more);
+  const [loadingList, setLoadingList] = useState(false);
+  const [listError, setListError] = useState("");
   const [note, setNote] = useState<NoteSummary | null>(active);
   const [draft, setDraft] = useState(() => active?.draft ?? emptyDraft(concept?.id));
   const [storedDraft, setStoredDraft] = useState<NoteDraft | null>(draft);
@@ -77,6 +82,23 @@ export function NotesWorkspace({ notes, active, concepts, domains, concept, miss
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [hasWork]);
+
+  async function loadMore() {
+    setLoadingList(true);
+    setListError("");
+    try {
+      const response = await fetch(`/api/notes?offset=${list.length}`, { cache: "no-store" });
+      if (response.status === 401) return setListError(signInAgain);
+      if (!response.ok) throw new Error();
+      const page: NotePage = await response.json();
+      setList(current => [...current, ...page.items.filter(item => !current.some(row => row.id === item.id))]);
+      setHasMore(page.more);
+    } catch {
+      setListError("노트 목록을 불러오지 못했습니다. 다시 시도해 주세요.");
+    } finally {
+      setLoadingList(false);
+    }
+  }
 
   function allowLeaving() {
     return !hasWork || window.confirm("이 화면에 아직 저장을 확인하지 못한 입력이 있습니다. 화면을 이동할까요?");
@@ -135,7 +157,7 @@ export function NotesWorkspace({ notes, active, concepts, domains, concept, miss
       }
       const saved = result.note;
       setNote(saved);
-      setList(current => [saved, ...current.filter(item => item.id !== saved.id)]
+      setList(current => [{ ...saved, approved: Boolean(saved.approval) }, ...current.filter(item => item.id !== saved.id)]
         .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt)));
       setConflict(null);
       setPreview(null);
@@ -263,7 +285,7 @@ export function NotesWorkspace({ notes, active, concepts, domains, concept, miss
               )}
             />
           )}
-          <NotionImport concepts={concepts} blocked={hasWork} onChoose={(selection, source) =>
+          <NotionImport blocked={hasWork} onChoose={(selection, source) =>
             startNew({ ...emptyDraft(concept?.id), ...selection }, source)} />
         </div>
 
@@ -276,11 +298,17 @@ export function NotesWorkspace({ notes, active, concepts, domains, concept, miss
                   <Link href={`/notes?note=${entry.id}`} prefetch={false} aria-current={note?.id === entry.id ? "page" : undefined}
                     onNavigate={event => { if (!allowLeaving()) event.preventDefault(); }}>
                     <strong>{entry.title.trim() || "제목 없는 노트"}</strong>
-                    <span>{entry.approval ? "Markdown 승인" : "초안"} · <time dateTime={entry.updatedAt}>{dateLabel.format(new Date(entry.updatedAt))}</time></span>
+                    <span>{entry.approved ? "Markdown 승인" : "초안"} · <time dateTime={entry.updatedAt}>{dateLabel.format(new Date(entry.updatedAt))}</time></span>
                   </Link>
                 </li>
               ))}
             </ul>
+          )}
+          {listError && <p role="alert">{listError}</p>}
+          {hasMore && (
+            <button type="button" className="notes-secondary" disabled={loadingList || busy} onClick={loadMore}>
+              {loadingList ? "목록을 불러오는 중…" : "이전 노트 더 보기"}
+            </button>
           )}
         </aside>
       </div>

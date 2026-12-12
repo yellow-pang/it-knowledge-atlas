@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { DomainChoices } from "../domain-choices";
+import type { Domain } from "@/lib/chapters";
 import { RepositorySource } from "./repository-source";
 import {
   developmentTemplate, emptySource, noteBodyLimit, noteTitleLimit,
@@ -7,7 +10,7 @@ import {
 type FieldsProps = {
   draft: NoteDraft;
   concepts: NoteConcept[];
-  domains: { id: string; label: string }[];
+  domains: Domain[];
   disabled: boolean;
   onChange: (draft: NoteDraft) => void;
 };
@@ -28,10 +31,7 @@ const sourceFields: { key: keyof NoteSource; label: string; max: number; placeho
 ];
 
 export function NoteFields({ draft, concepts, domains, disabled, onChange }: FieldsProps) {
-  const conceptOptions = [...concepts];
-  for (const id of draft.conceptIds) {
-    if (!conceptOptions.some(concept => concept.id === id)) conceptOptions.push({ id, name: `${id} (현재 목록에 없음)` });
-  }
+  const [names, setNames] = useState(() => new Map(concepts.map(item => [item.id, item.name])));
 
   function putTemplate() {
     if (draft.body && !window.confirm("현재 본문 끝에 개발 경험 양식을 추가할까요?")) return;
@@ -59,7 +59,7 @@ export function NoteFields({ draft, concepts, domains, disabled, onChange }: Fie
         <input value={draft.domains} maxLength={500} onChange={event => onChange({ ...draft, domains: event.target.value })}
           placeholder="database, network" aria-describedby="notes-domains" />
       </label>
-      <p id="notes-domains" className="notes-help">분야 ID를 쉼표로 나눠 입력하세요. {domains.map(domain => `${domain.label}(${domain.id})`).join(" · ")}</p>
+      <p id="notes-domains" className="notes-help">분야 ID를 쉼표로 나눠 입력하세요. {domains.map(domain => `${domain.title}(${domain.domain})`).join(" · ")}</p>
 
       <details open={draft.sources.length > 0 || undefined}>
         <summary>출처 ({draft.sources.length})</summary>
@@ -87,19 +87,32 @@ export function NoteFields({ draft, concepts, domains, disabled, onChange }: Fie
       <details open={draft.conceptIds.length > 0 || undefined}>
         <summary>관련 개념 ({draft.conceptIds.length})</summary>
         <ul className="notes-options">
-          {conceptOptions.map(concept => {
-            const checked = draft.conceptIds.includes(concept.id);
-            return (
-              <li key={concept.id}>
+          {draft.conceptIds.map(id => (
+            <li key={id}>
+              <label>
+                <input type="checkbox" checked onChange={() =>
+                  onChange({ ...draft, conceptIds: draft.conceptIds.filter(item => item !== id) })} />
+                {names.get(id) ?? id}
+              </label>
+            </li>
+          ))}
+        </ul>
+        <DomainChoices domains={domains}>{options => (
+          <ul className="notes-options">
+            {options.filter(item => !draft.conceptIds.includes(item.id)).map(({ id, name }) => (
+              <li key={id}>
                 <label>
-                  <input type="checkbox" checked={checked} disabled={!checked && draft.conceptIds.length >= 100}
-                    onChange={() => onChange({ ...draft, conceptIds: checked ? draft.conceptIds.filter(id => id !== concept.id) : [...draft.conceptIds, concept.id] })} />
-                  {concept.name}
+                  <input type="checkbox" checked={false} disabled={draft.conceptIds.length >= 100}
+                    onChange={() => {
+                      setNames(new Map(names).set(id, name));
+                      onChange({ ...draft, conceptIds: [...draft.conceptIds, id] });
+                    }} />
+                  {name}
                 </label>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        )}</DomainChoices>
       </details>
 
       <details>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
-import { domainLabel, getConcepts } from "@/lib/concepts";
+import { getCatalog } from "@/lib/catalog";
 import { uuidPattern } from "@/lib/notes";
 import { getNote, listNotes } from "@/lib/notes-store";
 import { NotesWorkspace } from "./notes-workspace";
@@ -17,15 +17,15 @@ export default async function NotesPage({ searchParams }: {
   const noteId = typeof query.note === "string" ? query.note : undefined;
   let data;
   try {
-    const catalog = getConcepts();
+    const { byId, domains } = getCatalog();
     const [notes, active] = await Promise.all([
       listNotes(),
       noteId && uuidPattern.test(noteId) ? getNote(noteId) : null,
     ]);
-    const concepts = catalog.map(({ id, name, aliases }) => ({ id, name, aliases }));
-    const domains = [...new Set(catalog.flatMap(concept => concept.domains))].sort()
-      .map(id => ({ id, label: domainLabel(id) }));
-    const concept = concepts.find(concept => concept.id === query.concept);
+    const selected = typeof query.concept === "string" && byId.get(query.concept);
+    const concept = selected ? { id: selected.id, name: selected.name } : undefined;
+    const ids = new Set([...(active?.draft.conceptIds ?? []), ...(concept ? [concept.id] : [])]);
+    const concepts = [...ids].map(id => ({ id, name: byId.get(id)?.name ?? `${id} (현재 목록에 없음)` }));
     data = { notes, active, concepts, domains, concept, missing: noteId !== undefined && !active };
   } catch {
     return (

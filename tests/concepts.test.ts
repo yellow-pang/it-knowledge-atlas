@@ -14,6 +14,13 @@ test("중복 ID와 끊어진 참조를 검사한다", () => {
   assert.throws(() => parseConcepts([{ ...file(base), name: "first.md" }, { ...file(base), name: "second.md" }]), /second\.md: 중복 ID one \(처음 정의: first\.md\)/);
   assert.throws(() => parseConcepts([file({ ...base, relations: [{ type: "related", id: "missing" }] })]), /test\.md: 존재하지 않는 개념 참조 missing/);
 });
+test("노트 한 편을 검증할 때 기존 개념의 ID로 중복과 참조를 확인한다", () => {
+  const existing = new Map([["one", parseConcepts([file(base)])[0]]]);
+  const draft = file({ ...base, id: "new", relations: [{ type: "related", id: "one" }] });
+  assert.deepEqual(parseConcepts([draft], existing).map(c => c.id), ["new"]);
+  assert.throws(() => parseConcepts([file(base)], existing), /중복 ID one/);
+  assert.throws(() => parseConcepts([draft], new Map()), /존재하지 않는 개념 참조 one/);
+});
 test("파일명과 무관하게 ID로 관계를 연결한다", () => {
   const concepts = parseConcepts([
     { ...file({ ...base, relations: [{ type: "prerequisite", id: "two" }] }), name: "renamed.md" },

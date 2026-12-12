@@ -29,6 +29,9 @@ export type NoteSummary = {
   updatedAt: string;
   approval: NoteApproval | null;
 };
+export type NoteListItem = Pick<NoteSummary, "id" | "title" | "updatedAt"> & { approved: boolean };
+export type NotePage = { items: NoteListItem[]; more: boolean };
+
 export type StudyNote = NoteSummary & {
   draft: NoteDraft;
   original: { name: string; section: string } | null;

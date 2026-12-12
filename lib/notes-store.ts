@@ -2,7 +2,8 @@ import "server-only";
 import { createHash } from "node:crypto";
 import type { PoolClient } from "pg";
 import { getDb } from "@/lib/db";
-import type { NoteApproval, NoteDraft, NoteMutation, NoteOriginal, NoteSave, NoteSummary, StudyNote } from "@/lib/notes";
+import { pageSize } from "@/lib/pagination";
+import type { NotePage, NoteApproval, NoteDraft, NoteMutation, NoteOriginal, NoteSave, NoteSummary, StudyNote } from "@/lib/notes";
 import { reviewMarkdown } from "@/lib/notes-publication";
 import { NoteProblem } from "@/lib/notes-request";
 
@@ -28,10 +29,16 @@ function summary(row: SummaryRow): NoteSummary {
   };
 }
 
-export async function listNotes() {
-  const { rows } = await getDb().query<SummaryRow>(`SELECT ${summaryColumns}
-    FROM study_note ORDER BY updated_at DESC, id`);
-  return rows.map(summary);
+export async function listNotes(offset = 0): Promise<NotePage> {
+  const { rows } = await getDb().query<{ id: string; title: string; updated_at: Date; approved: boolean }>(`
+    SELECT id, draft->>'title' AS title, updated_at, approval IS NOT NULL AS approved
+    FROM study_note ORDER BY updated_at DESC, id LIMIT $1 OFFSET $2`, [pageSize + 1, offset]);
+  return {
+    items: rows.slice(0, pageSize).map(({ id, title, updated_at, approved }) => ({
+      id, title, updatedAt: updated_at.toISOString(), approved,
+    })),
+    more: rows.length > pageSize,
+  };
 }
 
 export async function getNote(id: string): Promise<StudyNote | null> {
@@ -46,12 +53,16 @@ export async function getNote(id: string): Promise<StudyNote | null> {
     ? { name: row.original_name, section: row.original_section } : null };
 }
 
+function revisionError(row?: { revision: number }) {
+  return row ? new NoteProblem(409, "다른 화면에서 노트가 수정됐습니다.", row.revision)
+    : new NoteProblem(404, "저장된 노트를 찾을 수 없습니다.");
+}
+
 async function draftAtRevision(id: string, revision: number, client?: PoolClient) {
   const connection = client ?? getDb();
-  const { rows: [row] } = await connection.query<Pick<NoteRow, "draft" | "revision" | "approval">>(`
-    SELECT draft, revision, approval FROM study_note WHERE id = $1${client ? " FOR UPDATE" : ""}`, [id]);
-  if (!row) throw new NoteProblem(404, "저장된 노트를 찾을 수 없습니다.");
-  if (row.revision !== revision) throw new NoteProblem(409, "다른 화면에서 노트가 수정됐습니다.", row.revision);
+  const { rows: [row] } = await connection.query<Pick<NoteRow, "draft" | "revision"> & { approved: boolean }>(`
+    SELECT draft, revision, approval IS NOT NULL AS approved FROM study_note WHERE id = $1${client ? " FOR UPDATE" : ""}`, [id]);
+  if (row?.revision !== revision) throw revisionError(row);
   return row;
 }
 
@@ -76,18 +87,21 @@ async function saveNote(client: PoolClient, { id, draft, revision, original }: N
     if (!row) throw new NoteProblem(409, "같은 식별자의 노트가 이미 있습니다.");
     return summary(row);
   }
-  await draftAtRevision(id, revision, client);
   const { rows: [row] } = await client.query<SummaryRow>(`UPDATE study_note SET
     draft = $2, revision = revision + 1, updated_at = now(), approval = NULL
-    WHERE id = $1 RETURNING ${summaryColumns}`, [id, serialized]);
+    WHERE id = $1 AND revision = $3 RETURNING ${summaryColumns}`, [id, serialized, revision]);
+  if (!row) {
+    const current = await client.query<{ revision: number }>("SELECT revision FROM study_note WHERE id = $1", [id]);
+    throw revisionError(current.rows[0]);
+  }
   return summary(row);
 }
 
 async function approveNote(client: PoolClient, id: string, revision: number, digest: string) {
-  const { draft, approval } = await draftAtRevision(id, revision, client);
+  const { draft, approved: alreadyApproved } = await draftAtRevision(id, revision, client);
   const preview = reviewMarkdown(draft);
   if (preview.digest !== digest) throw new NoteProblem(409, "미리보기의 내용이나 경고가 달라졌습니다. 다시 미리보기를 확인해 주세요.");
-  if (approval) {
+  if (alreadyApproved) {
     const { rows: [row] } = await client.query<SummaryRow>(`SELECT ${summaryColumns} FROM study_note WHERE id = $1`, [id]);
     return summary(row);
   }

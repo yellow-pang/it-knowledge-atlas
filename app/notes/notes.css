@@ -16,6 +16,7 @@
   min-width: 0; width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid var(--edge);
   border-radius: 4px; background: var(--night); color: var(--ink); font: inherit; font-weight: 400;
 }
+.notes-field select { height: 46px; }
 .notes-field textarea { resize: vertical; }
 .notes-fields, .notes-source { min-width: 0; }
 .notes-source { border: 1px solid var(--line); padding: 8px 12px 12px; margin: 10px 0; }

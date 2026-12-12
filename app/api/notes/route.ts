@@ -1,8 +1,15 @@
 import { authenticated, sameOrigin } from "@/lib/auth";
-import { mutateNote, previewNote } from "@/lib/notes-store";
+import { listNotes, mutateNote, previewNote } from "@/lib/notes-store";
 import { NoteProblem, readNoteRequest } from "@/lib/notes-request";
 
 const headers = { "Cache-Control": "private, no-store" };
+
+export async function GET(request: Request) {
+  if (!await authenticated()) return new Response(null, { status: 401, headers });
+  const offset = Number(new URL(request.url).searchParams.get("offset"));
+  if (!Number.isSafeInteger(offset) || offset < 0) return new Response(null, { status: 400, headers });
+  return Response.json(await listNotes(offset), { headers });
+}
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "요청 출처를 확인해 주세요." }, { status: 403, headers });

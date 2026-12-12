@@ -31,7 +31,7 @@ const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const nonempty = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 const object = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
 
-export function parseConcepts(files: { name: string; text: string }[]): Concept[] {
+export function parseConcepts(files: { name: string; text: string }[], existing?: ReadonlyMap<string, Concept>): Concept[] {
   const errors: string[] = [];
   const concepts: Concept[] = [];
   const locations = new Map<Concept, string>();
@@ -82,11 +82,15 @@ export function parseConcepts(files: { name: string; text: string }[]): Concept[
     }
   }
   const ids = new Map<string, string>();
-  for (const c of concepts) { const previous = ids.get(c.id); if (previous) errors.push(`${locations.get(c)}: 중복 ID ${c.id} (처음 정의: ${previous})`); else ids.set(c.id, locations.get(c)!); }
+  for (const c of concepts) {
+    const previous = ids.get(c.id) ?? (existing?.has(c.id) ? "기존 교재" : undefined);
+    if (previous) errors.push(`${locations.get(c)}: 중복 ID ${c.id} (처음 정의: ${previous})`);
+    else ids.set(c.id, locations.get(c)!);
+  }
   for (const c of concepts) {
     const edges = new Set<string>();
     for (const r of c.relations) {
-      if (!ids.has(r.id)) errors.push(`${locations.get(c)}: 존재하지 않는 개념 참조 ${r.id} (${r.type})`);
+      if (!ids.has(r.id) && !existing?.has(r.id)) errors.push(`${locations.get(c)}: 존재하지 않는 개념 참조 ${r.id} (${r.type})`);
       if (c.id === r.id) errors.push(`${locations.get(c)}: 자기 참조 ${r.id}`);
       const key = `${r.type}:${r.id}`;
       if (edges.has(key)) errors.push(`${locations.get(c)}: 관계 중복 ${key}`);

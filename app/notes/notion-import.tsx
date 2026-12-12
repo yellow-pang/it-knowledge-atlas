@@ -1,17 +1,17 @@
 "use client";
 
+import { useResource } from "../use-resource";
 import { useRef, useState } from "react";
 import { inspectNotionMarkdown } from "@/lib/notes-notion";
 import { normalizedTitle, noteBodyLimit, noteTitleLimit, originalMaxBytes, type NoteConcept, type NoteDraft, type NoteOriginal } from "@/lib/notes";
 
 type ImportFile = { name: string; text: string; inspection: ReturnType<typeof inspectNotionMarkdown> };
 type ImportProps = {
-  concepts: NoteConcept[];
   blocked: boolean;
   onChoose: (draft: Pick<NoteDraft, "title" | "body">, original: NoteOriginal) => void;
 };
 
-export function NotionImport({ concepts, blocked, onChoose }: ImportProps) {
+export function NotionImport({ blocked, onChoose }: ImportProps) {
   const [file, setFile] = useState<ImportFile | null>(null);
   const [selected, setSelected] = useState(0);
   const [reading, setReading] = useState(false);
@@ -47,7 +47,9 @@ export function NotionImport({ concepts, blocked, onChoose }: ImportProps) {
 
   const candidate = file?.inspection.sections[selected];
   const title = normalizedTitle(candidate?.title ?? "");
-  const duplicates = title ? concepts.filter(concept => [concept.name, ...(concept.aliases ?? [])].some(value => {
+  // 원문과 제목은 브라우저에서만 비교한다.
+  const names = useResource<NoteConcept[]>(title ? "/api/catalog?list=aliases" : null);
+  const duplicates = title && names.data ? names.data.filter(concept => [concept.name, ...(concept.aliases ?? [])].some(value => {
     const name = normalizedTitle(value);
     return name === title || (Math.min(name.length, title.length) >= 3 && (name.includes(title) || title.includes(name)));
   })) : [];
@@ -112,6 +114,9 @@ export function NotionImport({ concepts, blocked, onChoose }: ImportProps) {
             <pre tabIndex={0} aria-label="Notion Markdown 원문">{file.text}</pre>
           </details>
           <pre tabIndex={0} aria-label="선택한 부분">{candidate.body}</pre>
+          {title && !names.data && <p role="status">{names.error
+            ? <>중복 후보를 확인하지 못했습니다. <button onClick={names.retry}>다시 시도</button></>
+            : "중복 후보를 확인하고 있습니다."}</p>}
           {duplicates.length > 0 && (
             <div>
               <p>제목 또는 별칭이 비슷한 기존 개념</p>
