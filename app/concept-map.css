@@ -1,0 +1,110 @@
+.map-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.map-trigger:hover, .map-explore:hover, .map-close:hover { text-decoration: underline; }
+.concept-map {
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 880px);
+  max-width: 100%;
+  max-height: 92dvh;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  line-height: 1.55;
+  --inset: clamp(14px, 3vw, 30px);
+}
+.concept-map[open] { display: flex; flex-direction: column; }
+.concept-map::backdrop { background: #060e1bd9; }
+body:has(.concept-map[open]) { overflow: hidden; }
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px var(--inset);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+.map-toolbar button, .map-explore, .map-more, .map-content [role=status] button { color: var(--gold); }
+.map-close span { margin-left: 6px; font-size: 1.25em; }
+.map-content { padding: 18px var(--inset) 24px; overflow: auto; overscroll-behavior: contain; }
+.map-content h2 { font-size: 1.6rem; margin-bottom: 6px; outline: none; }
+.map-origin, .map-domains { color: var(--muted); font-size: .875rem; }
+.map-origin { margin-bottom: 4px; }
+.map-hint { color: var(--text); }
+.map-filters { display: flex; gap: 4px 8px; flex-wrap: wrap; margin-top: 12px; }
+.map-filters button { padding-inline: 6px; border-bottom: 2px solid var(--line); color: var(--text); }
+.map-filters [aria-pressed=true] { color: var(--gold); border-color: currentColor; }
+.map-root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--gold);
+  font-weight: 650;
+}
+.map-root svg, .map-trigger svg { flex: none; }
+.map-nodes {
+  --spine: 13px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.map-nodes::before {
+  content: "";
+  position: absolute;
+  left: var(--spine);
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--edge);
+}
+.map-nodes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  position: relative;
+  margin-left: calc(var(--spine) + 26px);
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.map-nodes li:last-child::before {
+  content: "";
+  position: absolute;
+  top: calc(50% + 1px);
+  bottom: -1px;
+  left: -26px;
+  width: 1px;
+  background: var(--surface);
+}
+.map-branch { position: absolute; overflow: visible; right: 100%; stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.map-read { text-align: left; padding: 5px 8px; }
+.map-read :is(strong,.map-reasons,.map-domains) { display: block; }
+.map-read strong { font-size: 1.06rem; margin-block: 2px; }
+.map-reasons { color: var(--gold); font-size: .875rem; }
+.map-center { min-width: 48px; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; }
+.map-read:hover, .map-center:hover { background: var(--raised); }
+.map-more { width: 100%; margin-top: 10px; }
+.map-article { max-width: 42rem; margin: auto; }
+.map-article p { white-space: pre-line; margin-block: 14px; line-height: 1.9; color: var(--text); }
+.map-article h3 { margin-top: 24px; font-size: 1.18rem; }
+.map-article a { display: inline-block; min-height: 44px; color: var(--gold); }
+@media (min-width: 46rem) {
+  .map-content > :is(h2,.map-origin), .map-hint { text-align: center; }
+  .map-explore { display: block; margin: auto; }
+  .map-filters { justify-content: center; }
+  .map-root { flex-direction: column-reverse; gap: 4px; }
+  .map-nodes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 52px; --spine: 50%; }
+  .map-nodes li { margin: 0; }
+  .map-nodes li:nth-child(odd) { grid-template-columns: auto minmax(0,1fr); }
+  .map-nodes li:nth-child(odd) .map-read { text-align: right; grid-column: 2; }
+  .map-nodes li:nth-child(odd) .map-center { grid-area: 1/1; }
+  .map-nodes li:nth-child(odd) .map-branch { right: auto; left: 100%; transform: scaleX(-1); }
+  .map-nodes li:nth-child(odd):last-child::before { left: calc(100% + 26px); }
+}

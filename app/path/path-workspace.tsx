@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import type { Reading } from "@/lib/catalog";
 import { signInAgain, useResource } from "../use-resource";
-import { ConceptComparison } from "../concepts/[id]/concept-comparison";
+import { ReadingContent } from "../reading-content";
+import { ConceptMap } from "../concept-map";
 import { Disclosure } from "./disclosure";
 import { RouteIndex } from "./route-index";
 import { Sky, stepLabel } from "../sky";
@@ -34,14 +35,7 @@ function Principles({ id, initial }: { id: string; initial?: Reading }) {
   );
   return (
     <article className="reading">
-      <p className="definition">{reading.definition}</p>
-      <h3>30초 요약</h3>
-      <p>{reading.summary}</p>
-      <h3>원리와 사례</h3>
-      {reading.body.split(/\n\s*\n/).map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
-      ))}
-      <ConceptComparison table={reading.comparisonTable} />
+      <ReadingContent reading={reading} />
       <Link prefetch={false} href={`/concepts/${reading.id}`} target="_blank" rel="noopener">
         출처·검토 상태와 연결된 개념 ↗
       </Link>
@@ -188,6 +182,9 @@ export function PathWorkspace({
             {chapter.title}　/　{stepLabel(position)} 단계　·　{modeLabel[mode]}
           </p>
           <h2>{step.name}</h2>
+          {open && mode !== "recall" && (
+            <ConceptMap originVisible={mode === "read"} key={step.id} origin={{ id: step.id, name: step.name }} onOpen={cancelPending} />
+          )}
           {message && <p role="status">{message}</p>}
           {trail.length > 1 && (
             <button className="reading-link" onClick={() => {
@@ -239,6 +236,7 @@ export function PathWorkspace({
             {practiceStarted && children}
             <div className="inline-actions">
               <button onClick={() => switchMode(true)}>원리와 사례 보기</button>
+              {mode === "recall" && <ConceptMap origin={{ id: currentId, name: initial.name }} onOpen={cancelPending} />}
               <Link prefetch={false} href={`/concepts/${currentId}#connections`} target="_blank" rel="noopener">
                 연결된 개념 ↗
               </Link>

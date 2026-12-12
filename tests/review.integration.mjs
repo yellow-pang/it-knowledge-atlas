@@ -164,7 +164,7 @@ test('첫 평가, 재평가, 멱등성, 원자성과 화면', async () => {
   assert.match(detail, /기억 상태를 평가해 주세요/);
 });
 
-test('경로에서 특정 개념과 시험 연계를 열어도 복습 이력과 예정일이 유지된다', async () => {
+test('경로에서 시험 연계와 연결된 개념을 열어도 복습 이력과 예정일이 유지된다', async () => {
   const concept = 'isolation-level';
   assert.equal((await sendReview(randomUUID(), concept, 'remembered')).status, 200);
   const before = await reviewSnapshot(concept);
@@ -177,6 +177,10 @@ test('경로에서 특정 개념과 시험 연계를 열어도 복습 이력과 
   assert.match(detail, /im-2027-dbms-distributed-files|DBMS과 분산파일처리/);
   assert.match(detail, /3교시/);
   assert.match(detail, /4번/);
+  const graph = await (await get(`/api/reading?view=graph&id=${concept}`)).json();
+  const neighbor = graph.links[0].target.id;
+  const reading = await (await get(`/api/reading?view=path&id=${neighbor}`)).json();
+  assert.equal(reading.id, neighbor);
   assert.deepEqual(await reviewSnapshot(concept), before);
 });
 
@@ -289,11 +293,12 @@ test('최초 응답과 후속 조회는 화면에서 쓸 자료만 포함한다'
     assert.ok(!page.includes(unrelated.definition), path);
     assert.ok(!page.includes(unrelated.body.split('\n')[0]), path);
   }
-  for (const path of ['/api/chapters?domain=network', '/api/catalog?list=all', '/api/reading?id=udp&view=connections']) {
+  for (const path of ['/api/chapters?domain=network', '/api/catalog?list=all', '/api/reading?id=udp&view=connections', '/api/reading?id=udp&view=graph']) {
     assert.equal((await fetch(new URL(path, appUrl))).status, 401);
     assert.match((await get(path)).headers.get('cache-control'), /no-store/);
   }
   assert.equal((await get('/api/chapters?domain=nonexistent')).status, 404);
+  assert.equal((await get('/api/reading?view=graph&id=nonexistent')).status, 404);
   assert.equal((await get('/api/catalog?list=all&offset=-1')).status, 400);
   const practice = await readPage('/practice?concept=udp');
   assert.ok(!practice.includes(unrelated.body.split('\n')[0]));
@@ -302,9 +307,14 @@ test('최초 응답과 후속 조회는 화면에서 쓸 자료만 포함한다'
   assert.ok(chapter.steps.every(step => !('body' in step) && !('recall' in step)));
   const reading = await (await get('/api/reading?id=udp&view=connections')).json();
   assert.equal(reading.body, unrelated.body);
-  assert.ok(reading.links.some(link => link.target.id === 'tcp'));
-  assert.ok(reading.links.every(link => !('body' in link.target)));
   assert.ok(!('recall' in reading));
+  const graph = await (await get('/api/reading?id=udp&view=graph')).json();
+  assert.deepEqual(Object.keys(graph).sort(), ['domains', 'id', 'links', 'name']);
+  assert.deepEqual(graph.links, reading.links);
+  assert.ok(graph.links.find(link => link.target.id === 'tcp').relations.includes('compare-out'));
+  for (const { target } of graph.links) {
+    assert.deepEqual(Object.keys(target).sort(), ['domains', 'id', 'name']);
+  }
   const first = await (await get('/api/catalog?list=all')).json();
   const second = await (await get('/api/catalog?list=all&offset=20')).json();
   assert.equal(first.total, getConcepts().length);

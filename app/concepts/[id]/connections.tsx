@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { ConnectedReading } from "@/lib/catalog";
+import { relationLabel } from "@/lib/concept-relations";
 import { useResource } from "@/app/use-resource";
 import { ConceptComparison } from "./concept-comparison";
 import "./connections.css";
@@ -12,13 +13,13 @@ type Links = ConnectedReading["links"];
 
 function Links({ links, explore }: { links: Links; explore: (target: Target) => void }) {
   if (!links.length) return <p>아직 연결된 개념이 없습니다.</p>;
-  return links.map(({ target, reasons }) => (
+  return links.map(({ target, relations }) => (
     <Link prefetch={false} key={target.id} href={`/concepts/${target.id}`} onNavigate={event => {
       event.preventDefault();
       explore(target);
     }}>
       <strong>{target.name}</strong>
-      <span>{reasons.join(" / ")}</span>
+      <span>{relations.map(relationLabel).join(" / ")}</span>
     </Link>
   ));
 }

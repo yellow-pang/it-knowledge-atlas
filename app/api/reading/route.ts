@@ -9,6 +9,7 @@ export async function GET(request: Request) {
   const catalog = getCatalog();
   const concept = id && catalog.byId.get(id);
   if (!concept) return new Response(null, { status: 404 });
+  if (params.get("view") === "graph") return Response.json(catalog.graph(concept));
   if (params.get("view") === "path") return Response.json(readingOf(concept));
   if (params.get("view") === "connections") {
     return Response.json({ ...readingOf(concept), links: catalog.links(concept) });

@@ -7,6 +7,7 @@ import { getCatalog } from "@/lib/catalog";
 import { domainLabel } from "@/lib/concepts";
 import { getVerifiedExamConnections } from "@/lib/exams";
 import { Connections } from "./connections";
+import { ConceptMap } from "@/app/concept-map";
 import { ConceptComparison } from "./concept-comparison";
 import { ReviewForm } from "./review-form";
 
@@ -14,9 +15,10 @@ export const dynamic = "force-dynamic";
 export default async function ConceptPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAuth();
   const { id } = await params;
-  const { byId, exams, links } = getCatalog();
+  const { byId, exams, graph } = getCatalog();
   const concept = byId.get(id);
   if (!concept) notFound();
+  const neighborhood = graph(concept);
   const { areas, questions } = getVerifiedExamConnections(exams, concept.id);
   const today = seoulDate(new Date());
   return (
@@ -34,6 +36,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
             <a href="#principles">원리와 사례</a>
             <a href="#recall">회상·평가</a>
             <a href="#connections">연결된 개념</a>
+            <ConceptMap originVisible origin={{ id, name: concept.name }} initial={neighborhood} />
           </nav>
         </div>
         <div className="detail-grid">
@@ -151,7 +154,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
               </ul>
             </section>
           </div>
-          <Connections origin={{ id, name: concept.name }} links={links(concept)} />
+          <Connections origin={{ id, name: concept.name }} links={neighborhood.links} />
         </div>
       </article>
     </main>
