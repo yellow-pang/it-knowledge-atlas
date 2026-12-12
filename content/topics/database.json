@@ -172,5 +172,113 @@
       "pg-stat-statements",
       "database-connection-pool"
     ]
+  },
+  {
+    "id": "sql-missing-values",
+    "question": "미입력과 0을 구별해 표시하고 두 값이 달라졌는지 어떻게 확인할까?",
+    "conceptIds": [
+      "sql-coalesce",
+      "sql-nullif",
+      "sql-distinct-from"
+    ]
+  },
+  {
+    "id": "sql-set-operations",
+    "question": "겹치는 명단과 빠진 명단을 구할 때 중복과 NULL은 어떻게 다룰까?",
+    "conceptIds": [
+      "sql-intersect",
+      "sql-except",
+      "sql-not-in"
+    ]
+  },
+  {
+    "id": "join-topology",
+    "question": "표를 조합하거나 한 행마다 조건이 다른 후보를 고를 때 어떤 조인을 쓸까?",
+    "conceptIds": [
+      "sql-cross-join",
+      "sql-self-join",
+      "sql-lateral"
+    ]
+  },
+  {
+    "id": "window-order-analysis",
+    "question": "순위와 이전 값, 최근 구간 합계를 계산할 때 정렬 조건은 어떻게 달라질까?",
+    "conceptIds": [
+      "sql-window-ranking",
+      "sql-lag",
+      "sql-window-frame"
+    ]
+  },
+  {
+    "id": "group-levels",
+    "question": "상세 내역과 여러 소계를 한 번에 얻으려면 집계 기준을 어떻게 정할까?",
+    "conceptIds": [
+      "sql-grouping-sets",
+      "sql-rollup",
+      "sql-cube"
+    ]
+  },
+  {
+    "id": "sql-measurement-types",
+    "question": "정확한 수량과 여러 지역의 거래 시각을 어떤 단위로 저장하고 묶을까?",
+    "conceptIds": [
+      "postgres-numeric",
+      "postgres-timestamptz",
+      "postgres-date-trunc"
+    ]
+  },
+  {
+    "id": "postgres-structured-values",
+    "question": "여러 값과 문서, 기간을 한 열에 담았을 때 원하는 부분을 어떻게 꺼낼까?",
+    "conceptIds": [
+      "postgres-array",
+      "postgres-json-extraction",
+      "postgres-range"
+    ]
+  },
+  {
+    "id": "generate-relations",
+    "question": "달력과 순번, 깊이를 모르는 조직의 행을 쿼리로 어떻게 만들까?",
+    "conceptIds": [
+      "postgres-generate-series",
+      "postgres-ordinality",
+      "sql-recursive-cte"
+    ]
+  },
+  {
+    "id": "values-on-write",
+    "question": "저장할 때 정해지는 번호와 계산 결과를 어떻게 돌려받을까?",
+    "conceptIds": [
+      "postgres-identity",
+      "postgres-generated-column",
+      "sql-returning"
+    ]
+  },
+  {
+    "id": "contention-policy",
+    "question": "다른 작업이 같은 행을 수정 중이면 기다릴까, 실패할까, 다음 행을 볼까?",
+    "conceptIds": [
+      "sql-for-update",
+      "sql-nowait",
+      "sql-skip-locked"
+    ]
+  },
+  {
+    "id": "postgres-index-methods",
+    "question": "배열의 원소, 시간 구간, 쌓이는 기록에는 어떤 인덱스가 맞을까요?",
+    "conceptIds": [
+      "postgres-gin",
+      "postgres-gist",
+      "postgres-brin"
+    ]
+  },
+  {
+    "id": "postgres-space-reuse",
+    "question": "삭제와 수정이 쌓이면 테이블과 인덱스 공간을 어떻게 관리할까요?",
+    "conceptIds": [
+      "postgres-vacuum",
+      "postgres-vacuum-full",
+      "postgres-reindex"
+    ]
   }
 ]
