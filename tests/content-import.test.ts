@@ -52,3 +52,17 @@ test("승인 파일이 미리보기 이후 바뀌면 등록하지 않고 원래 
   assert.equal(applyImport(path, dir, digest).skipped.length, 1);
   assert.equal(readFileSync(join(dir, "one.md"), "utf8"), approved);
 });
+
+test("서로를 선행으로 요구하는 두 파일은 미리보기와 등록에서 모두 보류한다", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "atlas-cycle-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, "content"), input = join(root, "input");
+  mkdirSync(dir);
+  mkdirSync(input);
+  writeFileSync(join(dir, "existing.md"), content({ ...base, id: "existing" }));
+  for (const [id, other] of [["one", "two"], ["two", "one"]]) {
+    writeFileSync(join(input, id + ".md"), content({ ...base, id, relations: [{ type: "prerequisite", id: other }] }));
+  }
+  for (const run of [planImport, applyImport]) assert.throws(() => run(input, dir), /순환.*one, two/);
+  assert.deepEqual(readdirSync(dir), ["existing.md"]);
+});

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, openSync, closeSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
+import { checkPrerequisites } from "./study-path.ts";
 import { parseConcepts } from "./concepts.ts";
 
 type File = { name: string; text: string };
@@ -41,6 +42,7 @@ export function planImport(source: string, dir: string, expectedSha256?: string)
   }
   // Validate the complete set, including references between files in this batch.
   const all = parseConcepts([...existing, ...candidates]);
+  checkPrerequisites(all);
   const added = all.slice(current.length);
   const warnings: string[] = [];
   for (const concept of added) {

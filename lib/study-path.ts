@@ -23,6 +23,14 @@ export function orderStudyPath(concepts: Concept[]) {
   return { ordered, unresolved: pending };
 }
 
+// 등록 단계에서만 차단한다. 읽을 때는 순환과 무관한 개념을 계속 추천한다.
+export function checkPrerequisites(concepts: Concept[]) {
+  const { unresolved } = orderStudyPath(concepts);
+  if (unresolved.length) {
+    throw new Error(`선행 관계 순환 또는 누락으로 순서를 정할 수 없는 개념: ${unresolved.map(c => c.id).join(", ")}`);
+  }
+}
+
 export function recommend(concepts: Concept[], states: State[], today: string): { concept: Concept; reason: string } | undefined {
   const byId = new Map(concepts.map(concept => [concept.id, concept]));
   const stateById = new Map(states.map(state => [state.concept_id, state]));

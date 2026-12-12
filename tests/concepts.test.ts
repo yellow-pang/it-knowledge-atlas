@@ -58,3 +58,12 @@ test("비교표는 선택이며 열과 행의 셀 수가 일치해야 한다", (
     assert.throws(() => parseConcepts([file({ ...base, comparisonTable })]), /test\.md: comparisonTable/);
   }
 });
+
+test("같은 대상을 비교하며 선행으로 삼을 수 있지만 자기 참조, 잘못된 유형과 동일 관계 중복은 거부한다", () => {
+  const relation = { id: "two", type: "prerequisite" };
+  const read = (...relations: unknown[]) => parseConcepts([file({ ...base, relations }), file({ ...base, id: "two" })]);
+  read(relation, { ...relation, type: "compare" });
+  assert.throws(() => read(relation, relation), /관계 중복/);
+  assert.throws(() => read({ ...relation, id: "one" }), /자기 참조/);
+  assert.throws(() => read({ ...relation, type: ["prerequisite"] }), /relations/);
+});

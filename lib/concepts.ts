@@ -21,6 +21,7 @@ export function domainLabel(id: string) {
   if (id === "database") return "데이터베이스";
   if (id === "infrastructure") return "인프라·운영";
   if (id === "network") return "네트워크";
+  if (id === "security") return "정보보안";
   if (id === "software-engineering") return "소프트웨어 공학";
   return id;
 }
@@ -56,7 +57,7 @@ export function parseConcepts(files: { name: string; text: string }[]): Concept[
     if (Array.isArray(data.domains) && data.domains.length === 0) fail("domains: 분야가 하나 이상 필요합니다.");
     if (!["draft", "needs_review", "verified"].includes(String(data.verification))) fail("verification: draft, needs_review, verified 중 하나가 필요합니다.");
     if (data.verification === "verified") fail("verification: 검토 기록을 지원할 때까지 verified를 사용할 수 없습니다.");
-    if (!Array.isArray(data.relations) || !data.relations.every((r: unknown) => object(r) && ["prerequisite", "related", "compare"].includes(String(r.type)) && nonempty(r.id) && idPattern.test(r.id))) fail("relations: 허용된 유형(prerequisite, related, compare)과 대상 ID가 필요합니다.");
+    if (!Array.isArray(data.relations) || !data.relations.every((r: unknown) => object(r) && typeof r.type === "string" && ["prerequisite", "related", "compare"].includes(r.type) && nonempty(r.id) && idPattern.test(r.id))) fail("relations: 허용된 유형(prerequisite, related, compare)과 대상 ID가 필요합니다.");
     if (!Array.isArray(data.sources) || data.sources.length === 0 || !data.sources.every((s: unknown) => {
       if (!object(s) || !nonempty(s.title) || !nonempty(s.url) || !nonempty(s.checked) || !/^\d{4}-\d{2}-\d{2}$/.test(s.checked) || Number.isNaN(Date.parse(s.checked)) || new Date(s.checked).toISOString().slice(0, 10) !== s.checked || !nonempty(s.scope)) return false;
       try { return new URL(s.url).protocol === "https:"; } catch { return false; }
@@ -81,7 +82,16 @@ export function parseConcepts(files: { name: string; text: string }[]): Concept[
   }
   const ids = new Map<string, string>();
   for (const c of concepts) { const previous = ids.get(c.id); if (previous) errors.push(`${locations.get(c)}: 중복 ID ${c.id} (처음 정의: ${previous})`); else ids.set(c.id, locations.get(c)!); }
-  for (const c of concepts) for (const r of c.relations) if (!ids.has(r.id)) errors.push(`${locations.get(c)}: 존재하지 않는 개념 참조 ${r.id} (${r.type})`);
+  for (const c of concepts) {
+    const edges = new Set<string>();
+    for (const r of c.relations) {
+      if (!ids.has(r.id)) errors.push(`${locations.get(c)}: 존재하지 않는 개념 참조 ${r.id} (${r.type})`);
+      if (c.id === r.id) errors.push(`${locations.get(c)}: 자기 참조 ${r.id}`);
+      const key = `${r.type}:${r.id}`;
+      if (edges.has(key)) errors.push(`${locations.get(c)}: 관계 중복 ${key}`);
+      edges.add(key);
+    }
+  }
   if (errors.length) throw new Error(`콘텐츠 검증 실패:\n${errors.join("\n")}`);
   return concepts;
 }
