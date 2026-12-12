@@ -280,5 +280,32 @@
       "postgres-vacuum-full",
       "postgres-reindex"
     ]
+  },
+  {
+    "id": "sqlite-storage",
+    "question": "SQLite에서 열에 적은 자료형과 키는 실제 저장 방식에 어떤 영향을 줄까요?",
+    "conceptIds": [
+      "sqlite-type-affinity",
+      "sqlite-strict-table",
+      "sqlite-rowid"
+    ]
+  },
+  {
+    "id": "sqlite-local-data",
+    "question": "로컬 사전의 키 구성, 파일 결합, 본문 검색에는 SQLite의 어떤 기능을 쓸까요?",
+    "conceptIds": [
+      "sqlite-without-rowid",
+      "sqlite-attach",
+      "sqlite-fts5"
+    ]
+  },
+  {
+    "id": "duckdb-file-queries",
+    "question": "여러 날의 분석 파일을 한꺼번에 읽을 때 어떤 파일과 열이 합쳐질까요?",
+    "conceptIds": [
+      "duckdb-file-glob",
+      "hive-partitioning",
+      "duckdb-union-by-name"
+    ]
   }
 ]

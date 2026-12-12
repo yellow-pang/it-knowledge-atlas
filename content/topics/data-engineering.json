@@ -106,5 +106,86 @@
       "time-resampling",
       "rolling-window"
     ]
+  },
+  {
+    "id": "distribution-center",
+    "question": "전체의 대표값으로 평균, 중앙값, 최빈값 중 무엇을 골라야 할까요?",
+    "conceptIds": [
+      "arithmetic-mean",
+      "median-value",
+      "mode-value"
+    ]
+  },
+  {
+    "id": "distribution-extents",
+    "question": "가장자리와 가운데 절반의 분포를 각각 어떻게 요약할까요?",
+    "conceptIds": [
+      "data-range-width",
+      "sample-quantile",
+      "interquartile-range"
+    ]
+  },
+  {
+    "id": "averaging-rates",
+    "question": "크기가 다른 묶음과 누적 성장률, 이동 속도는 어떤 평균으로 비교할까요?",
+    "conceptIds": [
+      "weighted-average",
+      "geometric-mean",
+      "harmonic-mean"
+    ]
+  },
+  {
+    "id": "variance-scale",
+    "question": "평균에서 벗어난 정도를 어떻게 계산하고 단위를 어떻게 읽을까요?",
+    "conceptIds": [
+      "population-variance",
+      "sample-variance",
+      "standard-deviation"
+    ]
+  },
+  {
+    "id": "paired-association",
+    "question": "두 측정값이 함께 변하는 방향과 관계의 강도를 무엇으로 나타낼까요?",
+    "conceptIds": [
+      "sample-covariance",
+      "pearson-correlation",
+      "spearman-correlation"
+    ]
+  },
+  {
+    "id": "sample-inference",
+    "question": "표본에서 보인 차이나 변동을 더 큰 집단에 대해 어떻게 판단할까요?",
+    "conceptIds": [
+      "bootstrap-resampling",
+      "exact-binomial-test",
+      "paired-t-test"
+    ]
+  },
+  {
+    "id": "distribution-charts",
+    "question": "수치의 분포와 기준 이하의 비율을 한눈에 어떻게 읽을까요?",
+    "conceptIds": [
+      "histogram-chart",
+      "empirical-cdf",
+      "box-whisker-plot"
+    ]
+  },
+  {
+    "id": "plot-relations",
+    "question": "두 변수의 관계와 시간에 따른 변화, 배율을 어떻게 그릴까요?",
+    "conceptIds": [
+      "scatter-chart",
+      "line-chart",
+      "logarithmic-axis"
+    ]
+  },
+  {
+    "id": "category-charts",
+    "question": "범주별 크기, 구성비, 두 기준의 교차값을 어떻게 비교할까요?",
+    "conceptIds": [
+      "horizontal-bar-chart",
+      "stacked-bar-chart",
+      "matrix-heatmap"
+    ]
   }
 ]
