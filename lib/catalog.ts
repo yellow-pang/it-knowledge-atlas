@@ -2,7 +2,7 @@ import "server-only";
 import { watch } from "node:fs";
 import { join } from "node:path";
 import { chaptersFor } from "./chapters";
-import { createRelationIndex } from "./concept-relations";
+import { createRelationIndex, graphFor } from "./concept-relations";
 import { createSearchIndex } from "./concept-search";
 import { domainLabel, getConcepts, type Concept } from "./concepts";
 import { getExamData } from "./exams";
@@ -28,8 +28,8 @@ function buildCatalog() {
   const byDomain = new Map(chapters.map(group => [group.domain, group]));
   const domains = chapters.map(({ domain, title, steps }) => ({ domain, title, count: steps.length }));
   const relations = createRelationIndex(concepts, domainLabel);
-  const graph = (concept: Concept) => relations.get(concept.id)!;
-  const links = (concept: Concept) => graph(concept).links;
+  const graph = (concept: Concept) => graphFor(relations, concept.id);
+  const links = (concept: Concept) => relations.get(concept.id)!.links;
 
   return { concepts, ids: [...byId.keys()], byId, byTitle, suggest, exams, scopes, chapters, byDomain, domains, graph, links, search: createSearchIndex(concepts) };
 }

@@ -30,6 +30,7 @@ export function ConceptMap({ origin, initial, originVisible, onOpen }: MapProps)
   const readButton = useRef<HTMLButtonElement>(null);
   const [trail, setTrail] = useState<Target[]>([]);
   const [article, setArticle] = useState<Target>();
+  const [view, setView] = useState<"graph" | "list">("graph");
   const center = trail.at(-1);
   const seeded = center?.id === origin.id ? initial : undefined;
   const graph = useResource<Graph>(center && !seeded ? `/api/reading?view=graph&id=${center.id}` : null, undefined, 12);
@@ -96,7 +97,8 @@ export function ConceptMap({ origin, initial, originVisible, onOpen }: MapProps)
                 <button className="map-explore" onClick={event => read(center, event.currentTarget)}>이 글 읽기</button>
               )}
               {neighborhood
-                ? <Neighborhood graph={neighborhood} read={read} explore={explore} returnId={originVisible ? origin.id : undefined} />
+                ? <Neighborhood graph={neighborhood} view={view} setView={setView}
+                    read={read} explore={explore} returnId={originVisible ? origin.id : undefined} />
                 : <LoadStatus {...graph} />}
             </div>
             {article && (

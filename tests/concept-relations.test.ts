@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createRelationIndex, relationLabel } from "../lib/concept-relations.ts";
+import { createRelationIndex, graphFor, relationLabel } from "../lib/concept-relations.ts";
 import { domainLabel } from "../lib/concepts.ts";
 
 test("중복 참조를 한 대상에 모으고 선행·후속 및 관련·비교의 원래 방향을 보존한다", () => {
@@ -29,7 +29,26 @@ test("여러 선행 글이 같은 글로 이어지고 순환해도 한 단계의
   }));
   const index = createRelationIndex(nodes, domainLabel);
   assert.deepEqual(index.get("a")!.links.map(link => link.target.id), ["b", "c"]);
+  assert.deepEqual(graphFor(index, "a").edges, []);
   assert.deepEqual(index.get("d")!.links.map(link => [link.target.id, link.relations]), [
     ["b", ["prerequisite", "successor"]], ["c", ["successor"]],
+  ]);
+});
+
+test("직접 이웃끼리 연결된 쌍만 한 번씩 담고 출발점에서 본 모든 관계를 보존한다", () => {
+  const index = createRelationIndex([
+    { id: "center", name: "중심", domains: ["ai"], relations: [
+      { type: "related", id: "b" }, { type: "prerequisite", id: "a" },
+    ] },
+    { id: "a", name: "A", domains: ["database"], relations: [
+      { type: "compare", id: "b" }, { type: "related", id: "outside" },
+    ] },
+    { id: "b", name: "B", domains: ["ai"], relations: [
+      { type: "prerequisite", id: "a" }, { type: "compare", id: "a" },
+    ] },
+    { id: "outside", name: "두 단계 밖", domains: ["database"], relations: [] },
+  ], domainLabel);
+  assert.deepEqual(graphFor(index, "center").edges, [
+    { from: "a", to: "b", relations: ["successor", "compare-both"] },
   ]);
 });

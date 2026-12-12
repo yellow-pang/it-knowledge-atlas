@@ -309,7 +309,8 @@ test('최초 응답과 후속 조회는 화면에서 쓸 자료만 포함한다'
   assert.equal(reading.body, unrelated.body);
   assert.ok(!('recall' in reading));
   const graph = await (await get('/api/reading?id=udp&view=graph')).json();
-  assert.deepEqual(Object.keys(graph).sort(), ['domains', 'id', 'links', 'name']);
+  assert.deepEqual(Object.keys(graph).sort(), ['domains', 'edges', 'id', 'links', 'name']);
+  assert.ok(!('edges' in reading));
   assert.deepEqual(graph.links, reading.links);
   assert.ok(graph.links.find(link => link.target.id === 'tcp').relations.includes('compare-out'));
   for (const { target } of graph.links) {

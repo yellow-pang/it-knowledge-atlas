@@ -16,6 +16,11 @@ const labels = {
 
 export type GraphRelation = keyof typeof labels;
 
+export function relationKind(relation: GraphRelation) {
+  if (relation === "prerequisite" || relation === "successor") return relation;
+  return relation.startsWith("compare") ? "compare" : "related";
+}
+
 export function relationLabel(relation: GraphRelation) {
   return labels[relation];
 }
@@ -58,6 +63,23 @@ export function createRelationIndex(concepts: Node[], domainLabel: (id: string) 
       target: nodes.get(other)!,
       relations: relationsFrom(targets.get(other)!, neighbors.get(other)!.get(id)!),
     }));
-    return [id, { ...nodes.get(id)!, links }];
+    const byTarget = new Map(links.map(link => [link.target.id, link.relations]));
+    return [id, { ...nodes.get(id)!, links, byTarget }];
   }));
+}
+
+export function graphFor(index: ReturnType<typeof createRelationIndex>, id: string) {
+  const { byTarget, ...center } = index.get(id)!;
+  const edges: { from: string; to: string; relations: GraphRelation[] }[] = [];
+  for (const from of byTarget.keys()) {
+    const adjacent = index.get(from)!.byTarget;
+    // 이웃이 많은 글도 작은 쪽에서 교집합을 찾고 한 쌍은 앞선 ID의 관점으로만 보낸다.
+    const candidates = adjacent.size < byTarget.size ? adjacent : byTarget;
+    for (const to of candidates.keys()) {
+      if (from >= to || !byTarget.has(to)) continue;
+      const relations = adjacent.get(to);
+      if (relations) edges.push({ from, to, relations });
+    }
+  }
+  return { ...center, edges };
 }
