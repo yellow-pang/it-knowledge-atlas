@@ -168,5 +168,113 @@
       "blue-green-deployment",
       "canary-deployment"
     ]
+  },
+  {
+    "id": "docker-main-process",
+    "question": "Docker가 실행할 명령을 어떻게 정하고 프로그램 종료와 재시작은 어떻게 처리할까?",
+    "conceptIds": [
+      "docker-entry-command",
+      "docker-graceful-stop",
+      "docker-restart-policy"
+    ]
+  },
+  {
+    "id": "docker-network-boundaries",
+    "question": "컨테이너끼리 연결할 때와 호스트에서 접근할 때 주소는 어떻게 달라질까?",
+    "conceptIds": [
+      "docker-user-bridge",
+      "docker-container-dns",
+      "docker-published-port"
+    ]
+  },
+  {
+    "id": "docker-mount-choice",
+    "question": "컨테이너를 지우거나 멈춘 뒤 어떤 파일이 남아야 할까?",
+    "conceptIds": [
+      "docker-managed-volume",
+      "docker-bind-mount",
+      "docker-tmpfs-mount"
+    ]
+  },
+  {
+    "id": "kubernetes-object-organization",
+    "question": "Kubernetes에서 객체의 이름과 소속, 관리 관계를 어떻게 구분할까?",
+    "conceptIds": [
+      "kubernetes-namespace",
+      "kubernetes-label-selector",
+      "kubernetes-owner-reference"
+    ]
+  },
+  {
+    "id": "kubernetes-pod-containers",
+    "question": "한 파드에 여러 컨테이너를 둘 때 시작 순서와 공유 범위를 어떻게 정할까?",
+    "conceptIds": [
+      "kubernetes-pod",
+      "kubernetes-init-container",
+      "kubernetes-sidecar"
+    ]
+  },
+  {
+    "id": "kubernetes-workload-goals",
+    "question": "모든 노드에 둘 프로그램과 고유한 서버, 끝이 있는 작업은 각각 어떻게 관리할까?",
+    "conceptIds": [
+      "kubernetes-daemonset",
+      "kubernetes-statefulset",
+      "kubernetes-job"
+    ]
+  },
+  {
+    "id": "kubernetes-cronjob-deadlines",
+    "question": "예약한 작업이 늦거나 이전 실행과 겹치면 Kubernetes는 어떻게 처리할까?",
+    "conceptIds": [
+      "kubernetes-cronjob",
+      "cronjob-concurrency",
+      "cronjob-start-deadline"
+    ]
+  },
+  {
+    "id": "kubernetes-resource-pressure",
+    "question": "파드를 배치할 때 보는 자원과 실제 부족해졌을 때의 대응은 어떻게 다를까?",
+    "conceptIds": [
+      "kubernetes-resource-request",
+      "kubernetes-resource-limit",
+      "kubernetes-pod-qos"
+    ]
+  },
+  {
+    "id": "kubernetes-configuration-lifetime",
+    "question": "설정과 민감한 값, 파드 내부의 임시 파일은 어떻게 전달하고 유지할까?",
+    "conceptIds": [
+      "kubernetes-configmap",
+      "kubernetes-secret",
+      "kubernetes-emptydir"
+    ]
+  },
+  {
+    "id": "kubernetes-scheduling-constraints",
+    "question": "파드를 특정 장비에 두거나 서로 떨어뜨릴 때 어떤 조건을 설정할까?",
+    "conceptIds": [
+      "kubernetes-node-affinity",
+      "kubernetes-pod-anti-affinity",
+      "kubernetes-taints"
+    ]
+  },
+  {
+    "id": "kubernetes-traffic-targets",
+    "question": "Kubernetes에서 서비스의 실제 목적지와 외부 요청의 진입 경로는 어디서 확인할까?",
+    "conceptIds": [
+      "kubernetes-endpoint-slice",
+      "kubernetes-headless-service",
+      "kubernetes-ingress"
+    ]
+  },
+  {
+    "id": "prometheus-alert-delivery",
+    "question": "감시 지표가 기준을 넘을 때 어떤 경보를 언제 묶어서 알릴까?",
+    "conceptIds": [
+      "prometheus-alert-duration",
+      "alertmanager-grouping",
+      "alertmanager-inhibition"
+    ]
   }
 ]
