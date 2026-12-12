@@ -60,3 +60,64 @@ AI(Codex)가 [복습 저장 응답을 유실시킨 로컬 실험](context/study-
 - 앱 코드 `752f01a`에서 [평가 화면](../app/concepts/[id]/review-form.tsx)의 ID 재사용과 새 ID 발급, [저장 함수](../lib/progress.ts)의 중복 ID 처리와 기존 예정일 반환, [API](../app/api/reviews/route.ts)의 충돌 응답(409)을 대조했다. 이력과 일정을 함께 확정하는 것만으로는 재전송을 식별할 수 없어 트랜잭션을 관련 개념으로 연결했다.
 
 독립 검토 전인 `needs_review`다. 실제 스마트폰에서 응답이 사라졌을 때 재전송과 새 평가를 구분해 설명할 수 있는지는 미확인이다.
+
+## 2026-12-12 · 기초 학습 30편 추가
+
+AI(Codex)가 [학습 순서](learning-paths.md)에 있는 신규 30편의 본문과 일반 회상 과제를 작성했다. 도서관과 독서 기록은 가상의 사례다. 개념별 원자료의 주소, 버전이나 절, 확인일과 대조 범위는 각 파일의 `sources`에 기록했다. 사람의 독립 검토 전이므로 `needs_review`를 유지한다. 기존 여섯 글 중 트랜잭션과 멱등성에만 선행 관계를 추가했다. 기존 질문과 답, 시험 연결은 유지했다.
+
+| 신규 개념 ID | 대조한 근거와 판단 |
+| --- | --- |
+| `ordered-list`, `set`, `dictionary` | Python 3.14 [리스트](https://docs.python.org/3.14/tutorial/introduction.html)와 [자료구조](https://docs.python.org/3.14/tutorial/datastructures.html)에서 위치와 키를 구분했다. 같은 세 기록을 집합으로 바꾸면 횟수가 사라지고 딕셔너리에서 같은 키에 다시 대입하면 값이 교체된다. |
+| `stack`, `queue` | NIST의 [스택](https://xlinux.nist.gov/dads/HTML/stack.html)과 [큐](https://xlinux.nist.gov/dads/HTML/queue.html)에서 넣고 꺼내는 위치를 대조했다. 인쇄 완료 시점은 꺼내는 순서로 단정하지 않았다. |
+| `linear-search`, `sorting`, `binary-search` | Python의 [안정 정렬](https://docs.python.org/3.14/howto/sorting.html)과 NIST의 [순차 탐색](https://xlinux.nist.gov/dads/HTML/linearSearch.html)·[이진 탐색](https://xlinux.nist.gov/dads/HTML/binarySearch.html)을 대조했다. 순서가 깨지면 가운데 값만으로 한쪽을 제외할 근거가 사라진다. |
+| `database-table`, `primary-key`, `foreign-key`, `check-constraint` | PostgreSQL 18 [관계형 모델](https://www.postgresql.org/docs/18/tutorial-concepts.html)과 [제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html)에서 한 행의 단위, 키의 유일성, 참조와 누락 금지를 구분했다. |
+| `sql-select`, `sql-null`, `sql-order-limit`, `sql-changes` | PostgreSQL 18 자습서 2.4~2.5, 2.8~2.9와 [비교 연산](https://www.postgresql.org/docs/18/functions-comparison.html), [결과 제한](https://www.postgresql.org/docs/18/queries-limit.html)을 대조했다. 미정인 행은 WHERE를 통과하지 않으며 동점일 때는 추가 기준이 필요하다. |
+| `sql-join`, `sql-aggregate` | [왼쪽 외부 조인](https://www.postgresql.org/docs/18/tutorial-join.html)에서 남겨 둔 행이 [집계 대상](https://www.postgresql.org/docs/18/functions-aggregate.html)에 따라 1건 또는 0건이 되는 조건을 명시했다. |
+| `database-index`, `query-plan` | [인덱스 유지 비용](https://www.postgresql.org/docs/18/indexes-intro.html)과 [실행 계획](https://www.postgresql.org/docs/18/using-explain.html)에서 예상 출력 행과 실제 실행을 구분했다. |
+| `client-server`, `web-url`, `ip-address`, `dns` | RFC 9110 §3.3, [3986 §3](https://www.rfc-editor.org/rfc/rfc3986.html#section-3), [791](https://www.rfc-editor.org/rfc/rfc791.html), [1034](https://www.rfc-editor.org/rfc/rfc1034.html)의 역할·주소 구성·경로 선택·TTL을 대조했다. 이름 조회와 HTTP 요청을 분리했다. |
+| `tcp`, `udp` | [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)과 [RFC 768](https://www.rfc-editor.org/rfc/rfc768.html)에서 순서, 재전송과 메시지 경계를 비교했다. 측정 순번을 이용한 처리는 응용 프로그램의 선택이다. |
+| `http-message`, `http-method`, `http-status`, `http-cache` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) §6·9·13·15와 [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) §4·5를 대조했다. 응답 유실과 503을 구분하고, 저장 금지와 재검증을 구분했다. |
+
+**실습 대조** · PostgreSQL 16.11 일회용 DB에서 합성 도서·회원·대출 표를 사용했다. 기본 키 중복, 음수 가격, 없는 회원 참조와 회원 번호 누락을 각각 거절했다. 가격 CHECK만 두면 NULL이 들어갔다. 최저가 동점에서 번호 내림차순은 12번을 선택했고 11번의 가격만 고치면 12번 가격이 유지됐다. 내부 조인은 두 행, 왼쪽 조인은 세 행이었다. 대출이 없는 8번의 COUNT(*)와 COUNT(loan_id)는 각각 1과 0이었다. 다섯 행의 책 표에서 제목 인덱스를 만든 뒤 순차 스캔을 선택했고 예상 한 행과 실제 두 행을 확인했다. 다른 데이터 분포의 계획이나 성능은 일반화하지 않는다.
+
+네트워크 예시의 패킷 손실과 캐시 동작은 표준 문서로 대조했다. 실제 망 실험, 실기기에서 한 편을 읽는 시간과 장기 회상 효과는 미확인이다.
+
+## 2026-12-12 · 36편에서 100편으로 확장
+
+AI가 [제작 계획](plans/content-expansion.md)에 따라 원고 작성과 출처 대조를 나눠 진행했다. 다른 에이전트가 본문을 가렸을 때도 답할 수 있는지, 같은 용어와 수치가 본문·표·확인 답에서 일치하는지 검토했다. 64편을 여덟 편씩 미리보기와 등록을 거쳐 합쳤다. 100편에는 출처 234건이 있으며 중복 주소를 제외하면 174개다. 출처와 대조한 범위는 각 파일의 `sources`에서 확인한다. 모두 사람의 독립 검토를 기다리는 `needs_review` 상태다.
+
+### 등록 순서와 확인 사례
+
+| 등록 후 누적 | 시작할 글 | 학습자가 확인할 수 있는 결과와 전제 |
+| ---: | --- | --- |
+| 44 | [UTF-8](../content/concepts/utf-8.md) · [토큰화](../content/concepts/tokenization.md) | ‘A가’는 41 EA B0 80으로 4바이트다. ‘도서관에’는 가상의 두 어휘 목록에서 각각 2토큰과 3토큰이다. 문자 수와 토큰 수를 구분했다. |
+| 52 | [프로그램과 프로세스](../content/concepts/process.md) · [임베딩](../content/concepts/embedding.md) | 같은 프로그램을 두 번 실행하는 경우와 같은 입력 번호로 같은 표를 두 번 읽는 경우를 구분한다. 임베딩 표 조회 예시는 문맥을 반영하기 전이다. |
+| 60 | [가상 메모리](../content/concepts/virtual-memory.md) | 계산을 위한 가상 설정에서 100바이트짜리 페이지의 시작점에서 20바이트 이동하면 시작 주소 500과 900에서 각각 520과 920이 된다. |
+| 68 | [메타모픽 테스트](../content/concepts/metamorphic-testing.md) | 모든 길이를 두 배로 한 그래프에서 12와 23은 기대 관계를 위반한다. 12와 24라는 두 결과만으로 최단 거리의 정확성을 증명할 수 없다. |
+| 76 | [해시 충돌](../content/concepts/hash-collision.md) | 12, 17, 22를 5로 나눈 나머지는 모두 2다. 키 12를 갱신해도 17은 남고 22는 같은 칸의 목록 끝까지 확인해야 없다고 판단한다. |
+| 84 | [검색 결과 평가](../content/concepts/search-evaluation.md) | 상위 세 건 중 관련 문서가 두 건이고 전체 관련 문서가 네 건이면 정밀도는 2/3, 재현율은 2/4다. 세 건끼리 순서만 바꾸면 두 값은 같다. |
+| 92 | [메트릭](../content/concepts/metrics.md)과 [로그](../content/concepts/logs.md) | 재시작이 없을 때 100건 중 95건이 0.5초 이내여서 초과율은 5%다. 개별 요청 A의 연결 대기는 1.1초에서 0.1초를 빼고 계산한다. |
+| 100 | [모델 카드](../content/concepts/model-card.md)와 [평가](../content/concepts/model-evaluation.md) | 입력 93만과 출력 2만의 합계가 문맥 창에 들어가도 별도 입력 한도가 92만 2천이면 8천을 초과한다. 모델별 사양은 문서 확인일 기준이다. 유료 API를 호출하거나 모델 성능을 실측하지 않았다. |
+
+### 기존 6편의 문장 대조
+
+| 글 | 처음 읽었을 때 생기는 문제 | 반영한 내용 |
+| --- | --- | --- |
+| [이진 탐색](../content/concepts/binary-search.md) | ‘11을 찾았다면’은 성공한 것처럼 읽힌다. | 8 → 12 → 10 순으로 비교해 남은 범위가 비는 시점을 설명했다. |
+| [조인](../content/concepts/sql-join.md) | 두 회원의 대출 기록만으로 전체 결과 행 수를 단정하기 어렵다. | ‘회원은 7번과 8번 두 명뿐입니다’와 연결 조건을 질문에 넣었다. |
+| [집계](../content/concepts/sql-aggregate.md) | ‘대출이 없는 회원’에서 그룹의 단위와 대출 번호의 누락 가능성이 빠졌다. | 회원별 그룹과 실제 대출 번호의 NULL 금지 조건을 제시했다. |
+| [잠금](../content/concepts/locking.md) | ‘반대 순서로 수정’해도 첫 주문이 먼저 끝나면 교착이 생기지 않는다. | A와 B를 각각 잠근 뒤 서로 상대 행을 요청하는 시점을 명시했다. |
+| [외래 키](../content/concepts/foreign-key.md) | 참조하는 값과 무결성의 관계를 찾기 어려웠다. | 참조 무결성과 참조 값의 필수 여부를 구분했다. |
+| [HTTP 멱등성](../content/concepts/http-idempotency.md) | 재전송이 필요한 상황을 일상어로 찾기 어려웠다. | 응답이 끊긴 사례와 ‘다시 보내도 될까’라는 별칭을 넣었다. 앱은 이 표현을 등록된 별칭으로 찾는다. |
+
+### 공개 자료의 적용 범위
+
+[제140회 공개 풀이](https://toimsu.com/blog/information/qnet-140-information-management-exam-solutions)에서 어휘 검색과 벡터 검색의 비교 관점을 참고했다. 출제 위치는 [공식 첨부 문제지](exam-topics.md), 결합 원리는 [Elastic 문서](https://www.elastic.co/docs/solutions/search/hybrid-search)와 대조했다. [의미 검색](../content/concepts/semantic-search.md)에는 오류 코드와 상황 설명으로 같은 글을 찾는 예시를 새로 썼다. 기출 전문과 타인의 해설·코드를 옮기지 않았다. 시험의 `verified`는 해당 출처 및 연결 범위의 대조 기록이며 예시 답에 대한 공식 채점 결과를 뜻하지 않는다.
+
+GitHub Star에서 골라 본 24개 프로젝트 중 TheAlgorithms/Java, HypoPG, Jest, NGINX, Prometheus, Loki, Elasticsearch, Transformers, RAGFlow, llama.cpp, vLLM, MCP servers는 개념별 구현·도구 문서 대조에 사용했다. 다음 자료에서는 예제를 추가하거나 적용 한계를 확인했다.
+
+- [PyTorch의 Embedding](../content/concepts/embedding.md), [OpenVINO의 이미지 분류](../content/concepts/training-and-inference.md), [Terragrunt의 입력 설정](../content/concepts/software-configuration-management.md)은 코드와 설정을 읽는 예시다. 장비별 성능과 실제 배포는 확인하지 않았다.
+- [ByteByteGo의 비교](https://bytebytego.com/guides/reverse-proxy-vs-api-gateway-vs-load-balancer/)와 [공개 시스템 설계 노트](https://github.com/liquidslr/system-design-notes/tree/main/20.%20Metrics%20Monitoring%20and%20Alerting%20System)에서 질문을 골랐다. [NGINX의 중계와 부하 분산](../content/concepts/reverse-proxy.md), [Prometheus의 경보 대기 조건](../content/concepts/metrics.md)은 공식 문서로 확인했다.
+- [mlabonne/llm-course의 양자화 자료](https://mlabonne.github.io/blog/posts/Introduction_to_Weight_Quantization.html)에서 절댓값 최댓값이 3.2이면 0.1을 4로 바꾸고 4 × 3.2 ÷ 127 ≈ 0.100787로 복원한다. 절대 오차는 약 0.000787이다. 글의 0.008을 절대 오차로 옮기지 않았다. [양자화](../content/concepts/quantization.md)에는 두 값이 같은 번호가 되는 4비트 예시를 썼다.
+- [AlaSQL의 배열 집계](https://github.com/AlaSQL/alasql#array-of-objects), [Spec Kit의 요구사항과 구현 계획](https://github.com/github/spec-kit#spec-driven-development), [Chrome DevTools MCP의 성능 추적](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt)은 확장 실습 후보다. 특정 도구의 문법이나 실행 결과를 다른 환경까지 일반화하지 않았다.
+- [ggml의 계산 그래프](https://github.com/ggml-org/ggml/blob/master/examples/simple/simple-ctx.cpp#L45-L64), [SkillEvaluator의 대조 실험](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation), [Supermemory의 검색 모드](https://github.com/supermemoryai/supermemory#search-modes)는 후속 주제다. 서로 다른 입력으로 나온 예시 결과를 품질 순위에 쓰지 않는다.
