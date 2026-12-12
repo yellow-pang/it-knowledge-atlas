@@ -98,5 +98,113 @@
       "merge-sort",
       "quick-sort"
     ]
+  },
+  {
+    "id": "array-range-accumulation",
+    "question": "연속한 구간의 합과 변화량을 매번 다시 더하지 않고 구하려면 어떻게 할까?",
+    "conceptIds": [
+      "prefix-sum",
+      "difference-array",
+      "maximum-subarray"
+    ]
+  },
+  {
+    "id": "monotone-array-search",
+    "question": "조건을 다시 검사하지 않아도 되는 위치를 어떻게 알아낼까?",
+    "conceptIds": [
+      "two-pointers",
+      "sliding-window",
+      "binary-search-bounds"
+    ]
+  },
+  {
+    "id": "elementary-sort-steps",
+    "question": "한 차례 순회한 뒤 어떤 자리가 정렬됐다고 말할 수 있을까?",
+    "conceptIds": [
+      "bubble-sort",
+      "selection-sort",
+      "insertion-sort"
+    ]
+  },
+  {
+    "id": "integer-distribution-sort",
+    "question": "두 값을 직접 비교하지 않고 정렬하면 언제 더 빨라질까?",
+    "conceptIds": [
+      "comparison-sort-bound",
+      "counting-sort",
+      "radix-sort"
+    ]
+  },
+  {
+    "id": "range-query-structures",
+    "question": "하나의 값이 바뀌거나 최솟값을 자주 물을 때 어느 구간 정보를 저장할까?",
+    "conceptIds": [
+      "fenwick-tree",
+      "segment-tree",
+      "sparse-table"
+    ]
+  },
+  {
+    "id": "dynamic-problem-states",
+    "question": "반복되는 작은 문제의 답을 어떤 순서로 기록해야 다시 사용할 수 있을까?",
+    "conceptIds": [
+      "memoization",
+      "tabulation",
+      "zero-one-knapsack"
+    ]
+  },
+  {
+    "id": "graph-spanning-connections",
+    "question": "모든 지점을 적은 비용으로 연결할 때 이미 이어진 지점을 어떻게 구별할까?",
+    "conceptIds": [
+      "disjoint-set",
+      "kruskal",
+      "prim"
+    ]
+  },
+  {
+    "id": "weighted-path-choices",
+    "question": "비용에 음수나 0이 있거나 모든 쌍의 거리가 필요하면 어떤 경로 알고리즘을 쓸까?",
+    "conceptIds": [
+      "bellman-ford",
+      "floyd-warshall",
+      "zero-one-bfs"
+    ]
+  },
+  {
+    "id": "graph-connectivity-failures",
+    "question": "어떤 점과 선을 없애면 연결이 끊기며 방향이 있는 길에서는 무엇이 달라질까?",
+    "conceptIds": [
+      "graph-bridge",
+      "articulation-point",
+      "strongly-connected-component"
+    ]
+  },
+  {
+    "id": "string-pattern-matching",
+    "question": "긴 문자열에서 이미 비교한 글자를 어떻게 다시 활용할까?",
+    "conceptIds": [
+      "kmp",
+      "z-function",
+      "rabin-karp"
+    ]
+  },
+  {
+    "id": "integer-arithmetic-methods",
+    "question": "나머지와 배수, 제곱을 이용해 정수 계산의 반복을 어떻게 줄일까?",
+    "conceptIds": [
+      "euclidean-algorithm",
+      "eratosthenes-sieve",
+      "binary-exponentiation"
+    ]
+  },
+  {
+    "id": "plane-point-algorithms",
+    "question": "평면 좌표에서 회전 방향과 바깥 경계, 내부 넓이를 어떻게 계산할까?",
+    "conceptIds": [
+      "point-orientation",
+      "convex-hull",
+      "polygon-area"
+    ]
   }
 ]
