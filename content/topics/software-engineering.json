@@ -247,5 +247,75 @@
       "playwright-popup",
       "playwright-trace"
     ]
+  },
+  {
+    "id": "design-creation",
+    "question": "다른 종류의 객체를 만들 때 생성 절차를 어디까지 감출까?",
+    "conceptIds": [
+      "factory-method",
+      "abstract-factory",
+      "object-builder",
+      "object-prototype"
+    ]
+  },
+  {
+    "id": "design-wrapper",
+    "question": "객체를 한 겹 감쌌을 때 호출 방식과 역할은 어떻게 달라질까?",
+    "conceptIds": [
+      "object-adapter",
+      "object-facade",
+      "object-decorator",
+      "object-proxy"
+    ]
+  },
+  {
+    "id": "design-behavior",
+    "question": "조건이 달라질 때 알고리즘과 실행 순서를 어디에 둘까?",
+    "conceptIds": [
+      "strategy-pattern",
+      "state-pattern",
+      "template-method",
+      "chain-responsibility"
+    ]
+  },
+  {
+    "id": "design-interactions",
+    "question": "명령의 실행과 알림, 과거 상태의 복구를 어떻게 분리할까?",
+    "conceptIds": [
+      "command-pattern",
+      "memento-pattern",
+      "observer-pattern",
+      "mediator-pattern"
+    ]
+  },
+  {
+    "id": "refactor-intent",
+    "question": "복잡한 계산에서 수식의 의도를 어떻게 읽히게 할까?",
+    "conceptIds": [
+      "extract-variable",
+      "extract-function",
+      "split-variable",
+      "replace-magic-literal"
+    ]
+  },
+  {
+    "id": "refactor-branches",
+    "question": "겹겹이 얽힌 분기에서 정상 경로와 예외를 어떻게 구별할까?",
+    "conceptIds": [
+      "decompose-condition",
+      "guard-clauses",
+      "consolidate-condition",
+      "separate-query-command"
+    ]
+  },
+  {
+    "id": "uml-views",
+    "question": "설계 검토에서 관계와 호출 순서, 배포 위치를 어떤 그림으로 설명할까?",
+    "conceptIds": [
+      "uml-class",
+      "uml-sequence",
+      "uml-component",
+      "uml-deployment"
+    ]
   }
 ]

@@ -71,5 +71,25 @@
       "work-in-progress-limit",
       "kanban-flow-metrics"
     ]
+  },
+  {
+    "id": "scrum-decisions",
+    "question": "스프린트 도중 요구가 바뀌면 누가 어떤 결정을 맡을까?",
+    "conceptIds": [
+      "scrum-owner",
+      "scrum-developers",
+      "scrum-master",
+      "sprint-backlog"
+    ]
+  },
+  {
+    "id": "scrum-inspection",
+    "question": "같은 팀이 계획과 결과, 일하는 방법을 언제 점검할까?",
+    "conceptIds": [
+      "sprint-planning",
+      "daily-scrum",
+      "sprint-review",
+      "sprint-retrospective"
+    ]
   }
 ]
