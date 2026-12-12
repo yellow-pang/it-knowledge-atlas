@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useState } from "react";
 import { stepLabel } from "../sky";
 import { StudyLink } from "../study-navigation";
 import type { Chapter } from "./chapters";
@@ -17,17 +18,17 @@ type IndexProps = {
 };
 
 function Evidence({
-  chapters,
+  group,
   unavailable,
   examLinks,
-}: Pick<IndexProps, "chapters" | "unavailable" | "examLinks">) {
-  const steps = new Map(chapters.flatMap((group) => group.steps.map((step) => [step.id, step] as const)));
+}: Pick<IndexProps, "unavailable" | "examLinks"> & { group: Chapter }) {
+  const links = examLinks.filter((link) => group.steps.some((step) => step.id === link.id));
   return (
     <>
       <details>
         <summary>선행 관계 확인</summary>
         <p>번호는 추천 순서입니다. 먼저 알아둘 개념은 아래에서 확인하세요.</p>
-        {[...steps.values()].map((item) => (
+        {group.steps.map((item) => (
           <p key={item.id}>
             {item.name} ·{" "}
             {item.prerequisites.length
@@ -46,9 +47,9 @@ function Evidence({
         ))}
       </details>
       <details>
-        <summary>확인된 기술사 영역 연결</summary>
-        {examLinks.length ? (
-          examLinks.map((link) => (
+        <summary>이 분야의 기술사 영역 연결</summary>
+        {links.length ? (
+          links.map((link) => (
             <div key={link.id + link.href}>
               <StudyLink href={link.href}>
                 {link.name} · {link.label}
@@ -74,49 +75,58 @@ export function RouteIndex({
   select,
   examLinks,
 }: IndexProps) {
+  const [browsing, setBrowsing] = useState(domain);
+  const group = chapters.find((chapter) => chapter.domain === browsing) ?? chapters[0];
   return (
     <aside className="route-index">
       <h2>추천 순서</h2>
-      {chapters.map((group) => (
-        <section key={group.domain}>
-          <h3>{group.title}</h3>
-          <ol className="steps">
-            {group.steps.map((item, i) => {
-              const active = group.domain === domain && item.id === selectedId;
-              const review = item.date && item.date <= today;
-              const status = unavailable ? "확인 불가" : review ? "복습" : item.date ? "평가함" : "새 개념";
-              const label = (
-                <>
-                  <span className="step-number">{stepLabel(i + 1)}</span>
-                  <strong>{item.name}</strong>
-                  <small>{item.unresolved ? "순서 확인 필요" : status}</small>
-                </>
-              );
-              return (
-                <li key={item.id}>
-                  {inLesson ? (
-                    <button
-                      aria-current={active ? "step" : undefined}
-                      onClick={() => select(group.domain, item.id)}
-                    >
-                      {label}
-                    </button>
-                  ) : (
-                    <Link
-                      aria-current={active ? "step" : undefined}
-                      prefetch={false}
-                      href={`/path?concept=${item.id}&domain=${group.domain}`}
-                    >
-                      {label}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
-      <Evidence chapters={chapters} unavailable={unavailable} examLinks={examLinks} />
+      <label>
+        둘러볼 분야
+        <select value={group.domain} onChange={(event) => setBrowsing(event.target.value)}>
+          {chapters.map((chapter) => (
+            <option key={chapter.domain} value={chapter.domain}>
+              {chapter.title} · {chapter.steps.length}개
+            </option>
+          ))}
+        </select>
+      </label>
+      <section aria-label={group.title}>
+        <ol className="steps">
+          {group.steps.map((item, i) => {
+            const active = group.domain === domain && item.id === selectedId;
+            const review = item.date && item.date <= today;
+            const status = unavailable ? "확인 불가" : review ? "복습" : item.date ? "평가함" : "새 개념";
+            const label = (
+              <>
+                <span className="step-number">{stepLabel(i + 1)}</span>
+                <strong>{item.name}</strong>
+                <small>{item.unresolved ? "순서 확인 필요" : status}</small>
+              </>
+            );
+            return (
+              <li key={item.id}>
+                {inLesson ? (
+                  <button
+                    aria-current={active ? "step" : undefined}
+                    onClick={() => select(group.domain, item.id)}
+                  >
+                    {label}
+                  </button>
+                ) : (
+                  <Link
+                    aria-current={active ? "step" : undefined}
+                    prefetch={false}
+                    href={`/path?concept=${item.id}&domain=${group.domain}`}
+                  >
+                    {label}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+      <Evidence key={group.domain} group={group} unavailable={unavailable} examLinks={examLinks} />
     </aside>
   );
 }

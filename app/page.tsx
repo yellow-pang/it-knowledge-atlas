@@ -92,7 +92,12 @@ export default async function Home() {
   const chapter = chapters.find((group) => group.steps.some((step) => step.id === next?.id));
   const position = chapter ? chapter.steps.findIndex((step) => step.id === next?.id) + 1 : 0;
   const remaining = due.filter((item) => item.id !== next?.id);
+  const firstSteps = new Set(chapters.map(({ steps }) =>
+    steps.find((step) => !step.date && !step.unresolved && step.prerequisites.every((link) => link.date))?.id,
+  ));
   const otherFresh = fresh.filter((item) => item.id !== next?.id);
+  const starters = otherFresh.filter((item) => firstSteps.has(item.id));
+  const more = otherFresh.filter((item) => !firstSteps.has(item.id));
   return (
     <main className="shell today">
       <section className="today-start">
@@ -146,7 +151,13 @@ export default async function Home() {
             {fresh.length !== otherFresh.length && (
               <p className="muted">위에서 추천한 {next?.name}부터 시작해 보세요.</p>
             )}
-            {otherFresh.length > 0 && <ConceptList concepts={otherFresh} />}
+            {starters.length > 0 && <ConceptList concepts={starters} />}
+            {more.length > 0 && (
+              <details>
+                <summary>나머지 새 개념 {more.length}개 보기</summary>
+                <ConceptList concepts={more} />
+              </details>
+            )}
             {!fresh.length && <p>모든 개념을 한 번 이상 평가했습니다.</p>}
           </section>
         </div>

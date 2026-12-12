@@ -98,8 +98,9 @@ export function PathWorkspace({
   function showPath() {
     setStudying(false);
     requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>(".steps [aria-current=step]")?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      const currentStep = document.querySelector<HTMLElement>(".steps [aria-current=step]");
+      currentStep?.focus({ preventScroll: true });
+      currentStep?.scrollIntoView({ block: "center" });
     });
   }
 
@@ -109,7 +110,7 @@ export function PathWorkspace({
       {unavailable && <p role="alert">학습 기록을 불러오지 못했습니다. 학습 상태와 추천을 표시할 수 없습니다.</p>}
       <header className="chapter">
         <div>
-          <p className="eyebrow">학습 경로　/　{stepLabel(position)} 단계</p>
+          <p className="eyebrow">{open ? "선택한 단계" : "학습 경로"}　/　{stepLabel(position)}</p>
           <h1>{chapter.title}</h1>
           {!unavailable && (
             <p className="muted">
@@ -127,6 +128,7 @@ export function PathWorkspace({
       </header>
       <div className="spread">
         <RouteIndex
+          key={`${chapter.domain}-${studying}`}
           chapters={chapters}
           today={today}
           unavailable={unavailable}

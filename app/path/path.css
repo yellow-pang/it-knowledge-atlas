@@ -9,7 +9,17 @@
 .chapter .sky { max-height: 218px; }
 .spread { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 7%; padding-top: 32px; }
 .route-index h2 { font-size: 1.24rem; }
-.route-index h3 { margin: 18px 0 4px; font-size: .9rem; color: var(--muted); }
+.route-index label { position: relative; display: block; margin: 14px 0 8px; font-size: .9rem; color: var(--muted); }
+.route-index label::after {
+  content: ""; position: absolute; bottom: 21px; right: 16px; pointer-events: none;
+  width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.route-index select {
+  appearance: none;
+  display: block; width: 100%; min-height: 46px; margin-top: 5px; padding: 8px 34px 8px 10px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--edge); border-radius: 4px;
+  font-size: 1rem;
+}
 .steps li { position: relative; }
 .steps li:not(:last-child)::before {
   content: ""; position: absolute; left: 16px; top: 50%; height: 100%; border-left: 1px solid var(--edge); z-index: -1;
