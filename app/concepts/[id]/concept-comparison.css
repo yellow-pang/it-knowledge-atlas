@@ -1,0 +1,66 @@
+.concept-comparison {
+  container-type: inline-size;
+  overflow-x: auto;
+  margin-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.concept-comparison:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.concept-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.concept-comparison caption { text-align: start; }
+
+.concept-comparison caption span {
+  display: block;
+  position: sticky;
+  left: 0;
+  width: 100cqi;
+  margin-inline: 0 auto;
+  font-size: 1rem;
+  color: inherit;
+  padding-block-end: .5em;
+  font-weight: bold;
+}
+
+.concept-comparison small { display: none; }
+
+@container (width < 15rem) {
+  .concept-comparison small {
+    display: block;
+    font-size: 1rem;
+    font-weight: normal;
+  }
+}
+
+.concept-comparison th,
+.concept-comparison td {
+  padding: .5em .375em;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  text-align: start;
+  vertical-align: top;
+}
+
+@container (9rem <= width < 15rem) {
+  .concept-comparison table { table-layout: fixed; }
+  .concept-comparison th, .concept-comparison td {
+    padding-inline: .15em;
+    text-align: end;
+  }
+  .concept-comparison th:first-child {
+    position: sticky;
+    left: 0;
+    width: min(60cqi, 6.1rem);
+    text-align: start;
+    background: #f8f8f3;
+  }
+  dialog .concept-comparison th:first-child { background: #132339; }
+}

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export type Relation = { type: "prerequisite" | "related" | "compare"; id: string };
+export type ComparisonTable = { caption: string; columns: string[]; rows: string[][] };
 export type Concept = {
   id: string; name: string; domains: string[]; definition: string; summary: string;
   aliases?: string[]; tags?: string[];
@@ -10,7 +11,14 @@ export type Concept = {
   sources: { title: string; url: string; checked: string; scope: string }[];
   verification: "draft" | "needs_review" | "verified";
   aiAssistance: string; body: string;
+  comparisonTable?: ComparisonTable;
 };
+
+export function domainLabel(id: string) {
+  if (id === "database") return "데이터베이스";
+  if (id === "network") return "네트워크";
+  return id;
+}
 
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const nonempty = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
@@ -48,6 +56,17 @@ export function parseConcepts(files: { name: string; text: string }[]): Concept[
       if (!object(s) || !nonempty(s.title) || !nonempty(s.url) || !nonempty(s.checked) || !/^\d{4}-\d{2}-\d{2}$/.test(s.checked) || Number.isNaN(Date.parse(s.checked)) || new Date(s.checked).toISOString().slice(0, 10) !== s.checked || !nonempty(s.scope)) return false;
       try { return new URL(s.url).protocol === "https:"; } catch { return false; }
     })) fail("sources: 제목, HTTPS URL, 확인일(YYYY-MM-DD), 검토 범위가 필요합니다.");
+    if (data.comparisonTable !== undefined) {
+      const table = data.comparisonTable;
+      if (!object(table) || !nonempty(table.caption) || !Array.isArray(table.columns) || table.columns.length < 2 || !table.columns.every(nonempty)) {
+        fail("comparisonTable: 표 제목과 두 개 이상의 열 제목이 필요합니다.");
+      } else {
+        const columnCount = table.columns.length;
+        if (!Array.isArray(table.rows) || table.rows.length === 0 || !table.rows.every(row => Array.isArray(row) && row.length === columnCount && row.every(nonempty))) {
+          fail("comparisonTable.rows: 한 행 이상이 필요하며, 각 행은 열 제목 수만큼 비어 있지 않은 문자열을 담아야 합니다.");
+        }
+      }
+    }
     if (!match[2].trim()) fail("본문이 비어 있습니다.");
     if (errors.length === before) {
       const concept = { ...(data as unknown as Omit<Concept, "body">), body: match[2].trim() };

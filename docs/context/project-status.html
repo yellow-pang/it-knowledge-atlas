@@ -134,27 +134,27 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <g fill="#f3d79d"><circle cx="75" cy="203" r="3"/><circle cx="167" cy="133" r="4"/><circle cx="320" cy="70" r="4"/><circle cx="411" cy="103" r="3"/><path d="M256 123l4 17 17 4-17 4-4 17-4-17-17-4 17-4z"/></g></svg>
 <div><div class="kicker">프로젝트 보고서　/　2026. 12. 12.　KST</div>
 <h1>개발 현황과 남은 작업</h1>
-<p>로컬 앱에서 별칭·태그 검색과 공식 자료 연결을 확인했습니다.<br>검색과 역방향 탐색은 종료 후보입니다. 운영 백업 복원과 삼성 인터넷 실기기 검증이 남았습니다.</p>
-<div class="meta"><a class="commit" href="https://github.com/yellow-pang/it-knowledge-atlas/commit/cb62491d6d7a2a01186dd6f99c7b8bc94162ed59" target="_blank" rel="noopener">원격 main · cb62491</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/actions/runs/48924006844" target="_blank" rel="noopener noreferrer">cb62491 CI 통과 ↗</a><span>1·2차 로컬 검증 · 푸시·배포 안 함</span></div></div></div>
+<p>로컬 앱에 HTTP 메서드의 멱등성과 격리 수준 비교표를 추가했습니다.<br>검색과 역방향 탐색은 종료 후보입니다. 운영 백업 복원과 삼성 인터넷 실기기 검증이 남았습니다.</p>
+<div class="meta"><a class="commit" href="https://github.com/yellow-pang/it-knowledge-atlas/commit/752f01a6547bcbdd23558071113f3d496d8d853f" target="_blank" rel="noopener">원격 main · 752f01a</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/actions/runs/48926795949" target="_blank" rel="noopener noreferrer">1·2차 push CI 통과 ↗</a><span>후속 작업은 로컬에만 반영</span></div></div></div>
 <div class="overview"><div class="headrow"><b><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues" target="_blank" rel="noopener noreferrer">GitHub 이슈 25건 ↗</a>　열림 25 · 닫힘 0</b><span>아래 분류를 선택하면 해당 이슈로 이동합니다.</span></div>
-<div class="band" aria-hidden="true"><span class="s0" style="flex:2"></span><span class="s1" style="flex:5"></span><span class="s2" style="flex:3"></span><span class="s3" style="flex:9"></span><span class="s4" style="flex:6"></span></div>
-<div class="stats"><a class="s0" href="#issues" data-jump="0"><i></i>종료 후보 <strong>2</strong></a><a class="s1" href="#issues" data-jump="1"><i></i>일부 진행 <strong>5</strong></a><a class="s2" href="#issues" data-jump="2"><i></i>현장 검증 <strong>3</strong></a><a class="s3" href="#issues" data-jump="3"><i></i>후속 개발 <strong>9</strong></a><a class="s4" href="#issues" data-jump="4"><i></i>조사·결정 <strong>6</strong></a></div></div>
+<div class="band" aria-hidden="true"><span class="s0" style="flex:2"></span><span class="s1" style="flex:6"></span><span class="s2" style="flex:3"></span><span class="s3" style="flex:8"></span><span class="s4" style="flex:6"></span></div>
+<div class="stats"><a class="s0" href="#issues" data-jump="0"><i></i>종료 후보 <strong>2</strong></a><a class="s1" href="#issues" data-jump="1"><i></i>일부 진행 <strong>6</strong></a><a class="s2" href="#issues" data-jump="2"><i></i>현장 검증 <strong>3</strong></a><a class="s3" href="#issues" data-jump="3"><i></i>후속 개발 <strong>8</strong></a><a class="s4" href="#issues" data-jump="4"><i></i>조사·결정 <strong>6</strong></a></div></div>
 </div></header>
 <main class="wrap">
-<section id="latest"><div class="sectiontitle"><h2><span class="no">01</span>최근 구현한 기능</h2><p><a href="../../docs/plans/study-iterations.md">1·2차 계획</a> · <a href="../../docs/context/study-progress.md">로컬 검증 기록</a></p></div>
+<section id="latest"><div class="sectiontitle"><h2><span class="no">01</span>최근 구현한 기능</h2><p><a href="../../docs/plans/study-iterations.md">1·2차 계획</a> · <a href="../../docs/context/study-progress.md">작업·검증 기록</a></p></div>
 <div class="duo">
-<article class="card"><div class="headrow"><h3>#25　개념 검색</h3><span class="badge s0">종료 후보</span></div>
-<p>‘다중 버전 동시성 제어’로 MVCC를 찾고, ‘계좌’로 ‘계좌 이체’ 태그를 찾습니다. 상세에서 뒤로 가면 검색어와 결과가 돌아옵니다.</p>
-<div class="take"><p><b>판단 근거</b>검색 11건을 확인했습니다. 격리 수준에서는 공식 자료 3건을 펼쳐 새 탭으로 열 수 있습니다.</p><a href="#issue-25">종료 판단 근거 보기 →</a></div></article>
-<article class="card"><div class="headrow"><h3>#27　역방향 탐색</h3><span class="badge s0">종료 후보</span></div>
-<p>트랜잭션에서 후속 개념 4개를 볼 수 있습니다. 잠금과 MVCC를 거쳐 돌아와도 회상 답과 저장 재시도 상태가 유지됩니다.</p>
-<div class="take"><p><b>판단 근거</b>실제 관계의 방향과 중복 제거를 확인했습니다. 비교 관계와 고립 개념은 합성 사례로만 검사했습니다.</p><a href="#issue-27">종료 판단 근거 보기 →</a></div></article></div></section>
+<article class="card"><div class="headrow"><h3>#13　HTTP 메서드의 멱등성</h3><span class="badge s1">일부 진행</span></div>
+<p>복습을 저장한 뒤 응답만 사라졌다면 다시 눌러도 될까요? 같은 요청을 다시 보낼 때와 새로 평가할 때의 이력 건수를 비교합니다.</p>
+<div class="take"><p><b>검토 범위</b>RFC 9110과 앱 코드를 대조했습니다. 기존 데이터베이스 개념 5개와 함께 독립 검토가 남았습니다.</p><a href="#issue-13">개념 검토 기록 보기 →</a></div></article>
+<article class="card"><div class="headrow"><h3>#26　격리 수준 비교표</h3><span class="badge s1">일부 진행</span></div>
+<p>재고를 두 번 읽는 사이 다른 주문이 확정됩니다. PostgreSQL에서 같은 행을 다시 읽을 때 수량이 달라지는 이유를 살펴봅니다.</p>
+<div class="take"><p><b>비교 기준</b>Read Committed는 10→9, Repeatable Read는 10→10입니다. 상세와 연결 대화상자에서 같은 표를 읽습니다.</p><a href="#issue-26">비교표와 남은 검증 보기 →</a></div></article></div></section>
 <section id="next"><div class="sectiontitle"><h2><span class="no">02</span>다음 작업 순서</h2><p>기록 보존과 선행 조건을 고려한 제안입니다.</p></div>
 <div class="panel">
 <div class="task"><span class="step">01</span><b>운영 기록 보호 <a href="#issue-10">#10</a></b><p>개발 DB 복원은 통과했습니다. <a href="../../docs/production-deployment.md">백업 정책</a>을 확정하고 운영 작업 승인 후 암호화한 외부 사본을 별도 DB에 복원해 앱에서 이력을 대조합니다. 재부팅 <a href="#issue-11">#11</a>과 초안 저장 <a href="#issue-15">#15</a>에 앞서 확인합니다.</p></div>
-<div class="task"><span class="step">02</span><b>원격 PR 검사 <a href="#issue-19">#19</a></b><p>Next.js 16.4.5로 패치하고 로컬에서 인증·복습 검사를 통과했습니다. 원격 작업을 진행할 때 실제 PR에서 <a href="../../.github/workflows/ci.yml">새 CI</a>의 격리 DB 준비와 통합 검사 결과, 소요 시간을 확인합니다.</p></div>
+<div class="task"><span class="step">02</span><b>원격 PR 검사 <a href="#issue-19">#19</a></b><p>원격 main에 푸시할 때 격리 DB 마이그레이션과 로그인·복습 검사가 통과했습니다. 다음 실제 PR에서 <a href="../../.github/workflows/ci.yml">CI</a>의 실행 결과와 시간·비용을 확인합니다.</p></div>
 <div class="task"><span class="step">03</span><b>탐색 이슈 종료 검토</b><p><a href="#issue-25">#25 검색</a>과 <a href="#issue-27">#27 역방향 탐색</a>의 <a href="../../docs/discovery.md">완료 근거</a>를 검토합니다. 실제 앱에서 확인한 동작과 합성 데이터로만 검사한 범위를 구분해 이슈별 종료 여부를 정합니다.</p></div>
-<div class="task"><span class="step">04</span><b>병행할 검증</b><p><a href="#issue-12">#12 삼성 인터넷</a>에서 최초 학습 후 서로 다른 3일에 재방문해 저장과 다음 날짜를 확인합니다. <a href="#issue-13">#13 개념 5건</a>은 보완한 회상 질문과 확인 답을 출처와 대조해 독립 검토합니다.</p></div>
+<div class="task"><span class="step">04</span><b>병행할 검증</b><p><a href="#issue-12">#12 삼성 인터넷</a>에서 최초 학습 후 서로 다른 3일에 재방문해 저장과 다음 날짜를 확인합니다. <a href="#issue-26">#26 표</a>를 확대해 읽고 학습에 복귀해 봅니다. <a href="#issue-13">#13 개념 6건</a>과 표는 출처와 대조해 독립 검토합니다.</p></div>
 </div></section>
 <section id="issues"><div class="sectiontitle"><h2><span class="no">03</span>이슈별 진행 상황</h2><p>제목을 펼치면 근거와 남은 작업, 선행 이슈를 볼 수 있습니다.</p></div>
 <p class="legend">‘종료 후보’는 로컬 검증을 근거로 종료를 검토할 수 있는 열린 이슈입니다. ‘일부 진행’은 구현이나 검토 기록이 있지만 작업이 남은 경우입니다. P0~P2는 GitHub 우선순위이며 ‘미지정’은 우선순위 라벨이 없는 항목입니다.</p>
@@ -164,24 +164,24 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <div class="board" id="board"><details id="issue-25" data-state="0" data-priority="P1">
 <summary class="row"><span class="num">#25</span><strong>개념 제목·별칭·본문 검색</strong><span class="pri">P1</span><span class="badge s0">종료 후보</span></summary>
 <div class="info"><div class="detailcols">
-<div><h4>현재 확인한 내용</h4><p>제목 전체 → 제목 일부 → 별칭·태그 전체 → 별칭·태그 일부 → 본문 순으로 찾는다. 기존 7건과 별칭·태그 4건을 확인했다. 본문은 ‘원리와 사례’로 연결한다. 격리 수준은 공식 자료 3건과 검토 기록을, MVCC는 시험 연결 미확인을 표시한다.</p></div>
+<div><h4>현재 확인한 내용</h4><p>제목 전체 → 제목 일부 → 별칭·태그 전체 → 별칭·태그 일부 → 본문 순으로 찾는다. 2차 검색 11건에 이어 HTTP 개념도 제목, 영문 별칭 2개, 태그, 본문으로 각각 찾았다. 본문은 ‘원리와 사례’로 연결한다. 격리 수준은 공식 자료 3건과 검토 기록을, MVCC는 시험 연결 미확인을 표시한다.</p></div>
 <div><h4>종료 판단</h4><p>검색어 입력 중 네트워크 요청이 없었고 같은 탭에서 뒤로 가면 검색어와 결과가 복원됐다. 새 홈은 초기화됐다. 공식 자료는 출제기준 버전·영역·개념 연결 또는 문제지·개념 연결이 모두 확인된 경우에만 표시한다. 이 근거를 검토해 종료를 결정한다. 실제 한글 키보드는 #12에서 확인한다.</p></div></div>
 <div class="deps">선행 이슈 없음</div>
 <div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/25" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../lib/concept-search.ts" target="_blank" rel="noopener noreferrer">concept-search.ts</a> <a href="../../app/concept-search.tsx" target="_blank" rel="noopener noreferrer">concept-search.tsx</a> <a href="../../tests/concept-search.test.ts" target="_blank" rel="noopener noreferrer">concept-search.test.ts</a> <a href="../../lib/exams.ts">시험 연결</a> <a href="../../docs/discovery.md">검색 사례</a></div></div></details>
 <details id="issue-27" data-state="0" data-priority="P1">
 <summary class="row"><span class="num">#27</span><strong>개념 백링크와 관계 유형별 역방향 탐색</strong><span class="pri">P1</span><span class="badge s0">종료 후보</span></summary>
 <div class="info"><div class="detailcols">
-<div><h4>현재 확인한 내용</h4><p>원본 ID 5개와 관계 12개를 보존했다. 트랜잭션의 후속 4개, 잠금과 MVCC의 중복 제거, 연속 이동 후 펼친 회상과 저장 재시도 상태 유지를 확인했다. 비교 관계와 고립 개념은 합성 단위 테스트로만 확인했다.</p></div>
+<div><h4>현재 확인한 내용</h4><p>기존 ID 5개와 관계 12개를 보존했다. 트랜잭션의 후속은 4개로 유지됐고 새 HTTP 개념은 관련으로 표시됐다. 잠금과 MVCC의 중복 제거, 연속 이동 후 펼친 회상과 저장 재시도 상태 유지를 확인했다. 비교 관계와 고립 개념은 합성 단위 테스트로만 확인했다.</p></div>
 <div><h4>종료 판단</h4><p>두 완료 조건을 뒷받침하는 코드와 테스트를 이슈에 남기고 종료를 검토한다. 실제 비교 관계가 추가되면 화면에서 재확인한다. 현재 GitHub 상태는 열림이다.</p></div></div>
 <div class="deps">선행 이슈 없음</div>
 <div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/27" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../lib/concept-relations.ts" target="_blank" rel="noopener noreferrer">concept-relations.ts</a> <a href="../../app/concepts/%5Bid%5D/connections.tsx" target="_blank" rel="noopener noreferrer">connections.tsx</a> <a href="../../tests/concept-relations.test.ts" target="_blank" rel="noopener noreferrer">concept-relations.test.ts</a> <a href="../../docs/discovery.md">실제·합성 사례</a></div></div></details>
 <details id="issue-13" data-state="1" data-priority="P0">
 <summary class="row"><span class="num">#13</span><strong>학습 개념 품질 기준과 검토 흐름 정리</strong><span class="pri">P0</span><span class="badge s1">일부 진행</span></summary>
 <div class="info"><div class="detailcols">
-<div><h4>현재 확인한 내용</h4><p>AI가 ACID의 계좌 이체 사례를 비롯한 데이터베이스 개념 5건의 설명과 회상 질문·확인 답을 공식 원자료와 대조해 보완했다. 모두 needs_review 상태다.</p></div>
-<div><h4>남은 작업과 완료 기준</h4><p>5건을 독립 검토하고 검토자·범위·미확인 사항을 남긴다. 다른 분야의 신규 개념에도 같은 기준을 적용한다. AI 작성 여부와 사실 검증을 구분한다.</p></div></div>
+<div><h4>현재 확인한 내용</h4><p>AI가 데이터베이스 개념 5건을 보완한 뒤 네트워크 분야에 HTTP 메서드의 멱등성을 추가했다. RFC 9110과 앱의 복습 저장 코드를 대조했다. 모두 needs_review 상태다.</p></div>
+<div><h4>남은 작업과 완료 기준</h4><p>6건을 독립 검토하고 검토자·범위·미확인 사항을 남긴다. AI 작성 여부와 사실 검증을 구분한다.</p></div></div>
 <div class="deps">선행 이슈 없음</div>
-<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/13" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../docs/content-review.md" target="_blank" rel="noopener noreferrer">content-review.md</a> <a href="../../lib/concepts.ts" target="_blank" rel="noopener noreferrer">concepts.ts</a> <a href="../../content/concepts/acid.md">ACID 이체 사례</a></div></div></details>
+<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/13" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../docs/content-review.md" target="_blank" rel="noopener noreferrer">content-review.md</a> <a href="../../lib/concepts.ts" target="_blank" rel="noopener noreferrer">concepts.ts</a> <a href="../../content/concepts/acid.md">ACID 이체 사례</a> <a href="../../content/concepts/http-idempotency.md">HTTP 멱등성 사례</a></div></div></details>
 <details id="issue-18" data-state="1" data-priority="P0">
 <summary class="row"><span class="num">#18</span><strong>학습 이력 캘린더와 복습 현황 개선</strong><span class="pri">P0</span><span class="badge s1">일부 진행</span></summary>
 <div class="info"><div class="detailcols">
@@ -192,10 +192,10 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <details id="issue-19" data-state="1" data-priority="P0">
 <summary class="row"><span class="num">#19</span><strong>PR CI에 격리 PostgreSQL 마이그레이션과 핵심 흐름 회귀 검증 추가</strong><span class="pri">P0</span><span class="badge s1">일부 진행</span></summary>
 <div class="info"><div class="detailcols">
-<div><h4>현재 확인한 내용</h4><p>CI에 일회용 PostgreSQL 16과 마이그레이션을 추가했다. 테스트 계정으로 로그인해 잘못된 출처와 미인증 거부, 저장·재전송·실패 복구, 시험 화면 조회 전후 이력·예정일 보존을 검사했다. 로컬 통합 검사 3건이 통과했다.</p></div>
-<div><h4>남은 작업과 완료 기준</h4><p>실제 PR에서 DB 준비부터 통합 검사까지 실행되는지 확인한다. 실패 원인을 로그에서 구분할 수 있는지와 실행 시간을 점검한다. cb62491의 원격 CI에는 이 검사가 없었다.</p></div></div>
+<div><h4>현재 확인한 내용</h4><p>CI에 일회용 PostgreSQL 16과 마이그레이션을 추가했다. 테스트 계정으로 로그인해 잘못된 출처와 미인증 거부, 저장·재전송·실패 복구, 시험 화면 조회 전후 이력·예정일 보존을 검사했다. 로컬 통합 검사 3건과 원격 main 752f01a의 push CI가 통과했다. 실행 시작부터 완료 갱신까지 95초, DB 통합 단계는 2초였다.</p></div>
+<div><h4>남은 작업과 완료 기준</h4><p>이 버전의 PR 실행 기록은 없다. 실제 PR에서 DB 준비부터 통합 검사까지의 결과, 소요 시간과 비용을 확인하고 실패 원인을 로그에서 구분할 수 있는지 점검한다.</p></div></div>
 <div class="deps">선행 이슈 없음</div>
-<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/19" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">ci.yml</a> <a href="../../tests/review.integration.mjs" target="_blank" rel="noopener noreferrer">review.integration.mjs</a> <a href="../../app/api/reviews/route.ts" target="_blank" rel="noopener noreferrer">route.ts</a></div></div></details>
+<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/19" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">ci.yml</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/actions/runs/48926795949" target="_blank" rel="noopener noreferrer">main push 검사 ↗</a> <a href="../../tests/review.integration.mjs" target="_blank" rel="noopener noreferrer">review.integration.mjs</a> <a href="../../app/api/reviews/route.ts" target="_blank" rel="noopener noreferrer">route.ts</a></div></div></details>
 <details id="issue-21" data-state="1" data-priority="P1">
 <summary class="row"><span class="num">#21</span><strong>정보관리기술사 출제기준별 학습 범위와 취약 영역</strong><span class="pri">P1</span><span class="badge s1">일부 진행</span></summary>
 <div class="info"><div class="detailcols">
@@ -210,6 +210,13 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <div><h4>남은 작업과 완료 기준</h4><p>검토한 질문 한 형식부터 적용한다. 어려운 개념을 다시 열고 퀴즈 결과가 복습에 어떻게 반영되는지 안내한다. 이전 이력과 예정일 보존을 검증한다.</p></div></div>
 <div class="deps">선행 이슈<a href="#issue-13">#13</a> <a href="#issue-10">#10</a></div>
 <div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/23" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../app/concepts/%5Bid%5D/review-form.tsx" target="_blank" rel="noopener noreferrer">review-form.tsx</a> <a href="../../lib/review.ts" target="_blank" rel="noopener noreferrer">review.ts</a></div></div></details>
+<details id="issue-26" data-state="1" data-priority="P1">
+<summary class="row"><span class="num">#26</span><strong>개념 비교표와 다이어그램의 표현·모바일 가독성 개선</strong><span class="pri">P1</span><span class="badge s1">일부 진행</span></summary>
+<div class="info"><div class="detailcols">
+<div><h4>현재 확인한 내용</h4><p>로컬 앱의 상세와 연결 대화상자에서 PostgreSQL 격리 수준별 재고 조회 결과를 표로 비교한다. 기존 본문만으로도 두 값의 차이를 설명할 수 있다. 표는 검색에서 제외한다. WebKit에서 320·768·1280px 상세와 320px 연결 대화상자를 확인했다. 375px에서 글자를 200%로 키우면 표 내부에서 가로 스크롤이 필요하다.</p></div>
+<div><h4>남은 작업과 완료 기준</h4><p>#13에서 본문과 표가 같은 조건과 결과를 설명하는지 출처·이용 조건과 함께 독립 검토한다. 스마트폰에서 확대해도 행과 열의 대응이 분명하고 회상으로 돌아갈 수 있는지 확인한다.</p></div></div>
+<div class="deps">선행 이슈<a href="#issue-13">#13</a></div>
+<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/26" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../content/concepts/isolation-level.md">격리 수준 원본</a> <a href="../../docs/content-workflow.md">비교표 작성법</a> <a href="../../app/concepts/%5Bid%5D/concept-comparison.tsx" target="_blank" rel="noopener noreferrer">concept-comparison.tsx</a> <a href="../../docs/content-review.md" target="_blank" rel="noopener noreferrer">content-review.md</a></div></div></details>
 <details id="issue-10" data-state="2" data-priority="미지정">
 <summary class="row"><span class="num">#10</span><strong>운영 학습 기록 백업 및 복원 검증</strong><span class="pri">미지정</span><span class="badge s2">현장 검증</span></summary>
 <div class="info"><div class="detailcols">
@@ -280,13 +287,6 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <div><h4>남은 작업과 완료 기준</h4><p>선행 관계와 실제 진도로 다음 개념을 고르고 선정 근거를 표시한다. 순환·누락·첫 방문 사례를 검사하고 확인된 시험 연결만 구분해 표시한다.</p></div></div>
 <div class="deps">선행 이슈<a href="#issue-13">#13</a> <a href="#issue-21">#21</a></div>
 <div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/24" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../lib/concept-relations.ts" target="_blank" rel="noopener noreferrer">concept-relations.ts</a> <a href="../../DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a></div></div></details>
-<details id="issue-26" data-state="3" data-priority="P1">
-<summary class="row"><span class="num">#26</span><strong>개념 비교표와 다이어그램의 표현·모바일 가독성 개선</strong><span class="pri">P1</span><span class="badge s3">후속 개발</span></summary>
-<div class="info"><div class="detailcols">
-<div><h4>현재 확인한 내용</h4><p>본문은 문단 단위로 표시된다. 검토된 표·그림을 포함한 학습 사례는 확인되지 않았다.</p></div>
-<div><h4>남은 작업과 완료 기준</h4><p>검토한 개념 하나로 표 또는 다이어그램과 설명을 함께 제공한다. 대체 텍스트·확대·출처·이용 조건 및 기존 문단과 ID 보존을 확인한다.</p></div></div>
-<div class="deps">선행 이슈<a href="#issue-13">#13</a></div>
-<div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/26" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../app/concepts/%5Bid%5D/page.tsx" target="_blank" rel="noopener noreferrer">page.tsx</a> <a href="../../docs/content-review.md" target="_blank" rel="noopener noreferrer">content-review.md</a></div></div></details>
 <details id="issue-28" data-state="3" data-priority="P1">
 <summary class="row"><span class="num">#28</span><strong>모바일 PWA의 제한적 오프라인 개념 읽기</strong><span class="pri">P1</span><span class="badge s3">후속 개발</span></summary>
 <div class="info"><div class="detailcols">
@@ -337,17 +337,20 @@ body{font-size:11pt;background:white}.wrap{width:100%}.top nav,.filter,.toolbar,
 <div class="deps">선행 이슈 없음</div>
 <div class="refs"><a href="https://github.com/yellow-pang/it-knowledge-atlas/issues/34" target="_blank" rel="noopener noreferrer">이슈 원문 ↗</a><a href="../../content/README.md" target="_blank" rel="noopener noreferrer">content/README.md</a> <a href="../../README.md" target="_blank" rel="noopener noreferrer">README.md</a></div></div></details><p id="empty" hidden>조건에 맞는 이슈가 없습니다. 필터를 초기화해 보세요.</p></div>
 </section>
-<section id="history"><div class="sectiontitle"><h2><span class="no">04</span>개발 이력과 검증 범위</h2><p>원격 main · cb62491까지 커밋 42개 · 병합 PR 9건</p></div>
+<section id="history"><div class="sectiontitle"><h2><span class="no">04</span>개발 이력과 검증 범위</h2><p>원격 main · 752f01a까지 커밋 49개 · 병합 PR 9건</p></div>
 <div class="panel"><div class="history"><div><strong>학습 환경과 개념 읽기</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/1" target="_blank" rel="noopener noreferrer">PR #1</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/2" target="_blank" rel="noopener noreferrer">PR #2</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/3" target="_blank" rel="noopener noreferrer">PR #3</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/4" target="_blank" rel="noopener noreferrer">PR #4</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/fffa3c5a9423706226ee4ec627a210fb07ff1ee0" target="_blank" rel="noopener noreferrer">fffa3c5</a></div></div><p>Next.js와 PostgreSQL을 연결했다. Markdown에서 개념 5개를 읽고, 요약·본문과 회상 질문을 보여 준다. 답은 생각한 뒤 펼친다.</p></div>
 <div class="history"><div><strong>오늘의 학습과 기록</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/5" target="_blank" rel="noopener noreferrer">PR #5</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/242b5ed786ca5003f164ef2aa87a8d17f1bf2935" target="_blank" rel="noopener noreferrer">242b5ed</a></div></div><p>미학습과 복습 대상을 구분하고 1·3·7일 간격으로 다음 날짜를 계산한다. 같은 요청을 다시 보내도 평가 이력은 한 번만 저장된다.</p></div>
 <div class="history"><div><strong>콘텐츠와 시험 자료</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/6" target="_blank" rel="noopener noreferrer">PR #6</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/7" target="_blank" rel="noopener noreferrer">PR #7</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/75dcd12772066b2a9987b6f38aae26641526c4ca" target="_blank" rel="noopener noreferrer">75dcd12</a></div></div><p>로컬 Markdown 등록 전 중복 ID와 참조를 검사한다. 격리 수준 상세에는 출제기준 두 버전과 기출문제 연결이 있다. 자료의 독립 검토는 남았다.</p></div>
 <div class="history"><div><strong>배포 환경과 인증</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/8" target="_blank" rel="noopener noreferrer">PR #8</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/pull/9" target="_blank" rel="noopener noreferrer">PR #9</a><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/3a246f515e2749e04eceae6a747a8c6cf754030e" target="_blank" rel="noopener noreferrer">3a246f5</a></div></div><p>개인 로그인과 접근 보호를 적용했다. 이전 운영 환경의 기본 외부 접속 및 복습 저장은 확인했다. 최신 탐색 버전의 운영 반영은 확인되지 않았다.</p></div>
 <div class="history"><div><strong>학습 화면 시안</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/99c221b14896612569188ffae62790364bf2503e" target="_blank" rel="noopener noreferrer">99c221b</a></div></div><p>C의 단계별 경로와 03 개정 천문도를 선택했다. Storybook의 가상 진도·임시 메모·고정 순서는 운영 앱에 적용하지 않았다.</p></div>
-<div class="history"><div><strong>검색과 관계 탐색</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/cb62491d6d7a2a01186dd6f99c7b8bc94162ed59" target="_blank" rel="noopener noreferrer">cb62491</a></div></div><p>홈에서 일치하는 본문으로 이동하고 상세에서 다른 개념을 읽은 뒤 회상과 평가로 복귀한다. 이 버전까지 원격 CI에서 단위·콘텐츠·타입·린트·빌드를 확인했다.</p></div>
-<div class="history"><div><strong>1차 · 로컬 보안 패치와 검토</strong><div class="tags"><a href="../../package.json">패키지 3bfb895</a> <a href="../../.github/workflows/ci.yml">CI d71bb7b</a> <a href="../../docs/content-review.md">개념 1c6eb4c</a></div></div><p>11월 3일 중간 위험도 공지 7건에 대응해 Next.js와 ESLint 설정을 16.4.5로 맞췄다. Node.js 24에서 새로 설치한 뒤 첫 빌드와 로컬 Docker 빌드를 통과했다. 격리 DB 통합 검사를 추가하고 개념 5건을 보완했다.</p></div>
-<div class="history"><div><strong>2차 · 로컬 검색과 복원 검증</strong><div class="tags"><a href="../../app/concept-search.tsx">검색 d79b522</a> <a href="../../scripts/verify-dev-backup.mjs">복원 1293ddd</a> <a href="../../docs/mobile-check.md">확인표 ccf9c09</a></div></div><p>별칭·태그와 공식 자료를 연결하고 검색으로 돌아가는 동작을 확인했다. 개발 DB를 복원해 앱에서 대조하고 삼성 인터넷의 실기기 검증 절차를 정리했다.</p></div></div>
-<p class="footnote"><b>로컬 통합 검증</b>　단위 19건, 격리 PostgreSQL 통합 3건, 콘텐츠·타입·린트 검사와 앱 빌드를 통과했습니다. Lightpanda로 검색 11건과 다단계 탐색을 확인했습니다. WebKit에서는 화면 폭 6종에서 가로 넘침이 없었고, 저장 응답을 받지 못한 뒤 재시도해도 이력은 1건이었습니다. <a href="../../docs/context/study-progress.md">검증 기록</a></p>
-<p class="footnote"><b>읽는 기준</b>　이번 1·2차 작업은 원격 PR과 운영 환경에서 검증하지 않았습니다. ‘현장 검증’은 운영 복구나 실기기 확인이 핵심인 항목입니다. ‘후속 개발’에는 시안이나 기존 도구만 있는 경우도 포함합니다.</p>
+<div class="history"><div><strong>검색과 관계 탐색</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/cb62491d6d7a2a01186dd6f99c7b8bc94162ed59" target="_blank" rel="noopener noreferrer">cb62491</a></div></div><p>홈에서 일치하는 본문으로 이동하고 상세에서 다른 개념을 읽은 뒤 회상과 평가로 복귀한다. 당시 원격 CI에서 단위·콘텐츠·타입·린트·빌드를 확인했다.</p></div>
+<div class="history"><div><strong>1차 · 보안 패치와 검토</strong><div class="tags"><a href="../../package.json">패키지 3bfb895</a> <a href="../../.github/workflows/ci.yml">CI d71bb7b</a> <a href="../../docs/content-review.md">개념 1c6eb4c</a></div></div><p>11월 3일 중간 위험도 공지 7건에 대응해 Next.js와 ESLint 설정을 16.4.5로 맞췄다. Node.js 24에서 새로 설치한 뒤 첫 빌드와 로컬 Docker 빌드를 통과했다. 격리 DB 통합 검사를 추가하고 개념 5건을 보완했다.</p></div>
+<div class="history"><div><strong>2차 · 검색과 복원 검증</strong><div class="tags"><a href="../../app/concept-search.tsx">검색 d79b522</a> <a href="../../scripts/verify-dev-backup.mjs">복원 1293ddd</a> <a href="../../docs/mobile-check.md">확인표 ccf9c09</a></div></div><p>별칭·태그와 공식 자료를 연결하고 검색으로 돌아가는 동작을 확인했다. 개발 DB를 복원해 앱에서 대조하고 삼성 인터넷의 실기기 검증 절차를 정리했다.</p></div>
+<div class="history"><div><strong>원격 main 검사</strong><div class="tags"><a href="https://github.com/yellow-pang/it-knowledge-atlas/commit/752f01a6547bcbdd23558071113f3d496d8d853f" target="_blank" rel="noopener noreferrer">752f01a</a> <a href="https://github.com/yellow-pang/it-knowledge-atlas/actions/runs/48926795949" target="_blank" rel="noopener noreferrer">push CI ↗</a></div></div><p>1·2차를 포함한 main에서 테스트 DB 마이그레이션과 로그인·복습 통합 검사까지 통과했다. 실제 PR과 운영 환경 검증은 남았다.</p></div>
+<div class="history"><div><strong>로컬 · 학습 사례 확장</strong><div class="tags"><a href="#issue-13">네트워크 #13</a> <a href="#issue-26">비교표 #26</a></div></div><p>복습을 재전송하는 사례를 트랜잭션에 연결하고 격리 수준 설명에 재고 비교표를 더했다. 앱의 개념은 6개이며 천문도 시안은 기존 5개를 유지한다.</p></div></div>
+<p class="footnote"><b>후속 작업의 로컬 검증</b>　개념 파서 7건, 콘텐츠 검사(개념 6개·출제기준 2개), 변경 파일 린트와 앱 빌드(TypeScript 검사 포함)를 통과했습니다. Lightpanda에서 HTTP 별칭을 검색해 회상을 펼치고 트랜잭션과 격리 수준 표를 거쳐 처음 회상으로 돌아왔습니다. <a href="#issue-26">WebKit 확대 결과</a></p>
+<p class="footnote"><b>2차 로컬 통합 검증</b>　단위 19건, 격리 PostgreSQL 통합 3건, 콘텐츠·타입·린트 검사와 앱 빌드를 통과했습니다. Lightpanda로 검색 11건과 다단계 탐색을 확인했습니다. WebKit에서는 화면 폭 6종에서 가로 넘침이 없었고, 저장 응답을 받지 못한 뒤 재시도해도 이력은 1건이었습니다. <a href="../../docs/context/study-progress.md">검증 기록</a></p>
+<p class="footnote"><b>읽는 기준</b>　‘현장 검증’은 운영 복구나 실기기 확인이 핵심인 항목입니다. ‘후속 개발’에는 시안이나 기존 도구만 있는 경우도 포함합니다.</p>
 </section></main>
 <footer><div class="wrap bottom"><p>IT Knowledge Atlas　·　2026년 12월 12일 기준 정적 보고서<br>이슈·PR과 원격 커밋은 GitHub로, 코드와 문서 근거는 로컬 저장소로 연결됩니다.</p><a href="#top">맨 위로 ↑</a></div></footer>
 <script>const items=[...document.querySelectorAll('#board details')];

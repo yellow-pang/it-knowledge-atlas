@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { Concept } from "@/lib/concepts";
 import { connections } from "@/lib/concept-relations";
+import { ConceptComparison } from "./concept-comparison";
 import "./connections.css";
 
-type Reading = Pick<Concept, "id" | "name" | "definition" | "body" | "relations">;
+type Reading = Pick<Concept, "id" | "name" | "definition" | "body" | "relations" | "comparisonTable">;
 
 function Links({ current, concepts, explore }: {
   current: Reading;
@@ -54,6 +55,7 @@ export function Connections({ originId, concepts }: { originId: string; concepts
             <h2 id="reading-title" tabIndex={-1} ref={title => title?.focus({ preventScroll: true })}>{selected.name}</h2>
             <p>{selected.definition}</p>
             <div className="connected-body">{selected.body}</div>
+            <ConceptComparison table={selected.comparisonTable} />
             <Link className="full-concept" href={`/concepts/${selected.id}`} target="_blank" rel="noopener">
               출처와 전체 학습 열기 (새 탭) ↗
             </Link>

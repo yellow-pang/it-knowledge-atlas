@@ -30,11 +30,19 @@
     }
   ],
   "verification": "needs_review",
-  "aiAssistance": "AI가 초안 작성, 본문과 회상 과제 수정, 공식 문서 대조를 수행함. 독립 검토 전.",
+  "aiAssistance": "AI가 초안 작성, 본문과 회상 과제 수정, 비교표 작성, 공식 문서 대조를 수행함. 독립 검토 전.",
   "summary": "재고를 두 번 확인하는 사이 다른 주문이 처리되면 두 조회 결과가 달라질 수 있습니다. 같은 시점의 재고를 기준으로 판단하려면 두 조회가 어떤 시점의 데이터를 읽는지 알아야 합니다.",
   "recall": {
     "question": "PostgreSQL에서 한 트랜잭션이 같은 재고 행을 두 번 조회하는 사이 다른 주문이 수량을 10개에서 9개로 바꾸고 커밋합니다. Read Committed와 Repeatable Read의 조회 결과와 이유를 비교해 보세요.",
     "answer": "Read Committed는 조회마다 새 스냅샷을 사용해 10개, 9개를 읽습니다. Repeatable Read는 같은 스냅샷을 유지해 두 번 모두 10개를 읽습니다."
+  },
+  "comparisonTable": {
+    "caption": "다른 주문 커밋 전후의 재고 조회",
+    "columns": ["격리 수준", "첫 조회", "두 번째 조회"],
+    "rows": [
+      ["Read Committed", "10개", "9개"],
+      ["Repeatable Read", "10개", "10개"]
+    ]
   }
 }
 ---

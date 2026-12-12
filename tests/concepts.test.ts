@@ -38,3 +38,23 @@ test("별칭과 태그는 선택 문자열 배열이다", () => {
     }
   }
 });
+
+test("비교표는 선택이며 열과 행의 셀 수가 일치해야 한다", () => {
+  const table = {
+    caption: "재고 조회 비교",
+    columns: ["격리 수준", "첫 조회", "두 번째 조회"],
+    rows: [["Read Committed", "10개", "9개"], ["Repeatable Read", "10개", "10개"]],
+  };
+  assert.equal(parseConcepts([file(base)])[0].comparisonTable, undefined);
+  assert.deepEqual(parseConcepts([file({ ...base, comparisonTable: table })])[0].comparisonTable, table);
+  for (const comparisonTable of [
+    null,
+    { ...table, caption: " " },
+    { ...table, columns: ["격리 수준"], rows: [["Read Committed"]] },
+    { ...table, rows: [] },
+    { ...table, rows: [["Read Committed", "10개"]] },
+    { ...table, rows: [["Read Committed", "10개", 9]] },
+  ]) {
+    assert.throws(() => parseConcepts([file({ ...base, comparisonTable })]), /test\.md: comparisonTable/);
+  }
+});

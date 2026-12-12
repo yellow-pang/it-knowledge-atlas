@@ -40,3 +40,12 @@ AI(Codex)가 기존 초안의 정의·요약·본문·회상 과제를 고치고
 | [mvcc](../content/concepts/mvcc.md) | 조회 도중 다른 거래가 커밋해도 시작 시점에 보인 ‘접수’를 읽는다. 쓰기끼리의 충돌은 본문에 따로 설명한다. | PostgreSQL 18 [13.1](https://www.postgresql.org/docs/18/mvcc-intro.html) 버전과 스냅샷, [13.2.1](https://www.postgresql.org/docs/18/transaction-iso.html) 기본 격리 수준의 일반 조회와 갱신 대기 |
 
 다른 DBMS와 설정별 동작, 실제 동시 실행과 장애 복구, 스마트폰에서의 읽기 시간과 회상 효과는 확인하지 않았다. 다른 분야의 신규 개념은 구체적인 학습 필요가 확인될 때 같은 기준으로 검토한다.
+
+## 2026-12-12 · 네트워크 개념 1건
+
+AI(Codex)가 [복습 저장 응답을 유실시킨 로컬 실험](context/study-progress.md)에서 생긴 질문을 [http-idempotency](../content/concepts/http-idempotency.md)의 일반 회상 과제로 작성했다. 첫 저장은 성공했고, 재전송과 새 평가의 값이 모두 ‘기억남’일 때 이력이 각각 한 건과 두 건인 이유를 설명한다.
+
+- [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)의 판단 기준은 서버에 의도한 효과다. [§9.3.3과 §9.3.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3)를 대조해 PUT의 응답이 달라지는 문서 저장 예와 POST의 중복 가능성을 구분했다.
+- 앱 코드 `752f01a`에서 [평가 화면](../app/concepts/[id]/review-form.tsx)의 ID 재사용과 새 ID 발급, [저장 함수](../lib/progress.ts)의 중복 ID 처리와 기존 예정일 반환, [API](../app/api/reviews/route.ts)의 충돌 응답(409)을 대조했다. 이력과 일정을 함께 확정하는 것만으로는 재전송을 식별할 수 없어 트랜잭션을 관련 개념으로 연결했다.
+
+독립 검토 전인 `needs_review`다. 실제 스마트폰에서 응답이 사라졌을 때 재전송과 새 평가를 구분해 설명할 수 있는지는 미확인이다.
