@@ -103,5 +103,113 @@
       "variable-length-subnet-mask",
       "route-aggregation"
     ]
+  },
+  {
+    "id": "dns-authority",
+    "question": "도메인을 관리하는 쪽과 사용자를 대신해 답을 찾는 쪽은 어떻게 협력할까?",
+    "conceptIds": [
+      "dns-zone-delegation",
+      "dns-lookup-modes",
+      "dns-negative-cache"
+    ]
+  },
+  {
+    "id": "dns-record-choice",
+    "question": "웹 주소와 메일 서버를 찾을 때 각각 어떤 DNS 기록을 읽을까?",
+    "conceptIds": [
+      "dns-address-records",
+      "dns-canonical-alias",
+      "dns-mail-exchanger"
+    ]
+  },
+  {
+    "id": "dns-transport-options",
+    "question": "서비스 접속 정보를 찾다가 DNS 응답이 너무 커지면 어떻게 받을까?",
+    "conceptIds": [
+      "dns-service-record",
+      "dns-edns-payload",
+      "dns-truncated-response"
+    ]
+  },
+  {
+    "id": "ipv6-address-on-link",
+    "question": "IPv6 주소는 어떻게 읽고 연결한 네트워크의 범위는 어떻게 알까?",
+    "conceptIds": [
+      "ipv6-text-form",
+      "ipv6-link-local",
+      "ipv6-router-advertisement"
+    ]
+  },
+  {
+    "id": "ipv6-first-hop",
+    "question": "IPv6에서 새 주소를 쓰고 다음 장치까지 패킷을 보내려면 무엇을 확인할까?",
+    "conceptIds": [
+      "ipv6-neighbor-resolution",
+      "ipv6-duplicate-detection",
+      "ipv6-path-mtu"
+    ]
+  },
+  {
+    "id": "tcp-byte-delivery",
+    "question": "TCP는 어떤 바이트가 빠졌고 언제 다시 보내야 하는지 어떻게 알까?",
+    "conceptIds": [
+      "tcp-byte-ack",
+      "tcp-selective-ack",
+      "tcp-retransmission-timeout"
+    ]
+  },
+  {
+    "id": "tcp-congestion-signals",
+    "question": "TCP 송신자는 언제 전송을 늘리고 어떤 신호를 보고 줄일까?",
+    "conceptIds": [
+      "tcp-congestion-window",
+      "tcp-window-growth",
+      "tcp-fast-retransmit"
+    ]
+  },
+  {
+    "id": "http-representation-negotiation",
+    "question": "같은 웹 주소에서 자료 형식과 언어, 압축 방식은 어떻게 정할까?",
+    "conceptIds": [
+      "http-accept-media",
+      "http-language-choice",
+      "http-content-coding"
+    ]
+  },
+  {
+    "id": "http-write-preconditions",
+    "question": "여럿이 한 자원을 편집할 때 HTTP 조건으로 덮어쓰기를 어떻게 줄일까?",
+    "conceptIds": [
+      "http-validator-strength",
+      "http-if-match",
+      "http-create-if-absent"
+    ]
+  },
+  {
+    "id": "http-file-ranges",
+    "question": "파일 일부를 요청하고 버전이 바뀌었을 때 안전하게 이어받으려면 어떻게 할까?",
+    "conceptIds": [
+      "http-byte-range",
+      "http-range-result",
+      "http-if-range"
+    ]
+  },
+  {
+    "id": "http-shared-cache",
+    "question": "여러 사용자가 캐시를 거칠 때 어떤 응답을 얼마나 오래 함께 써도 될까?",
+    "conceptIds": [
+      "http-response-age",
+      "http-response-vary",
+      "http-shared-lifetime"
+    ]
+  },
+  {
+    "id": "http-concurrent-transfers",
+    "question": "한 연결로 여러 요청을 처리할 때 응답 대기가 다른 요청에 어떻게 번질까?",
+    "conceptIds": [
+      "http2-streams",
+      "tcp-head-of-line",
+      "http3-quic-streams"
+    ]
   }
 ]
