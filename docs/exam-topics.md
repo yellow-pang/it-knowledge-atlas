@@ -6,14 +6,35 @@
 
 ## 개념과의 연결
 
-앱에서 **13문항을 14개 개념**으로 연습할 수 있다. 제140회 1교시 6번은 두 개념에 연결했다. 표의 링크는 각 문항을 이해하는 데 쓸 수 있는 글이다. 개념이 일부만 다루는 경우가 있으므로 답안을 쓸 때는 공식 문제지에서 요구 사항 전체를 확인한다.
+앱에서 **25문항을 33개 개념**으로 연습할 수 있다. 문항과 개념의 연결은 모두 35건이다. 제139회 3교시 5번은 이진 탐색 트리와 라우팅 테이블에서 각각 연습할 수 있다. 한 문항이 여러 글에 걸치면 각 글이 다루는 부분을 비교하고 공식 문제지에서 남은 요구 사항을 확인한다.
 
-| 회차별 근거 | 교시·번호와 학습 개념 |
-| --- | --- |
-| [제137회](../content/exams/information-management.md) | 1교시 7번 [트랜스포머](../content/concepts/transformer.md) / 3교시 4번 [트랜잭션 격리 수준](../content/concepts/isolation-level.md) |
-| [제138회](../content/exams/information-management-138.md) | 1교시 9번 [외래 키](../content/concepts/foreign-key.md) |
-| [제139회](../content/exams/information-management-139.md) | 2교시 2번 [검색 증강 생성(RAG)](../content/concepts/retrieval-augmented-generation.md) / 4교시 4번 [가상 메모리와 주소 변환](../content/concepts/virtual-memory.md) |
-| [제140회](../content/exams/information-management-140.md) | 1교시 6번 [어휘 검색](../content/concepts/lexical-search.md)·[의미 검색](../content/concepts/semantic-search.md) / 1교시 8번 [좀비 프로세스](../content/concepts/zombie-process.md) / 1교시 13번 [프롬프트 엔지니어링](../content/concepts/prompt-engineering.md) / 2교시 1번 [서버리스 컴퓨팅](../content/concepts/serverless-computing.md) / 2교시 2번 [API 모델과 공개 가중치](../content/concepts/api-and-open-weights.md) / 2교시 5번 [큐](../content/concepts/queue.md) / 3교시 2번 [메타모픽 테스트](../content/concepts/metamorphic-testing.md) / 4교시 3번 [소프트웨어 형상관리](../content/concepts/software-configuration-management.md) |
+| 회차별 근거 | 문항 | 관련 학습 개념 |
+| --- | --- | --- |
+| [제137회](../content/exams/information-management.md) | 1교시 1번 | [자율 시스템과 내부·외부 라우팅](../content/concepts/routing-domains.md) |
+| [제137회](../content/exams/information-management.md) | 1교시 7번 | [트랜스포머](../content/concepts/transformer.md) |
+| [제137회](../content/exams/information-management.md) | 1교시 12번 | [이진 탐색 트리](../content/concepts/binary-search-tree.md) |
+| [제137회](../content/exams/information-management.md) | 2교시 1번 | [캐시 쓰기 정책](../content/concepts/cache-write-policy.md) · [캐시 일관성](../content/concepts/cache-coherence.md) |
+| [제137회](../content/exams/information-management.md) | 2교시 5번 | [동등 분할 테스트](../content/concepts/equivalence-partitioning.md) |
+| [제137회](../content/exams/information-management.md) | 3교시 1번 | [CPU 스케줄링과 대기 시간](../content/concepts/cpu-scheduling.md) · [디스크 스케줄링](../content/concepts/disk-scheduling.md) |
+| [제137회](../content/exams/information-management.md) | 3교시 4번 | [트랜잭션 격리 수준](../content/concepts/isolation-level.md) |
+| [제138회](../content/exams/information-management-138.md) | 1교시 9번 | [외래 키](../content/concepts/foreign-key.md) |
+| [제138회](../content/exams/information-management-138.md) | 2교시 6번 | [프로세스 메모리의 네 영역](../content/concepts/process-memory-layout.md) |
+| [제138회](../content/exams/information-management-138.md) | 4교시 2번 | [암호학적 해시 함수](../content/concepts/cryptographic-hash.md) · [비밀번호 솔트](../content/concepts/password-salt.md) · [키 스트레칭과 계산 비용](../content/concepts/key-stretching.md) |
+| [제139회](../content/exams/information-management-139.md) | 2교시 2번 | [검색 증강 생성(RAG)](../content/concepts/retrieval-augmented-generation.md) |
+| [제139회](../content/exams/information-management-139.md) | 3교시 4번 | [동등 분할 테스트](../content/concepts/equivalence-partitioning.md) · [경계값 분석](../content/concepts/boundary-value-analysis.md) |
+| [제139회](../content/exams/information-management-139.md) | 3교시 5번 | [이진 탐색 트리](../content/concepts/binary-search-tree.md) · [라우팅 테이블과 최장 접두사 일치](../content/concepts/routing-table.md) |
+| [제139회](../content/exams/information-management-139.md) | 4교시 2번 | [뮤텍스와 상호 배제](../content/concepts/mutex.md) · [세마포어와 동시 사용 한도](../content/concepts/semaphore.md) · [모니터와 조건 변수](../content/concepts/monitor.md) |
+| [제139회](../content/exams/information-management-139.md) | 4교시 4번 | [가상 메모리와 주소 변환](../content/concepts/virtual-memory.md) · [메모리 단편화](../content/concepts/memory-fragmentation.md) |
+| [제140회](../content/exams/information-management-140.md) | 1교시 3번 | [아키텍처 절충점 분석 방법(ATAM)](../content/concepts/atam.md) |
+| [제140회](../content/exams/information-management-140.md) | 1교시 5번 | [소프트웨어 품질 속성](../content/concepts/quality-attribute.md) |
+| [제140회](../content/exams/information-management-140.md) | 1교시 6번 | [어휘 검색](../content/concepts/lexical-search.md) · [의미 검색](../content/concepts/semantic-search.md) |
+| [제140회](../content/exams/information-management-140.md) | 1교시 8번 | [좀비 프로세스](../content/concepts/zombie-process.md) |
+| [제140회](../content/exams/information-management-140.md) | 1교시 13번 | [프롬프트 엔지니어링](../content/concepts/prompt-engineering.md) |
+| [제140회](../content/exams/information-management-140.md) | 2교시 1번 | [서버리스 컴퓨팅](../content/concepts/serverless-computing.md) |
+| [제140회](../content/exams/information-management-140.md) | 2교시 2번 | [API 모델과 공개 가중치](../content/concepts/api-and-open-weights.md) |
+| [제140회](../content/exams/information-management-140.md) | 2교시 5번 | [큐](../content/concepts/queue.md) |
+| [제140회](../content/exams/information-management-140.md) | 3교시 2번 | [메타모픽 테스트](../content/concepts/metamorphic-testing.md) |
+| [제140회](../content/exams/information-management-140.md) | 4교시 3번 | [소프트웨어 형상관리](../content/concepts/software-configuration-management.md) |
 
 ## 제137회
 

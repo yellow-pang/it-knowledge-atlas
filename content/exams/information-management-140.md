@@ -154,6 +154,40 @@
       },
       "verification": "verified",
       "review": "2026-12-12 AI가 공식 PDF의 교시 표시와 문항 번호·주제를 대조함. 사람의 독립 검토 전."
+    },
+    {
+      "id": "information-management-140-1-3",
+      "trackId": "information-management",
+      "session": 140,
+      "year": 2026,
+      "period": 1,
+      "question": 3,
+      "location": "첨부 PDF 1쪽 상단 1교시, 3번",
+      "source": {
+        "title": "Q-Net 제140회 정보관리기술사 문제지",
+        "url": "https://www.q-net.or.kr/cst006.do?artlSeq=5274150&brdId=Q006&code=1203&gSite=Q&id=cst00602",
+        "checked": "2026-12-12",
+        "scope": "제140회 1교시 3번 주제 대조 · 아키텍처 절충점 분석 방법"
+      },
+      "verification": "verified",
+      "review": "2026-12-12 AI가 공식 PDF의 교시와 문항 번호·범위를 대조함. 사람의 독립 검토 전."
+    },
+    {
+      "id": "information-management-140-1-5",
+      "trackId": "information-management",
+      "session": 140,
+      "year": 2026,
+      "period": 1,
+      "question": 5,
+      "location": "첨부 PDF 1쪽 상단 1교시, 5번",
+      "source": {
+        "title": "Q-Net 제140회 정보관리기술사 문제지",
+        "url": "https://www.q-net.or.kr/cst006.do?artlSeq=5274150&brdId=Q006&code=1203&gSite=Q&id=cst00602",
+        "checked": "2026-12-12",
+        "scope": "제140회 1교시 5번 주제 대조 · 소프트웨어 제품 품질 특성"
+      },
+      "verification": "verified",
+      "review": "2026-12-12 AI가 공식 PDF의 교시와 문항 번호·범위를 대조함. 사람의 독립 검토 전."
     }
   ],
   "questionRelations": [
@@ -219,6 +253,20 @@
       "reason": "형상관리 절차와 기준선의 역할을 변경 사례로 연습한다.",
       "verification": "verified",
       "review": "2026-12-12 AI가 문항과 개념의 공통 범위를 대조함. 사람의 독립 검토 전."
+    },
+    {
+      "conceptId": "atam",
+      "paperId": "information-management-140-1-3",
+      "reason": "시나리오를 정하고 민감점과 절충점을 찾아 위험을 보고하는 절차를 저장 완료 시점으로 설명한다.",
+      "verification": "verified",
+      "review": "2026-12-12 AI가 문제지와 해당 글의 학습 범위를 대조함. 사람의 독립 검토 전."
+    },
+    {
+      "conceptId": "quality-attribute",
+      "paperId": "information-management-140-1-5",
+      "reason": "2023년판의 제품 품질 모델에서 기능 적합성과 성능 효율성을 예로 든다. 문항의 전체 특성과 세부 항목은 적용 판본을 구분해 따로 확인해야 한다.",
+      "verification": "verified",
+      "review": "2026-12-12 AI가 문제지와 해당 글의 학습 범위를 대조함. 사람의 독립 검토 전."
     }
   ]
 }
