@@ -8,7 +8,8 @@
   ],
   "tags": [
     "기술통계",
-    "대표값"
+    "대표값",
+    "데이터 분석"
   ],
   "domains": [
     "data-engineering"
@@ -17,7 +18,7 @@
   "summary": "합계를 모든 관측에 똑같이 나눠 준 값으로 해석할 수 있습니다. 총량 추산에는 유용하지만 유난히 큰 한 건 때문에 대부분이 경험한 값과 멀어질 수 있습니다.",
   "relations": [
     {
-      "type": "prerequisite",
+      "type": "related",
       "id": "sql-aggregate"
     },
     {

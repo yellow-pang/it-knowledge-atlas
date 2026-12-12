@@ -22,7 +22,7 @@
     },
     {
       "id": "conditional-branch",
-      "type": "related"
+      "type": "prerequisite"
     }
   ],
   "examAreaIds": [],

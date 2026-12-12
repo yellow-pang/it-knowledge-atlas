@@ -17,6 +17,10 @@
   "summary": "편집을 마친 배열과 작업을 취소할 때 돌려놓을 항목을 서로 다른 곳에서 찾습니다.",
   "relations": [
     {
+      "type": "prerequisite",
+      "id": "ordered-list"
+    },
+    {
       "id": "js-array-slice",
       "type": "compare"
     },

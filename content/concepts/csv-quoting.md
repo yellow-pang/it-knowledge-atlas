@@ -8,7 +8,8 @@
   ],
   "tags": [
     "CSV",
-    "파일 읽기"
+    "파일 읽기",
+    "데이터 엔지니어링"
   ],
   "domains": [
     "data-engineering"
@@ -17,7 +18,7 @@
   "summary": "한 줄에 있는 쉼표 수만 세면 주소나 상품명에 든 쉼표를 놓칩니다. 저장할 때와 읽을 때 구분자, 인용 문자, 따옴표를 겹쳐 적는 방식을 맞춥니다.",
   "relations": [
     {
-      "type": "prerequisite",
+      "type": "related",
       "id": "database-table"
     },
     {

@@ -17,6 +17,10 @@
   "summary": "서로 독립적인 작업에서 일부가 실패해도 성공한 항목과 다시 처리할 항목을 구분할 수 있습니다.",
   "relations": [
     {
+      "type": "prerequisite",
+      "id": "js-promise"
+    },
+    {
       "id": "js-promise-all",
       "type": "compare"
     },
@@ -37,7 +41,7 @@
   "verification": "needs_review",
   "aiAssistance": "AI가 자료를 대조하고 설명과 실습 예시, 회상 문답을 작성함. 사람의 독립 검토 전.",
   "recall": {
-    "question": "입력이 하나는 값 0으로 이행하고 하나는 거부됐습니다. value가 참으로 평가되는지만 검사해도 성공 건수를 셀 수 있을까요?",
+    "question": "첫 프로미스는 결과값 0으로 이행했고 둘째는 거부됐습니다. value가 참으로 평가되는지만 검사해도 성공 건수를 셀 수 있을까요?",
     "answer": "0도 성공 값이므로 그 검사는 성공을 놓칩니다. status가 \"fulfilled\"인 항목을 세어 한 건으로 집계합니다."
   },
   "comparisonTable": {

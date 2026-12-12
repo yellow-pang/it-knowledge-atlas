@@ -17,12 +17,16 @@
   "summary": "목록의 구성을 고정하는 것과 그 안의 객체가 바뀌지 않는 것은 서로 다른 조건입니다.",
   "relations": [
     {
+      "type": "prerequisite",
+      "id": "ordered-list"
+    },
+    {
       "id": "java-arrays-as-list",
       "type": "compare"
     },
     {
       "id": "java-string-builder",
-      "type": "related"
+      "type": "prerequisite"
     }
   ],
   "examAreaIds": [],
