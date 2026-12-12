@@ -157,5 +157,95 @@
       "code-smell",
       "technical-debt"
     ]
+  },
+  {
+    "id": "git-snapshot",
+    "question": "작업 중인 수정에서 이번 커밋에 들어갈 부분만 어떻게 고를까?",
+    "conceptIds": [
+      "git-status",
+      "git-stage",
+      "git-diff",
+      "git-ignore"
+    ]
+  },
+  {
+    "id": "git-tracing",
+    "question": "고장 난 기능이 어느 변경에서 왜 달라졌는지 어떻게 찾을까?",
+    "conceptIds": [
+      "git-log",
+      "git-show",
+      "git-blame",
+      "git-reflog"
+    ]
+  },
+  {
+    "id": "git-integration",
+    "question": "동료의 커밋을 가져와 내 변경과 합칠 때 이력은 어떻게 달라질까?",
+    "conceptIds": [
+      "git-fetch",
+      "git-merge-base",
+      "git-fast-forward",
+      "git-rebase"
+    ]
+  },
+  {
+    "id": "git-release",
+    "question": "이미 만든 수정 중 필요한 것만 가져오거나 되돌릴 때 무엇을 남길까?",
+    "conceptIds": [
+      "git-cherry-pick",
+      "git-revert",
+      "git-tag",
+      "git-archive"
+    ]
+  },
+  {
+    "id": "npm-version-choice",
+    "question": "같은 프로젝트에서 팀마다 다른 버전이 설치되는 이유는 무엇일까?",
+    "conceptIds": [
+      "semver-contract",
+      "npm-version-range",
+      "npm-lockfile",
+      "npm-dependency-tree"
+    ]
+  },
+  {
+    "id": "npm-runtime",
+    "question": "개발할 때는 되는데 배포 환경에서 모듈을 못 찾으면 무엇을 볼까?",
+    "conceptIds": [
+      "npm-dependency-types",
+      "npm-peer",
+      "npm-scripts",
+      "npm-workspaces"
+    ]
+  },
+  {
+    "id": "jest-assertions",
+    "question": "테스트에서 어떤 차이를 잡아야 실제 회귀를 발견할까?",
+    "conceptIds": [
+      "jest-equality",
+      "jest-partial",
+      "jest-exceptions",
+      "jest-asynchronous"
+    ]
+  },
+  {
+    "id": "test-fixture-lifetime",
+    "question": "테스트를 한꺼번에 실행할 때만 실패하면 어떤 상태를 나눠야 할까?",
+    "conceptIds": [
+      "jest-hooks",
+      "jest-cases",
+      "jest-spy",
+      "jest-mock-cleanup"
+    ]
+  },
+  {
+    "id": "playwright-flow",
+    "question": "자동화한 브라우저 테스트가 간헐적으로 멈추면 무엇을 확인할까?",
+    "conceptIds": [
+      "playwright-actionability",
+      "playwright-response",
+      "playwright-popup",
+      "playwright-trace"
+    ]
   }
 ]
