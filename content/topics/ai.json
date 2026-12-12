@@ -1,0 +1,130 @@
+[
+  {
+    "id": "prediction",
+    "question": "다음 말을 예측하는 규칙은 언제 바뀌고 언제 쓰일까?",
+    "conceptIds": [
+      "training-and-inference",
+      "language-model"
+    ]
+  },
+  {
+    "id": "token-budget",
+    "question": "같은 문장이 두 모델에서 차지하는 길이가 왜 다를까?",
+    "conceptIds": [
+      "tokenization",
+      "next-token-probability",
+      "context-window"
+    ]
+  },
+  {
+    "id": "contextual-representation",
+    "question": "같은 단어라도 앞뒤 문맥에 따라 표현이 어떻게 달라질까?",
+    "conceptIds": [
+      "embedding",
+      "attention",
+      "transformer"
+    ]
+  },
+  {
+    "id": "search-ranking",
+    "question": "‘다시 보내도 될까’라는 질문과 ‘요청 재전송’이라는 제목을 어떻게 연결할까?",
+    "conceptIds": [
+      "lexical-search",
+      "cosine-similarity",
+      "semantic-search"
+    ]
+  },
+  {
+    "id": "evidence-retrieval",
+    "question": "글을 나누다 조건과 결론이 갈라지면 답변에 어떤 영향이 있을까?",
+    "conceptIds": [
+      "document-chunking",
+      "search-evaluation",
+      "retrieval-augmented-generation"
+    ]
+  },
+  {
+    "id": "grounded-prompts",
+    "question": "주어진 자료에 중복 저장 조건이 없다면 어떤 답을 요구해야 할까?",
+    "conceptIds": [
+      "prompt-engineering",
+      "hallucination"
+    ]
+  },
+  {
+    "id": "model-distribution",
+    "question": "내 컴퓨터에서 실행한 모델도 API로 호출할 수 있을까?",
+    "conceptIds": [
+      "api-and-open-weights",
+      "model-card",
+      "quantization",
+      "local-inference",
+      "inference-server"
+    ]
+  },
+  {
+    "id": "model-interaction",
+    "question": "응답 일부를 받았을 때 도구가 실행됐는지, 최종 답이 맞는지 어떻게 확인할까?",
+    "conceptIds": [
+      "response-streaming",
+      "tool-calling",
+      "model-evaluation"
+    ]
+  },
+  {
+    "id": "prediction-target",
+    "question": "읽는 시간과 5분 초과 여부를 예측할 때 입력과 목표는 어떻게 다를까?",
+    "conceptIds": [
+      "features-and-labels",
+      "classification",
+      "linear-regression"
+    ]
+  },
+  {
+    "id": "unseen-examples",
+    "question": "처음 보는 글에서도 모델이 잘 맞힐지 어떻게 검사할까?",
+    "conceptIds": [
+      "dataset-split",
+      "data-leakage",
+      "overfitting"
+    ]
+  },
+  {
+    "id": "classification-errors",
+    "question": "복습 기준을 바꾸면 잘못 추천한 글과 놓친 글은 몇 편이 될까?",
+    "conceptIds": [
+      "confusion-matrix",
+      "precision-recall",
+      "classification-threshold"
+    ]
+  },
+  {
+    "id": "regression-optimization",
+    "question": "예측 오차를 줄이려면 가중치를 어느 쪽으로 얼마나 바꿀까?",
+    "conceptIds": [
+      "regression-loss",
+      "gradient-descent",
+      "learning-rate"
+    ]
+  },
+  {
+    "id": "neural-training",
+    "question": "신경망이 예측을 만들고 가중치를 조정하기까지 어떤 계산을 거칠까?",
+    "conceptIds": [
+      "neural-network",
+      "activation-function",
+      "backpropagation",
+      "mini-batch"
+    ]
+  },
+  {
+    "id": "llm-adaptation",
+    "question": "학습 카드를 만드는 모델에 좋은 질문의 예시와 선호를 어떻게 가르칠까?",
+    "conceptIds": [
+      "language-pretraining",
+      "supervised-fine-tuning",
+      "lora",
+      "direct-preference-optimization"
+    ]
+  }
+]

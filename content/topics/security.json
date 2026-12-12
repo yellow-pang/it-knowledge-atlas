@@ -1,0 +1,36 @@
+[
+  {
+    "id": "identity-and-sessions",
+    "question": "로그인한 뒤 다음 요청에서도 같은 사용자임을 어떻게 확인할까?",
+    "conceptIds": [
+      "authentication",
+      "authorization",
+      "web-session"
+    ]
+  },
+  {
+    "id": "access-design",
+    "question": "역할에 따라 필요한 권한만 주려면 무엇을 확인해야 할까?",
+    "conceptIds": [
+      "least-privilege",
+      "role-based-access"
+    ]
+  },
+  {
+    "id": "secure-transport",
+    "question": "학습 사이트와 연결할 때 통신 내용과 서버 이름은 어떻게 확인할까?",
+    "conceptIds": [
+      "tls",
+      "server-certificate"
+    ]
+  },
+  {
+    "id": "password-storage",
+    "question": "비밀번호를 확인할 때 해시·솔트·계산 비용은 각각 어떤 역할을 할까?",
+    "conceptIds": [
+      "cryptographic-hash",
+      "password-salt",
+      "key-stretching"
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "text-representation",
+    "question": "한글 한 글자의 번호와 파일에 기록되는 바이트 수는 어떻게 다를까?",
+    "conceptIds": [
+      "bit-byte",
+      "binary-number",
+      "unicode",
+      "utf-8"
+    ]
+  },
+  {
+    "id": "execution-memory",
+    "question": "메모에서 고친 글은 왜 저장하기 전에 전원을 끄면 사라질 수 있을까?",
+    "conceptIds": [
+      "cpu",
+      "main-memory",
+      "secondary-storage"
+    ]
+  },
+  {
+    "id": "running-programs",
+    "question": "같은 앱을 두 번 실행하는 것과 한 앱에서 두 작업을 하는 것은 어떻게 다를까?",
+    "conceptIds": [
+      "process",
+      "thread"
+    ]
+  },
+  {
+    "id": "cpu-handoff",
+    "question": "입력을 기다리는 동안 CPU는 어떻게 다른 작업을 이어 갈까?",
+    "conceptIds": [
+      "process-state",
+      "context-switch"
+    ]
+  },
+  {
+    "id": "process-exit",
+    "question": "끝난 프로그램의 정보가 왜 프로세스 목록에 남을까?",
+    "conceptIds": [
+      "parent-child-process",
+      "zombie-process"
+    ]
+  },
+  {
+    "id": "virtual-addresses",
+    "question": "프로그램이 가리킨 주소의 데이터가 아직 메모리에 없으면 어떻게 될까?",
+    "conceptIds": [
+      "virtual-memory",
+      "page-fault"
+    ]
+  },
+  {
+    "id": "open-files",
+    "question": "서로 다른 프로세스가 같은 번호로 다른 파일을 읽을 수 있을까?",
+    "conceptIds": [
+      "file-descriptor"
+    ]
+  },
+  {
+    "id": "cpu-memory-nearby",
+    "question": "이웃한 메모리를 읽고 같은 값을 두 코어가 고치면 캐시는 어떻게 동작할까?",
+    "conceptIds": [
+      "locality",
+      "cpu-cache",
+      "cache-write-policy",
+      "cache-coherence"
+    ]
+  },
+  {
+    "id": "io-completion",
+    "question": "파일 읽기를 누가 요청하고, 데이터를 누가 옮기고, 완료는 어떻게 알릴까?",
+    "conceptIds": [
+      "system-call",
+      "interrupt",
+      "dma"
+    ]
+  },
+  {
+    "id": "schedule-work",
+    "question": "CPU와 디스크가 밀린 요청을 처리하는 순서는 어떻게 정할까?",
+    "conceptIds": [
+      "cpu-scheduling",
+      "round-robin",
+      "disk-scheduling"
+    ]
+  },
+  {
+    "id": "process-address-space",
+    "question": "프로그램은 어떤 공간을 쓰고, 메모리에서 데이터의 실제 위치는 어떻게 찾을까?",
+    "conceptIds": [
+      "process-memory-layout",
+      "memory-fragmentation",
+      "tlb",
+      "page-replacement"
+    ]
+  },
+  {
+    "id": "coordinate-threads",
+    "question": "여러 스레드가 함께 일할 때 무엇을 잠그고 어떤 조건을 기다릴까?",
+    "conceptIds": [
+      "race-condition",
+      "mutex",
+      "semaphore",
+      "monitor"
+    ]
+  },
+  {
+    "id": "avoid-deadlocks",
+    "question": "빈 장치가 있는데도 다음 요청을 보류해야 하는 이유는 무엇일까?",
+    "conceptIds": [
+      "deadlock",
+      "bankers-algorithm"
+    ]
+  }
+]

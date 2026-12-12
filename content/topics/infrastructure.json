@@ -1,0 +1,34 @@
+[
+  {
+    "id": "isolation-environments",
+    "question": "같은 앱을 두 번 띄울 때 운영체제와 파일 중 무엇을 함께 쓸까?",
+    "conceptIds": [
+      "virtual-machine",
+      "container",
+      "container-image"
+    ]
+  },
+  {
+    "id": "service-routing",
+    "question": "앱과 DB를 함께 실행하고 외부 요청을 앱에 보내려면 역할을 어떻게 나눌까?",
+    "conceptIds": [
+      "docker-compose",
+      "reverse-proxy"
+    ]
+  },
+  {
+    "id": "managed-execution",
+    "question": "서버 관리를 맡겨도 개발자가 확인해야 하는 동작은 무엇일까?",
+    "conceptIds": [
+      "serverless-computing"
+    ]
+  },
+  {
+    "id": "request-observability",
+    "question": "저장이 느려진 시점과 그때 실패한 요청을 어떻게 찾을까?",
+    "conceptIds": [
+      "metrics",
+      "logs"
+    ]
+  }
+]

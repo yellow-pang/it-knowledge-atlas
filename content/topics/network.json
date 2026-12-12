@@ -1,0 +1,71 @@
+[
+  {
+    "id": "web-addresses",
+    "question": "도서관 웹 주소에서 서버 주소를 어떻게 찾을까?",
+    "conceptIds": [
+      "client-server",
+      "web-url",
+      "ip-address",
+      "dns"
+    ]
+  },
+  {
+    "id": "packet-delivery",
+    "question": "순서가 바뀌거나 일부 데이터가 사라지면 누가 처리할까?",
+    "conceptIds": [
+      "tcp",
+      "udp"
+    ]
+  },
+  {
+    "id": "http-exchange",
+    "question": "책을 읽고 메모를 남길 때 요청과 결과를 어떻게 구분할까?",
+    "conceptIds": [
+      "http-message",
+      "http-method",
+      "http-status"
+    ]
+  },
+  {
+    "id": "http-retry",
+    "question": "표지 파일은 다시 받을 필요가 있을까? 저장 응답을 놓치면 같은 요청을 다시 보내도 될까?",
+    "conceptIds": [
+      "http-cache",
+      "http-idempotency"
+    ]
+  },
+  {
+    "id": "packet-routing",
+    "question": "같은 목적지에 맞는 경로가 여러 개라면 어떻게 고를까?",
+    "conceptIds": [
+      "ip-prefix",
+      "routing-table",
+      "routing-domains"
+    ]
+  },
+  {
+    "id": "transport-endpoints",
+    "question": "서버 한 곳에서 여러 연결과 서비스를 어떻게 구별할까?",
+    "conceptIds": [
+      "port-number",
+      "tcp-connection",
+      "tcp-handshake",
+      "tcp-flow-control"
+    ]
+  },
+  {
+    "id": "transfer-time",
+    "question": "작은 요청과 큰 파일의 응답 시간을 각각 무엇이 좌우할까?",
+    "conceptIds": [
+      "round-trip-time",
+      "network-throughput"
+    ]
+  },
+  {
+    "id": "web-state",
+    "question": "서로 다른 웹 요청에서 브라우저가 같은 설정을 보내는 원리는 무엇일까?",
+    "conceptIds": [
+      "http-cookie"
+    ]
+  }
+]

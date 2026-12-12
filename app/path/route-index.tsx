@@ -27,7 +27,7 @@ function Evidence({
     <>
       <details>
         <summary>선행 관계 확인</summary>
-        <p>번호는 추천 순서입니다. 먼저 알아둘 개념은 아래에서 확인하세요.</p>
+        <p>번호는 분야 안에서 읽는 순서입니다. 먼저 알아둘 개념은 아래에서 확인하세요.</p>
         {group.steps.map((item) => (
           <p key={item.id}>
             {item.name} ·{" "}
@@ -79,7 +79,7 @@ export function RouteIndex({
   const group = chapters.find((chapter) => chapter.domain === browsing) ?? chapters[0];
   return (
     <aside className="route-index">
-      <h2>추천 순서</h2>
+      <h2>질문별 학습 순서</h2>
       <label>
         둘러볼 분야
         <select value={group.domain} onChange={(event) => setBrowsing(event.target.value)}>
@@ -91,40 +91,51 @@ export function RouteIndex({
         </select>
       </label>
       <section aria-label={group.title}>
-        <ol className="steps">
-          {group.steps.map((item, i) => {
-            const active = group.domain === domain && item.id === selectedId;
-            const review = item.date && item.date <= today;
-            const status = unavailable ? "확인 불가" : review ? "복습" : item.date ? "평가함" : "새 개념";
-            const label = (
-              <>
-                <span className="step-number">{stepLabel(i + 1)}</span>
-                <strong>{item.name}</strong>
-                <small>{item.unresolved ? "순서 확인 필요" : status}</small>
-              </>
-            );
-            return (
-              <li key={item.id}>
-                {inLesson ? (
-                  <button
-                    aria-current={active ? "step" : undefined}
-                    onClick={() => select(group.domain, item.id)}
-                  >
-                    {label}
-                  </button>
-                ) : (
-                  <Link
-                    aria-current={active ? "step" : undefined}
-                    prefetch={false}
-                    href={`/path?concept=${item.id}&domain=${group.domain}`}
-                  >
-                    {label}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        {group.sections.map(({ id, question, start, end }) => (
+          <details
+            key={group.domain + "/" + id}
+            className="topic"
+            open={group.domain === domain
+              ? group.steps.slice(start, end).some(item => item.id === selectedId)
+              : start === 0}
+          >
+            <summary>{question}</summary>
+            <ol className="steps" start={start + 1}>
+              {group.steps.slice(start, end).map((item, i) => {
+                const active = group.domain === domain && item.id === selectedId;
+                const review = item.date && item.date <= today;
+                const status = unavailable ? "확인 불가" : review ? "복습" : item.date ? "평가함" : "새 개념";
+                const label = (
+                  <>
+                    <span className="step-number">{stepLabel(start + i + 1)}</span>
+                    <strong>{item.name}</strong>
+                    <small>{item.unresolved ? "순서 확인 필요" : status}</small>
+                  </>
+                );
+                return (
+                  <li key={item.id}>
+                    {inLesson ? (
+                      <button
+                        aria-current={active ? "step" : undefined}
+                        onClick={() => select(group.domain, item.id)}
+                      >
+                        {label}
+                      </button>
+                    ) : (
+                      <Link
+                        aria-current={active ? "step" : undefined}
+                        prefetch={false}
+                        href={`/path?concept=${item.id}&domain=${group.domain}`}
+                      >
+                        {label}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ))}
       </section>
       <Evidence key={group.domain} group={group} unavailable={unavailable} examLinks={examLinks} />
     </aside>

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "revision-history",
+    "question": "두 사람이 같은 줄을 고쳤다면 어떤 버전들이 필요할까?",
+    "conceptIds": [
+      "git-commit",
+      "git-branch",
+      "merge-conflict"
+    ]
+  },
+  {
+    "id": "baseline-control",
+    "question": "지난 배포를 재현하려면 소스 코드 이외에 무엇을 기록해야 할까?",
+    "conceptIds": [
+      "software-configuration-management"
+    ]
+  },
+  {
+    "id": "test-scope",
+    "question": "계산은 맞는데 저장 결과가 틀렸다면 어디까지 함께 검사해야 할까?",
+    "conceptIds": [
+      "unit-test",
+      "integration-test"
+    ]
+  },
+  {
+    "id": "test-automation",
+    "question": "정답을 계산하기 어려울 때 바꿔 볼 입력과 자동으로 점검할 관계는 무엇일까?",
+    "conceptIds": [
+      "metamorphic-testing",
+      "continuous-integration"
+    ]
+  },
+  {
+    "id": "requirements-to-evidence",
+    "question": "학습자가 원하는 일을 어떻게 적고, 그 요구가 실제 검사까지 이어졌는지 어떻게 확인할까?",
+    "conceptIds": [
+      "software-requirement",
+      "user-story",
+      "acceptance-criteria",
+      "requirements-traceability"
+    ]
+  },
+  {
+    "id": "architecture-responsibilities",
+    "question": "검색 화면에서 저장소까지 어떤 역할이 필요하고, 왜 그렇게 나눴는지 어떻게 남길까?",
+    "conceptIds": [
+      "software-architecture",
+      "layered-architecture",
+      "architecture-decision-record"
+    ]
+  },
+  {
+    "id": "architecture-quality-review",
+    "question": "‘저장이 빨라야 한다’는 말을 어떻게 측정하고 기록 보존과 함께 설계를 평가할까?",
+    "conceptIds": [
+      "quality-attribute",
+      "quality-attribute-scenario",
+      "atam"
+    ]
+  },
+  {
+    "id": "change-isolation",
+    "question": "복습일 계산 규칙을 바꿀 때 왜 어떤 설계에서는 화면과 테스트까지 함께 고쳐야 할까?",
+    "conceptIds": [
+      "information-hiding",
+      "coupling-and-cohesion",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": "input-rules",
+    "question": "허용 범위가 있는 입력과 여러 조건이 얽힌 예약을 어떤 사례로 시험할까?",
+    "conceptIds": [
+      "equivalence-partitioning",
+      "boundary-value-analysis",
+      "decision-table-testing"
+    ]
+  },
+  {
+    "id": "safe-software-changes",
+    "question": "요구가 바뀌었을 때 이전 동작을 지키면서 새 규칙과 실제 사용 흐름을 어떻게 확인할까?",
+    "conceptIds": [
+      "regression-testing",
+      "refactoring",
+      "test-driven-development",
+      "end-to-end-testing"
+    ]
+  }
+]

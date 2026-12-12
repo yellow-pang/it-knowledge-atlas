@@ -62,13 +62,16 @@ export function PathWorkspace({
   const groups = chapters.filter((group) => group.steps.some((step) => step.id === currentId));
   const current = groups.find((group) => group.domain === initialDomain) ?? groups[0];
   const initial = current.steps.find((step) => step.id === currentId)!;
-  const [selection, setSelection] = useState({ domain: current.domain, id: currentId });
+  const [trail, setTrail] = useState<{ domain: string; id: string }[]>([]);
+  const selection = trail.at(-1) ?? { domain: current.domain, id: currentId };
   const [studying, setStudying] = useState(open);
   const [reading, setReading] = useState(!practice && (!initial.date || initial.date > today));
   const lesson = useRef<HTMLElement>(null);
   const chapter = chapters.find((group) => group.domain === selection.domain)!;
   const position = chapter.steps.findIndex((item) => item.id === selection.id) + 1;
   const step = chapter.steps[position - 1];
+  const topic = chapter.sections.find(section => section.start < position && position <= section.end);
+  const nextReading = topic?.id && position < topic.end ? chapter.steps[position] : undefined;
   const preview = step.id !== currentId;
   const due = step.date && step.date <= today;
   const mode = preview && due ? "review" : preview || reading ? "read" : "recall";
@@ -84,8 +87,11 @@ export function PathWorkspace({
     });
   }
 
-  function select(domain: string, id: string) {
-    setSelection({ domain, id });
+  function select(domain: string, id: string, follow = false) {
+    const previous = follow ? trail.findIndex(item => item.id === id && item.domain === domain) : -1;
+    const history = follow ? trail : [];
+    const path = previous < 0 ? [...history, { domain, id }] : history.slice(0, previous + 1);
+    setTrail(id === currentId && domain === current.domain ? [] : path);
     setStudying(true);
     focusLesson();
   }
@@ -147,6 +153,12 @@ export function PathWorkspace({
             {chapter.title}　/　{stepLabel(position)} 단계　·　{modeLabel[mode]}
           </p>
           <h2>{step.name}</h2>
+          {trail.length > 1 && (
+            <button className="reading-link" onClick={() => {
+              setTrail(trail.slice(0, -1));
+              focusLesson();
+            }}>← 직전에 읽던 글로</button>
+          )}
           {!open && (
             <>
               <p>{recommendation}</p>
@@ -158,12 +170,23 @@ export function PathWorkspace({
             </>
           )}
           {mode === "review" && (
-            <StudyLink className="primary" href={`/path?concept=${step.id}&domain=${chapter.domain}`}>
-              회상 문제 풀기 →
-            </StudyLink>
+            <>
+              <StudyLink className="primary" href={`/path?concept=${step.id}&domain=${chapter.domain}`}>
+                회상 문제 풀기 →
+              </StudyLink>
+              <details key={step.id}>
+                <summary>원리와 사례 먼저 읽기</summary>
+                <Principles reading={readings.find(item => item.id === step.id)!} />
+              </details>
+            </>
           )}
           {open && mode === "read" && (
             <>
+              {!unavailable && step.prerequisites.map(link => !link.date && link.domain && (
+                <button className="reading-link" key={link.id} onClick={() => select(link.domain ?? chapter.domain, link.id, true)}>
+                  먼저 읽기 · {link.name} →
+                </button>
+              ))}
               <Principles reading={readings.find((item) => item.id === step.id)!} />
               {preview ? (
                 <StudyLink className="primary" href={`/practice?concept=${step.id}&domain=${chapter.domain}`}>
@@ -185,6 +208,14 @@ export function PathWorkspace({
               </Link>
             </div>
           </div>
+          {open && nextReading && (
+            <div className="topic-next">
+              <p>{topic?.question}</p>
+              <button className="reading-link" onClick={() => select(chapter.domain, nextReading.id, true)}>
+                이어 읽기 · {nextReading.name} →
+              </button>
+            </div>
+          )}
           {open && preview && (
             <button className="return" onClick={() => select(current.domain, currentId)}>
               ← {initial.name} 학습으로 돌아가기

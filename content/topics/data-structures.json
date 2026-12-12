@@ -1,0 +1,94 @@
+[
+  {
+    "id": "collections",
+    "question": "읽은 순서, 서로 다른 책의 수, 책마다 읽은 횟수를 각각 어떻게 기록할까?",
+    "conceptIds": [
+      "ordered-list",
+      "set",
+      "dictionary"
+    ]
+  },
+  {
+    "id": "retrieval-order",
+    "question": "같은 순서로 넣어도 실행 취소와 인쇄 대기열은 왜 꺼내는 순서가 다를까?",
+    "conceptIds": [
+      "stack",
+      "queue"
+    ]
+  },
+  {
+    "id": "ordered-search",
+    "question": "명단 절반을 살펴보지 않아도 되는 조건은 무엇일까?",
+    "conceptIds": [
+      "linear-search",
+      "sorting",
+      "binary-search"
+    ]
+  },
+  {
+    "id": "algorithm-cost",
+    "question": "책이 열 권에서 십만 권으로 늘면 비교 횟수와 추가 저장 공간은 어떻게 달라질까?",
+    "conceptIds": [
+      "time-complexity",
+      "space-complexity"
+    ]
+  },
+  {
+    "id": "sequential-storage",
+    "question": "책장 중간에 한 권을 끼울 때 뒤의 책을 옮길까, 다음 책을 가리키는 표시를 바꿀까?",
+    "conceptIds": [
+      "array",
+      "linked-list"
+    ]
+  },
+  {
+    "id": "hash-buckets",
+    "question": "서로 다른 두 책이 같은 칸에 배정되면 어떤 정보로 구별할까?",
+    "conceptIds": [
+      "hash-function",
+      "hash-collision"
+    ]
+  },
+  {
+    "id": "tree-index",
+    "question": "번호가 연속된 책을 찾을 때 첫 번호까지 내려간 뒤에는 어디를 읽을까?",
+    "conceptIds": [
+      "tree",
+      "btree-index"
+    ]
+  },
+  {
+    "id": "search-tree-balance",
+    "question": "같은 도서 번호를 넣어도 순서에 따라 탐색 비용이 달라지는 이유는 무엇일까?",
+    "conceptIds": [
+      "binary-search-tree",
+      "avl-tree"
+    ]
+  },
+  {
+    "id": "select-priority",
+    "question": "복습 예정일이 가장 이른 카드를 어떻게 먼저 꺼낼까?",
+    "conceptIds": [
+      "priority-queue",
+      "binary-heap"
+    ]
+  },
+  {
+    "id": "follow-graph-links",
+    "question": "연결된 글을 가까운 곳부터 찾을 때와 한 갈래씩 끝까지 읽을 때의 차이는 무엇일까?",
+    "conceptIds": [
+      "graph",
+      "graph-representation",
+      "breadth-first-search",
+      "depth-first-search"
+    ]
+  },
+  {
+    "id": "graph-order-cost",
+    "question": "선행 순서를 모두 지키는 문제와 이동 비용이 가장 적은 길을 찾는 문제는 어떻게 다를까?",
+    "conceptIds": [
+      "topological-sort",
+      "dijkstra"
+    ]
+  }
+]

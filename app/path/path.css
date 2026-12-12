@@ -36,8 +36,12 @@
 .steps [aria-current], .steps [aria-current] small { color: var(--gold); }
 .steps [aria-current] .step-number { background: var(--gold); color: var(--night); border-color: var(--gold); }
 .route-index details { border-top: 1px solid var(--line); color: var(--muted); }
+.route-index .topic summary { padding-block: 13px; line-height: 1.55; cursor: pointer; }
+.route-index .topic[open] summary { color: var(--ink); }
+.topic-next { margin-top: 24px; border-top: 1px solid var(--edge); padding-top: 16px; color: var(--muted); }
+.reading-link { display: block; text-align: left; color: var(--gold); padding-block: 10px; min-height: 44px; }
 .route-index section:last-of-type { margin-bottom: 18px; }
-.route-index details a, .lesson .reading a { display: inline-block; min-height: 44px; color: var(--gold); padding-block: 8px; }
+.route-index details:not(.topic) a, .lesson .reading a { display: inline-block; min-height: 44px; color: var(--gold); padding-block: 8px; }
 .route-index details p { margin-bottom: 8px; }
 .lesson { min-width: 0; outline: none; }
 .lesson > h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); margin: 6px 0 16px; }

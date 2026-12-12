@@ -1,0 +1,95 @@
+[
+  {
+    "id": "relational-keys",
+    "question": "제목이 같은 책 두 권과 각 대출을 어떻게 구분할까?",
+    "conceptIds": [
+      "database-table",
+      "primary-key",
+      "foreign-key"
+    ]
+  },
+  {
+    "id": "selecting-rows",
+    "question": "가장 싼 책이 여러 권이면 어떤 한 권을 고를까?",
+    "conceptIds": [
+      "sql-select",
+      "sql-order-limit"
+    ]
+  },
+  {
+    "id": "writing-data",
+    "question": "무료와 가격 미정을 구분하고 음수 입력을 막으려면?",
+    "conceptIds": [
+      "sql-changes",
+      "sql-null",
+      "check-constraint"
+    ]
+  },
+  {
+    "id": "loan-counts",
+    "question": "대출이 전혀 없는 회원의 건수가 왜 1로 집계될까?",
+    "conceptIds": [
+      "sql-join",
+      "sql-aggregate"
+    ]
+  },
+  {
+    "id": "query-cost",
+    "question": "제목 인덱스가 있는데도 표를 모두 읽는 이유는 무엇일까?",
+    "conceptIds": [
+      "database-index",
+      "query-plan"
+    ]
+  },
+  {
+    "id": "atomic-transfer",
+    "question": "이체 도중 입금만 실패하면 어느 변경까지 취소할까?",
+    "conceptIds": [
+      "transaction",
+      "acid"
+    ]
+  },
+  {
+    "id": "concurrent-updates",
+    "question": "같은 재고를 두 번 읽을 때 다른 주문의 변경은 언제 보일까?",
+    "conceptIds": [
+      "locking",
+      "mvcc",
+      "isolation-level"
+    ]
+  },
+  {
+    "id": "normalize-registration",
+    "question": "수업 제목과 소속 지점 이름을 어느 표에 한 번씩 두면 될까?",
+    "conceptIds": [
+      "functional-dependency",
+      "first-normal-form",
+      "second-normal-form",
+      "third-normal-form"
+    ]
+  },
+  {
+    "id": "sql-membership",
+    "question": "여러 대출 기록에서 회원만 찾을 때 어떤 중복이 사라질까?",
+    "conceptIds": [
+      "sql-exists",
+      "sql-union"
+    ]
+  },
+  {
+    "id": "sql-summary",
+    "question": "회원별 대출 현황을 요약하면서 개별 대출 일수도 보려면 어떻게 할까?",
+    "conceptIds": [
+      "sql-cte",
+      "sql-window-function"
+    ]
+  },
+  {
+    "id": "sql-report-freshness",
+    "question": "저장해 둔 대출 현황에서 방금 반납한 책이 왜 계속 보일까?",
+    "conceptIds": [
+      "sql-view",
+      "materialized-view"
+    ]
+  }
+]
