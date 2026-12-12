@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
-import { getConcepts, type Concept } from "@/lib/concepts";
-import { getExamData, type ExamData } from "@/lib/exams";
+import { getCatalog } from "@/lib/catalog";
+import { type ExamData } from "@/lib/exams";
 import { seoulDate } from "@/lib/review";
 import { getExamScope, type AreaConnection } from "@/lib/study-exam";
-import { getStudyStates, needsRelearning, ratingLabels, type StudyState } from "@/lib/study-state";
+import { getExamStates, needsRelearning, ratingLabels, type StudyState } from "@/lib/study-state";
 import { StudyDataUnavailable, StudyScreen } from "../study-screen";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +60,7 @@ function ExamArea({ area, areas, linksByArea, states }: {
           {links.map(({ concept, relation }) => (
             <li key={concept.id}>
               <div className="study-list-line">
-                <Link className="study-link" href={`/concepts/${concept.id}`}>{concept.name}</Link>
+                <Link prefetch={false} className="study-link" href={`/concepts/${concept.id}`}>{concept.name}</Link>
                 <span className="study-status">{learningStatus(concept.id, states)}</span>
               </div>
               <p>{relation.reason}</p>
@@ -81,8 +81,7 @@ function ExamArea({ area, areas, linksByArea, states }: {
 export default async function ExamPage({ searchParams }: { searchParams: Promise<{ version?: string | string[] }> }) {
   await requireAuth();
   const { version } = await searchParams;
-  const concepts = getConcepts();
-  const exams = getExamData(concepts);
+  const { exams, scopes } = getCatalog();
   const track = exams.tracks.find(item => item.id === trackId);
   const today = seoulDate(new Date());
   const versions = exams.syllabi.filter(item => item.trackId === trackId && item.verification === "verified")
@@ -94,24 +93,24 @@ export default async function ExamPage({ searchParams }: { searchParams: Promise
 
   return (
     <StudyScreen title={`${track?.name ?? "정보관리기술사"} 출제기준`} description="저장소에서 출처를 대조한 영역과 개념 연결입니다. 그 밖의 범위는 미확인입니다.">
-      {active ? <ExamScope active={active} versions={versions} exams={exams} concepts={concepts} today={today} /> : (
+      {active ? <ExamScope active={active} versions={versions} exams={exams} scope={scopes.get(active.id)!} today={today} /> : (
         <p className="study-panel">확인된 출제기준 버전이 없습니다.</p>
       )}
     </StudyScreen>
   );
 }
 
-async function ExamScope({ active, versions, exams, concepts, today }: {
+async function ExamScope({ active, versions, exams, scope, today }: {
   active: Syllabus;
   versions: Syllabus[];
   exams: ExamData;
-  concepts: Concept[];
+  scope: ReturnType<typeof getExamScope>;
   today: string;
 }) {
-  const states = await getStudyStates().then(rows => new Map(rows.map(state => [state.concept_id, state]))).catch(() => undefined);
+  const { linksByArea, linkedConceptIds } = scope;
+  const states = await getExamStates([...linkedConceptIds]).then(rows => new Map(rows.map(state => [state.concept_id, state]))).catch(() => undefined);
   const areas = exams.areas.filter(area => area.syllabusId === active.id && area.verification === "verified");
   const areaIds = new Set(areas.map(area => area.id));
-  const { linksByArea, linkedConceptIds } = getExamScope(exams, concepts, active.id);
   const notStarted = states && [...linkedConceptIds].filter(id => !states.has(id)).length;
   const difficult = states && [...linkedConceptIds].filter(id => needsRelearning(states.get(id)?.latest_rating ?? null)).length;
 

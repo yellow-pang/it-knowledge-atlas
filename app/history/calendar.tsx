@@ -13,9 +13,9 @@ export function Calendar({ selected, today, reviews, scheduled }: {
   return (
     <section id="calendar" className="study-panel study-calendar" aria-labelledby="calendar-title">
       <div className="study-calendar-nav">
-        {previous ? <Link href={`/history?date=${previous}#calendar`} aria-label="이전 달">←</Link> : <span />}
+        {previous ? <Link prefetch={false} href={`/history?date=${previous}#calendar`} aria-label="이전 달">←</Link> : <span />}
         <h2 id="calendar-title">{year}년 {month}월</h2>
-        {next ? <Link href={`/history?date=${next}#calendar`} aria-label="다음 달">→</Link> : <span />}
+        {next ? <Link prefetch={false} href={`/history?date=${next}#calendar`} aria-label="다음 달">→</Link> : <span />}
       </div>
       <div className="study-calendar-grid">
         {weekdays.map(day => <span className="study-weekday" key={day}>{day}</span>)}
@@ -46,7 +46,7 @@ export function Calendar({ selected, today, reviews, scheduled }: {
           <span className="study-calendar-reviewed">평가</span>
           <span className="study-calendar-due">복습 예정</span>
         </p>
-        <Link className="study-link" href="/history#calendar">오늘로 이동</Link>
+        <Link prefetch={false} className="study-link" href="/history#calendar">오늘로 이동</Link>
       </div>
       <form className="study-calendar-form" action="/history#day">
         <label htmlFor="history-date">날짜</label>

@@ -18,7 +18,7 @@ export function ReviewEvents({ events, concepts, showDate }: {
         return (
           <li key={event.id}>
             <div className="study-list-line">
-              {concept ? <Link className="study-link" href={`/concepts/${concept.id}`}>{concept.name}</Link> : <strong>원본 없음 · {event.concept_id}</strong>}
+              {concept ? <Link prefetch={false} className="study-link" href={`/concepts/${concept.id}`}>{concept.name}</Link> : <strong>원본 없음 · {event.concept_id}</strong>}
               <span className="study-status">{ratingLabels[event.rating]}</span>
             </div>
             <p className="study-muted">

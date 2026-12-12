@@ -1,7 +1,8 @@
 import "server-only";
 import { getDb } from "./db";
 import type { Rating } from "./review";
-import { getStudyStates } from "./study-state";
+import { pageSize } from "./pagination";
+import { getHistoryStates } from "./study-state";
 
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -51,13 +52,13 @@ export type ReviewEvent = {
   next_review_date: string;
 };
 
-export async function getStudyHistory(date: string, today: string) {
+export async function getStudyHistory(date: string, today: string, ids: string[], offset: number) {
   const month = firstOfMonth(date);
   const week = seoulWeek(today);
   const db = await getDb().connect();
   try {
     await db.query("BEGIN ISOLATION LEVEL REPEATABLE READ, READ ONLY");
-    const states = await getStudyStates(db);
+    const states = await getHistoryStates(db, ids);
     const counts = await db.query<{ day: string; count: number }>(`
       SELECT (reviewed_at AT TIME ZONE 'Asia/Seoul')::date::text AS day, count(*)::integer AS count
       FROM review_event
@@ -70,13 +71,15 @@ export async function getStudyHistory(date: string, today: string) {
       )
       GROUP BY day
     `, [month, week.start, week.end]);
-    const selected = await db.query<ReviewEvent>(`
+    const reviewCounts = new Map(counts.rows.map(row => [row.day, row.count]));
+    const selected = !reviewCounts.has(date) ? [] : (await db.query<ReviewEvent>(`
       SELECT id, concept_id, rating, reviewed_at, next_review_date::text
       FROM review_event
       WHERE reviewed_at >= ($1::date::timestamp AT TIME ZONE 'Asia/Seoul')
         AND reviewed_at < (($1::date + interval '1 day') AT TIME ZONE 'Asia/Seoul')
       ORDER BY reviewed_at DESC, id DESC
-    `, [date]);
+      LIMIT $2 OFFSET $3
+    `, [date, pageSize, offset])).rows;
     const recent = await db.query<ReviewEvent>(`
       SELECT id, concept_id, rating, reviewed_at, next_review_date::text
       FROM review_event
@@ -86,8 +89,8 @@ export async function getStudyHistory(date: string, today: string) {
     await db.query("COMMIT");
     return {
       states,
-      reviewCounts: new Map(counts.rows.map(row => [row.day, row.count])),
-      selectedReviews: selected.rows,
+      reviewCounts, offset,
+      selectedReviews: selected,
       recentReviews: recent.rows,
       week,
     };
