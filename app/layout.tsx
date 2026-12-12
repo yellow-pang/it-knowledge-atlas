@@ -1,3 +1,4 @@
+import { StudyNavigation } from "./study-navigation";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ko"><body>{children}</body></html>;
+  return <html lang="ko"><body><StudyNavigation />{children}</body></html>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Concept } from "@/lib/concepts";
 import {
   emptyPracticeAnswer, hasPracticeAnswer, improvementLimit, practiceChecks, practiceFields,
@@ -94,6 +94,17 @@ export function PracticeEditor({
     ...savedAttempts,
     ...(initialAttempts ?? []).filter(({ id }) => !savedAttempts.some((attempt) => attempt.id === id)),
   ].sort((left, right) => right.submittedAt.localeCompare(left.submittedAt) || right.id.localeCompare(left.id));
+
+  const hasUnsavedInput = !saved && (hasPracticeAnswer(answer) || !!answer.improvement || answer.checks.length > 0);
+  useEffect(() => {
+    if (!hasUnsavedInput) return;
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [hasUnsavedInput]);
 
   function toggleCheck(check: PracticeCheck) {
     setAnswer((previous) => ({

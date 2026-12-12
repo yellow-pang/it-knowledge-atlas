@@ -1,3 +1,4 @@
+import { seoulDate } from "@/lib/review";
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { notFound } from "next/navigation";
@@ -16,9 +17,13 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
   if (!concept) notFound();
   const exams = getExamData(concepts);
   const { areas, questions } = getVerifiedExamConnections(exams, concept.id);
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const today = seoulDate(new Date());
   return <main className="shell detail-shell"><header className="site-header"><Link className="brand" href="/">IT KNOWLEDGE ATLAS</Link><Link className="back" href="/">← 오늘의 학습</Link></header>
-    <article><div className="detail-title">{concept.domains.map((domain) => <span className="tag" key={domain}>{domainLabel(domain)}</span>)}<h1>{concept.name}</h1><p className="definition">{concept.definition}</p><a className="back" href="#connections">연결된 개념 보기 ↓</a></div>
+    <article><div className="detail-title">{concept.domains.map((domain) => <span className="tag" key={domain}>{domainLabel(domain)}</span>)}<h1>{concept.name}</h1><p className="definition">{concept.definition}</p><nav className="quick-actions" aria-label="개념 학습">
+        <a href="#principles">원리와 사례</a>
+        <a href="#recall">회상·평가</a>
+        <a href="#connections">연결된 개념 보기 ↓</a>
+      </nav></div>
       <div className="detail-grid"><div><section className="reading"><p className="eyebrow">30초 요약</p><h2>핵심만 먼저</h2><p>{concept.summary}</p></section>
       <section id="principles" className="reading full-reading"><p className="eyebrow">3분 학습 · {concept.name}</p><h2>원리와 사례 이해하기</h2>{concept.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph.replace(/\n/g, " ")}</p>)}<ConceptComparison table={concept.comparisonTable} /></section>
       <section className="reading"><p className="eyebrow">EXAM · 공식 자료</p><h2>기술사와 연결하기</h2>
@@ -27,7 +32,12 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
         {!questions.length && <p>확인된 개념별 기출문제 연결이 없습니다. 출제 여부는 미확인입니다.</p>}
         <details><summary>공식 문제지 자료실 참고</summary>{exams.papers.filter(p => p.period === undefined).map(p => <p key={p.id}><a href={p.source.url}>{exams.tracks.find(t => t.id === p.trackId)?.name} 제{p.session}회 문제지 ↗</a> · {p.source.scope} · 확인 {p.source.checked}</p>)}</details>
       </section><section id="recall" className="recall"><p className="eyebrow">RECALL · 기술사 관점</p><h2>내 언어로 설명해 볼까요?</h2><p>{concept.recall.question}</p><details><summary>생각한 뒤 핵심 내용 확인하기</summary><p>{concept.recall.answer}</p></details><p className="recall-note">일반 설명 연습이며 기출문제가 아닙니다. 회상 내용은 저장되지 않습니다.</p></section>
-      <ReviewForm conceptId={concept.id} /><section className="sources"><h2>출처와 검토 상태</h2><p>{({ draft: "초안", needs_review: "검토 필요", verified: "검증 완료" } as const)[concept.verification]} · AI 작성 보조: {concept.aiAssistance}</p><ul>{concept.sources.map((source) => <li key={source.url}><a href={source.url}>{source.title} ↗</a><br /><span>{source.scope} · 확인 {source.checked}</span></li>)}</ul></section></div>
+      <ReviewForm conceptId={concept.id} />
+      <nav className="quick-actions" aria-label="이어 학습하기">
+        <Link href={`/practice?concept=${id}`}>답안 연습</Link>
+        <Link href={`/notes?concept=${id}`}>노트 쓰기</Link>
+        <a href={`/reader.html?pick=${id}`}>오프라인 보관</a>
+      </nav><section className="sources"><h2>출처와 검토 상태</h2><p>{({ draft: "초안", needs_review: "검토 필요", verified: "검증 완료" } as const)[concept.verification]} · AI 작성 보조: {concept.aiAssistance}</p><ul>{concept.sources.map((source) => <li key={source.url}><a href={source.url}>{source.title} ↗</a><br /><span>{source.scope} · 확인 {source.checked}</span></li>)}</ul></section></div>
       <Connections originId={id} concepts={concepts.map(({ id, name, definition, body, relations, comparisonTable }) => (
         { id, name, definition, body, relations, comparisonTable }
       ))} /></div>

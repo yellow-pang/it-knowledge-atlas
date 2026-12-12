@@ -63,3 +63,48 @@ footer span { margin: 0 6px; }
 .login-form label { display: grid; gap: .4rem; font-weight: 600; }
 .login-form input { width: 100%; padding: .8rem; border: 1px solid #aaa; border-radius: .4rem; font-size: 16px; }
 .login-form button { padding: .8rem; cursor: pointer; }
+
+.atlas-nav { background: #132339; color: #f5f3e9; }
+.atlas-nav .shell, .quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.atlas-nav a, .quick-actions a, .today-start a, .site-header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.atlas-nav a { border-bottom: 3px solid transparent; }
+.atlas-nav a[aria-current] { color: #ffdb8e; border-color: currentColor; }
+.atlas-nav a:hover, .quick-actions a:hover { text-decoration: underline; }
+.atlas-nav a:focus-visible, .today-start a:focus-visible { outline-color: #ffdb8e; outline-offset: 0; }
+.quick-actions { margin: 12px 0 24px; color: #315e50; }
+.today-start {
+  background: #132339;
+  color: #f5f3e9;
+  padding: clamp(20px, 4vw, 40px);
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.today-start h1 { font: bold clamp(1.6rem, 4vw, 2.3rem)/1.4 Georgia, serif; margin: 6px 0; }
+.today-start p { line-height: 1.7; color: #d2dcea; }
+.today-start a { background: #f4cf82; color: #132339; margin-top: 16px; padding: 8px 16px; }
+.detail-title { padding-block: 36px 0; }
+.detail-grid > div { min-width: 0; }
+.shell { overflow-wrap: anywhere; }
+.detail-shell #recall, #connections, #principles { scroll-margin-top: 16px; }
+.concept-card p, .section-description, .recall > p:not(.eyebrow), .sources { font-size: 1rem; color: #405348; }
+.reading summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+@media (max-width: 700px) {
+  .shell { padding-inline: 16px; }
+  .atlas-nav .shell { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; }
+  .atlas-nav a { justify-content: center; text-align: center; }
+  .site-header { min-height: 56px; height: auto; gap: 8px; flex-wrap: wrap; }
+  .concept-card { grid-template-columns: 1.4rem minmax(0, 1fr) 1rem; padding-inline: 0; }
+  .review-buttons button { flex: 1 1 7rem; }
+  .home-section { margin-bottom: 36px; }
+}
