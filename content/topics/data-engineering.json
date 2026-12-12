@@ -1,0 +1,110 @@
+[
+  {
+    "id": "csv-interpretation",
+    "question": "CSV를 열 때 쉼표와 숫자, 빈칸을 어떻게 해석할까요?",
+    "conceptIds": [
+      "csv-quoting",
+      "csv-column-types",
+      "csv-na-markers"
+    ]
+  },
+  {
+    "id": "tabular-transfer",
+    "question": "큰 표를 나눠 읽고 다른 도구에 필요한 열만 넘기려면 어떻게 할까요?",
+    "conceptIds": [
+      "csv-chunk-reader",
+      "csv-index-export",
+      "parquet-column-projection"
+    ]
+  },
+  {
+    "id": "nested-records",
+    "question": "로그의 한 줄, 중첩된 속성, 항목 목록을 어떻게 표로 옮길까요?",
+    "conceptIds": [
+      "json-lines",
+      "json-flattening",
+      "list-explode"
+    ]
+  },
+  {
+    "id": "column-coercion",
+    "question": "한 칸에 합쳐진 값, 불완전한 수치, 모호한 날짜를 어떻게 정제할까요?",
+    "conceptIds": [
+      "series-extract",
+      "numeric-coercion",
+      "datetime-parsing"
+    ]
+  },
+  {
+    "id": "dataframe-labels",
+    "question": "표의 행 이름과 화면에 보이는 순서가 다르면 어떤 값이 선택될까요?",
+    "conceptIds": [
+      "dataframe-selection",
+      "dataframe-reindex",
+      "pandas-index-alignment"
+    ]
+  },
+  {
+    "id": "repeated-observations",
+    "question": "반복된 기록에서 중복을 찾고 대표 행과 그룹 값을 어떻게 정할까요?",
+    "conceptIds": [
+      "duplicate-detection",
+      "deduplication-survivor",
+      "group-transform"
+    ]
+  },
+  {
+    "id": "missing-observations",
+    "question": "누락된 관측을 세고 제외하거나 직전 값으로 채우는 기준은 무엇일까요?",
+    "conceptIds": [
+      "pandas-isna",
+      "dropna-threshold",
+      "forward-fill-limit"
+    ]
+  },
+  {
+    "id": "numeric-intervals",
+    "question": "관측 사이의 값과 구간 경계를 어떤 기준으로 정할까요?",
+    "conceptIds": [
+      "index-interpolation",
+      "fixed-bin-cut",
+      "quantile-qcut"
+    ]
+  },
+  {
+    "id": "merge-diagnostics",
+    "question": "두 표를 합칠 때 행이 늘거나 사라지거나 엉뚱한 시점이 붙는 이유는 무엇일까요?",
+    "conceptIds": [
+      "merge-cardinality",
+      "merge-indicator",
+      "asof-join"
+    ]
+  },
+  {
+    "id": "reshape-tables",
+    "question": "여러 표를 이어 붙이고 행과 열의 모양을 바꿀 때 어떤 키를 남겨야 할까요?",
+    "conceptIds": [
+      "concat-tables",
+      "melt-table",
+      "pivot-unique"
+    ]
+  },
+  {
+    "id": "report-groups",
+    "question": "요약표에서 집계값, 분류 순서, 소속 미상인 행을 어떻게 다룰까요?",
+    "conceptIds": [
+      "pivot-aggregation",
+      "ordered-category",
+      "groupby-null-key"
+    ]
+  },
+  {
+    "id": "timed-series",
+    "question": "시계열에서 기준 시각을 맞추고 고정 구간과 이동 구간을 어떻게 구별할까요?",
+    "conceptIds": [
+      "as-frequency",
+      "time-resampling",
+      "rolling-window"
+    ]
+  }
+]
