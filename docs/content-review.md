@@ -168,3 +168,16 @@ AI가 분야별 원자료를 대조하고 새 원고를 작성했다. 다른 에
 | [UML 상태 기계](../content/concepts/uml-state-machine.md) | 대출을 시작하면서 반납일을 기록한다. | 실제 반납일과 구분해 반납 예정일을 기록한다고 썼다. 결제 예시도 마감 시각과 알림 도착 순서를 명시했다. |
 | [가변 길이 서브넷 마스크](../content/concepts/variable-length-subnet-mask.md) | 큰 곳부터 배치하라는 조건만으로 시작 주소를 하나로 정했다. | 192.0.2.0부터 순서대로 배치한다는 조건을 붙였다. |
 | [중심극한정리](../content/concepts/central-limit-theorem.md) | 여러 번 평균을 구하는 것만으로 분포가 달라지는 듯하다. | [표본평균의 분포](https://www.probabilitycourse.com/chapter7/7_1_2_central_limit_theorem.php)를 설명할 때 한 묶음 안의 관측 수를 늘린다는 조건을 강조했다. |
+
+## 2026-12-12 · 365편에서 416편으로 확장
+
+[자격별 근거와 Star에서 고른 공개 구현](plans/applied-learning.md)을 먼저 정리했다. 프로그래밍 기초 12편, 데이터베이스 12편, 정보보안 12편과 웹 개발 15편을 나눠 썼다. 새 글의 출처 표시는 75건이며 서로 다른 URL은 49개다. 비교표 14개를 추가했다. AI 작성자와 다른 AI 검토자가 각 묶음의 정의·예시·회상 문답을 대조했다. 51편 모두 사람의 독립 검토 전이므로 `needs_review`를 유지한다. 시험 과목과 일반 학습 태그의 관계는 편집 판단이며 기출로 등록하지 않았다.
+
+| 원고 | 대조한 조건과 수정 이유 | 확인 범위 |
+| --- | --- | --- |
+| [클래스와 인스턴스](../content/concepts/class-instance.md) | 인스턴스별 계수기에서 공용 목록을 묻는 답으로 넘어가기 전에 클래스 속성과 인스턴스 속성을 구별했다. | Python 3.9.6에서 프로그래밍 12편의 주요 예시와 회상 결과 대조 |
+| [후보 키](../content/concepts/candidate-key.md) | 지점 안에서만 유일한 회원 번호와 학원 전체에서 유일한 카드 번호를 구별했다. 송장 번호도 어느 범위에서 중복되지 않는지 명시했다. | 격리한 PostgreSQL 16.11에서 키 조합, NULL 고유성, 외래 키 삭제 동작, 저장점과 UPSERT 확인. 시점 복구는 문서 대조만 수행 |
+| [무결성](../content/concepts/data-integrity.md) | 87점이 78점으로 바뀐 원인을 정정 전 점수 열을 잘못 가져온 경우로 구체화했다. | [가용성](../content/concepts/information-availability.md)의 장애 시각도 명시했다. 암호 예시는 임시 키로 서명 전후의 문구 변경과 대칭키·공개키를 함께 쓴 복호화를 확인했다. |
+| [응답 모델](../content/concepts/api-response-model.md) | 공지 한 건에서 여분의 필드와 필수 값 누락을 비교하도록 대상을 좁혔다. | FastAPI 0.128.8에서 경로·쿼리 변환, 필수 본문 누락, 응답 필드 제외 및 검증 실패 확인. Zod 4.6.7에서 숫자, 생략과 null, 미등록 키 정책을 대조 |
+| [필드 번호](../content/concepts/protobuf-field-number.md) | 과거에 저장한 메시지를 새 코드로 읽는 방향으로 질문을 통일했다. | Python protobuf 6.33.6에서 이름 변경, 0과 생략, 번호 재사용 시 의미 변화를 확인했다. 번호 예약은 언어 안내서와 대조했다. |
+| [스트림 연결](../content/concepts/stream-pipeline.md) | 완료를 나타내는 Promise의 이행과 거부를 구분했다. | Node.js 24.20.0에서 한글 분할, 배압 뒤 재개, 세 번째 조각 변환 실패를 확인했다. Svelte 5.60.2와 WebKit에서 [목록 키](../content/concepts/keyed-list.md)에 따라 남는 메모를 비교했다. |

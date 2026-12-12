@@ -2,12 +2,22 @@
 
 처음이라면 **[리스트와 위치 번호](../content/concepts/ordered-list.md)** 를 읽고 본문을 가린 채 “맨 앞에 책을 한 권 넣으면 마지막 책의 위치 번호는 어떻게 바뀔까?”를 설명해 보세요. 이미 코드를 읽을 수 있다면 아래에서 궁금한 질문으로 바로 시작해도 됩니다.
 
+- **자격 공부와 개발을 함께** 하려면 [자격별 추천 순서와 Star 프로젝트 실습](plans/applied-learning.md)을 참고하세요. 앱에서 ‘정보처리기사 학습’, ‘정보보안기사 학습’, ‘프로그래밍기능사 학습’, ‘SQLD 학습’, ‘Star 실습’을 검색하면 해당 연습을 모아 볼 수 있습니다.
 - **매일 한 편씩** 공부할 때는 앱의 ‘오늘’에서 시작합니다. 복습일이 된 개념이 우선입니다. 새 개념은 평가 기록을 기준으로 다음에 공부할 수 있는 글이 많이 늘어나는 순서로 추천하므로 분야가 바뀔 수 있습니다.
-- **한 질문을 이어서** 공부할 때는 ‘학습 경로’의 ‘둘러볼 분야’에서 분야를 고르고 질문을 펼칩니다. 아래 134개 질문에서 출발해 365편을 읽을 수 있습니다. ‘이어 읽기’는 같은 질문의 다음 글을 엽니다.
+- **한 질문을 이어서** 공부할 때는 ‘학습 경로’의 ‘둘러볼 분야’에서 분야를 고르고 질문을 펼칩니다. 아래 151개 질문에서 출발해 416편을 읽을 수 있습니다. ‘이어 읽기’는 같은 질문의 다음 글을 엽니다.
 - **배경지식이 부족하면** 본문 위의 ‘먼저 읽기’에서 아직 평가하지 않은 선행 개념을 고릅니다. 여러 편을 거쳤다면 ‘직전에 읽던 글로’를 누릅니다. 처음 공부하던 글로 돌아가면 작성 중이던 답을 이어 쓸 수 있습니다. 다른 문제를 시작하거나 새로고침하기 전에는 답안을 저장하세요.
 - **한 편을 마칠 때** 원리와 사례를 읽고 ‘본문 가리고 회상하기’를 누릅니다. 말로 답하고 ‘핵심 내용 비교하기’로 확인한 뒤 기억 상태를 평가합니다. 글로 답을 저장하는 일은 선택입니다.
 
 단계 번호는 분야별로 매깁니다. B 트리 인덱스를 읽을 때는 데이터베이스 분야의 인덱스도 미리 알아야 합니다. 먼저 필요한 다른 분야의 글은 표의 세 번째 열에서 확인할 수 있습니다.
+
+## 프로그래밍 기초 · 12편
+
+| 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
+| --- | --- | --- |
+| 숫자를 입력하고 대입하면 이름마다 어떤 값과 자료형이 남을까? | [변수와 대입](../content/concepts/variable-assignment.md) → [자료형과 형 변환](../content/concepts/data-type-conversion.md) → [정수의 몫과 나머지](../content/concepts/floor-division-modulo.md) |  |
+| 조건을 검사하는 순서와 반복 범위에 따라 어느 문장이 몇 번 실행될까? | [비교 연산과 단락 평가](../content/concepts/short-circuit-evaluation.md) → [조건 분기와 실행 순서](../content/concepts/conditional-branch.md) → [반복문과 range의 범위](../content/concepts/for-loop-range.md) |  |
+| 함수를 호출하거나 목록을 복사한 뒤 원래 값은 어떻게 달라질까? | [함수의 매개변수와 반환값](../content/concepts/function-parameters-return.md) → [지역 변수와 이름의 유효 범위](../content/concepts/local-variable-scope.md) → [리스트의 참조와 얕은 복사](../content/concepts/list-aliasing-copy.md) | [리스트와 위치 번호](../content/concepts/ordered-list.md) |
+| 같은 메서드를 호출해도 객체에 따라 결과가 다른 이유는 무엇일까? | [클래스와 인스턴스](../content/concepts/class-instance.md) → [상속과 메서드 재정의](../content/concepts/method-overriding.md) → [다형성과 덕 타이핑](../content/concepts/polymorphism.md) |  |
 
 ## 자료구조·알고리즘 · 28편
 
@@ -26,17 +36,21 @@
 | 선행 순서를 모두 지키는 문제와 이동 비용이 가장 적은 길을 찾는 문제는 어떻게 다를까? | [위상 정렬](../content/concepts/topological-sort.md) → [다익스트라 최단 경로 알고리즘](../content/concepts/dijkstra.md) |  |
 | 정렬할 자료를 위치로 나누는 방법과 기준값으로 나누는 방법은 어떻게 다를까? | [병합 정렬](../content/concepts/merge-sort.md) → [퀵 정렬과 피벗](../content/concepts/quick-sort.md) |  |
 
-## 데이터베이스 · 42편
+## 데이터베이스 · 54편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
 | 제목이 같은 책 두 권과 각 대출을 어떻게 구분할까? | [관계형 데이터베이스와 테이블](../content/concepts/database-table.md) → [기본 키](../content/concepts/primary-key.md) → [외래 키](../content/concepts/foreign-key.md) |  |
+| 회원 한 명과 수강 신청 한 건을 무엇으로 구별할까? | [개체와 인스턴스](../content/concepts/data-entity.md) → [개체의 속성과 유도 속성](../content/concepts/entity-attribute.md) → [후보 키의 유일성과 최소성](../content/concepts/candidate-key.md) |  |
 | 가장 싼 책이 여러 권이면 어떤 한 권을 고를까? | [SQL 조회와 조건](../content/concepts/sql-select.md) → [정렬과 결과 개수 제한](../content/concepts/sql-order-limit.md) |  |
 | 무료와 가격 미정을 구분하고 음수 입력을 막으려면? | [SQL 행 추가·수정·삭제](../content/concepts/sql-changes.md) → [SQL의 NULL](../content/concepts/sql-null.md) → [값의 범위를 지키는 CHECK](../content/concepts/check-constraint.md) |  |
+| 여러 강좌를 신청할 수 있게 하면서 같은 강좌의 중복 신청은 어떻게 막을까? | [개체 관계의 최소·최대 참여 수](../content/concepts/relationship-cardinality.md) → [다대다 관계와 연결 테이블](../content/concepts/junction-table.md) → [고유 제약과 NULL](../content/concepts/unique-constraint.md) |  |
 | 대출이 전혀 없는 회원의 건수가 왜 1로 집계될까? | [테이블 조인](../content/concepts/sql-join.md) → [그룹별 집계와 COUNT](../content/concepts/sql-aggregate.md) |  |
 | 제목 인덱스가 있는데도 표를 모두 읽는 이유는 무엇일까? | [데이터베이스 인덱스](../content/concepts/database-index.md) → [쿼리 실행 계획](../content/concepts/query-plan.md) |  |
 | 이체 도중 입금만 실패하면 어느 변경까지 취소할까? | [트랜잭션](../content/concepts/transaction.md) → [ACID](../content/concepts/acid.md) |  |
+| 참조한 행을 지우거나 작업을 되돌리거나 다시 보낼 때 어떤 기록이 남을까? | [외래 키의 삭제 규칙](../content/concepts/foreign-key-actions.md) → [트랜잭션 저장점](../content/concepts/savepoint.md) → [PostgreSQL의 UPSERT](../content/concepts/postgres-upsert.md) |  |
 | 같은 재고를 두 번 읽을 때 다른 주문의 변경은 언제 보일까? | [잠금](../content/concepts/locking.md) → [MVCC](../content/concepts/mvcc.md) → [트랜잭션 격리 수준](../content/concepts/isolation-level.md) |  |
+| 서버가 갑자기 멈췄을 때와 실수로 삭제를 확정했을 때 어떻게 복구할까? | [선행 기록 로그와 재실행](../content/concepts/write-ahead-log.md) → [데이터베이스 체크포인트](../content/concepts/database-checkpoint.md) → [특정 시점 복구](../content/concepts/point-in-time-recovery.md) |  |
 | 수업 제목과 소속 지점 이름을 어느 표에 한 번씩 두면 될까? | [함수 종속](../content/concepts/functional-dependency.md) → [제1정규형과 반복 항목](../content/concepts/first-normal-form.md) → [제2정규형과 부분 종속](../content/concepts/second-normal-form.md) → [제3정규형과 이행 종속](../content/concepts/third-normal-form.md) |  |
 | 여러 대출 기록에서 회원만 찾을 때 어떤 중복이 사라질까? | [EXISTS와 하위 질의](../content/concepts/sql-exists.md) → [UNION과 UNION ALL](../content/concepts/sql-union.md) |  |
 | 회원별 대출 현황을 요약하면서 개별 대출 일수도 보려면 어떻게 할까? | [공통 테이블 식과 WITH](../content/concepts/sql-cte.md) → [윈도 함수와 행별 집계](../content/concepts/sql-window-function.md) |  |
@@ -66,14 +80,28 @@
 
 **세 분야를 연결하는 연습** · 두 번의 독서 기록과 한 번의 저장 요청을 두 번 보낸 경우를 구분해 보세요. 도서 번호만 집합에 담으면 읽은 횟수가 사라집니다. 대출 번호처럼 각 사건을 구별할 키가 필요합니다. 이 앱에서 같은 복습을 다시 보낼 때 어떤 키를 유지하고, 새로 평가할 때 무엇을 바꾸는지 멱등성 글로 확인하세요.
 
-## 정보보안 · 10편
+## 웹 개발 · 15편
 
 | 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
 | --- | --- | --- |
+| 서버는 경로와 본문에서 무엇을 읽고 어떤 필드만 돌려줄까? | [API 경로 매개변수와 쿼리 매개변수](../content/concepts/api-path-query.md) → [API 요청 본문 모델](../content/concepts/api-request-body.md) → [API 응답 모델과 필드 선택](../content/concepts/api-response-model.md) | [웹 주소의 구조](../content/concepts/web-url.md) |
+| 입력값이 빠졌거나 모르는 키가 섞였을 때 어떻게 처리할까? | [실행 시 입력 검증](../content/concepts/runtime-validation.md) → [필드 생략과 null](../content/concepts/optional-nullable.md) → [객체의 미등록 키 처리](../content/concepts/unknown-object-keys.md) |  |
+| 예전 앱이 저장한 이진 메시지를 새 앱도 같은 뜻으로 읽을 수 있을까? | [프로토콜 버퍼의 필드 번호](../content/concepts/protobuf-field-number.md) → [프로토콜 버퍼에서 값의 존재 확인](../content/concepts/protobuf-presence.md) → [삭제한 필드 번호의 예약](../content/concepts/protobuf-reserved.md) | [비트와 바이트](../content/concepts/bit-byte.md) |
+| 긴 파일을 한글이 깨지지 않게 읽고 쓰기 속도와 완료 시점을 어떻게 판단할까? | [스트림 조각과 문자 복원](../content/concepts/stream-decoding.md) → [스트림 배압과 쓰기 속도](../content/concepts/stream-backpressure.md) → [스트림 파이프라인의 완료와 실패](../content/concepts/stream-pipeline.md) | [UTF-8 문자 인코딩](../content/concepts/utf-8.md) |
+| 목록의 첫 행을 지우면 합계와 입력 중인 값은 어떻게 될까? | [화면의 반응형 상태](../content/concepts/reactive-state.md) → [원본에서 계산하는 파생 상태](../content/concepts/derived-state.md) → [목록 렌더링과 항목 키](../content/concepts/keyed-list.md) | [리스트와 위치 번호](../content/concepts/ordered-list.md) |
+
+## 정보보안 · 22편
+
+| 설명해 볼 질문 | 읽을 순서 | 다른 분야의 선행 글 |
+| --- | --- | --- |
+| 성적표가 노출되거나 바뀌거나 제때 열리지 않을 때 각각 무엇을 지켜야 할까? | [정보의 기밀성](../content/concepts/confidentiality.md) → [정보의 무결성](../content/concepts/data-integrity.md) → [정보보호에서의 가용성](../content/concepts/information-availability.md) |  |
 | 로그인한 뒤 다음 요청에서도 같은 사용자임을 어떻게 확인할까? | [사용자 인증](../content/concepts/authentication.md) → [접근 권한 확인과 인가](../content/concepts/authorization.md) → [웹 세션](../content/concepts/web-session.md) | [HTTP 쿠키](../content/concepts/http-cookie.md) |
 | 역할에 따라 필요한 권한만 주려면 무엇을 확인해야 할까? | [최소 권한 원칙](../content/concepts/least-privilege.md) → [역할 기반 접근 제어](../content/concepts/role-based-access.md) |  |
+| 같은 역할의 두 사람에게도 승인 결과가 달라질 수 있는 이유는 무엇일까? | [속성 기반 접근 제어](../content/concepts/attribute-based-access-control.md) → [기본 거부 원칙](../content/concepts/deny-by-default.md) → [직무 분리](../content/concepts/separation-of-duties.md) |  |
+| 파일을 비밀로 전송할 때와 배포한 파일의 출처를 확인할 때 누가 어떤 키를 쓸까? | [대칭키 암호](../content/concepts/symmetric-encryption.md) → [공개키 암호화](../content/concepts/public-key-encryption.md) → [디지털 서명](../content/concepts/digital-signature.md) |  |
 | 학습 사이트와 연결할 때 통신 내용과 서버 이름은 어떻게 확인할까? | [TLS와 통신 구간 보호](../content/concepts/tls.md) → [서버 인증서와 이름 확인](../content/concepts/server-certificate.md) | [TCP와 바이트 스트림](../content/concepts/tcp.md) · [HTTP 요청과 응답](../content/concepts/http-message.md) |
 | 비밀번호를 확인할 때 해시·솔트·계산 비용은 각각 어떤 역할을 할까? | [암호학적 해시 함수](../content/concepts/cryptographic-hash.md) → [비밀번호 솔트](../content/concepts/password-salt.md) → [키 스트레칭과 계산 비용](../content/concepts/key-stretching.md) | [해시 함수](../content/concepts/hash-function.md) |
+| 변경 과정을 확인하려면 어떤 기록을 언제까지 남겨야 할까? | [감사 로그와 감사 추적](../content/concepts/audit-trail.md) → [로그의 민감정보 제외와 마스킹](../content/concepts/log-redaction.md) → [로그 보존 기간과 파기](../content/concepts/log-retention.md) | [로그](../content/concepts/logs.md) |
 
 ## 컴퓨터 구조·운영체제 · 38편
 
@@ -194,4 +222,4 @@
 
 [제137~140회 문항 색인](exam-topics.md)에서 주제를 고릅니다. 앱의 ‘답안 연습’에서 분야를 선택하고 연결된 개념과 기출을 고른 뒤 공식 문제지를 엽니다. 예를 들어 제140회 1교시 6번을 읽고, 코드가 일치하는 글과 표현이 달라도 뜻이 가까운 글을 함께 찾는 이유를 설명해 보세요. ‘핵심 내용 비교하기’에는 해당 글이 다루는 범위와 연습 예시가 나옵니다. 문제에서 더 요구하는 조건은 공식 문제지와 대조하세요.
 
-[자료 확장 계획](plans/content-expansion.md)에는 365편의 조사 범위와 [출처 검토](content-review.md)·[등록](content-workflow.md) 절차가 있습니다.
+[자료 확장 계획](plans/content-expansion.md)에는 416편의 조사 범위와 [출처 검토](content-review.md)·[등록](content-workflow.md) 절차가 있습니다.
