@@ -14,8 +14,8 @@
    ```
 
    초안은 기존 파일을 덮어쓰지 않고, 원본 전체를 본문에 보존합니다. 첫 Markdown 제목이 있으면 이름에 복사하며 없으면 파일명을 사용합니다. 원본의 YAML, 태그, 링크와 관련 개념은 자동 해석하지 않으므로 초안 본문에서 확인해 적절한 필드로 직접 옮기세요. 원본은 그대로 남습니다. 여러 파일은 각각 초안을 준비합니다. 임의로 개념을 분해하거나 사실을 생성하지 않습니다.
-3. `---` 사이 JSON 객체를 완성합니다. `id`는 영문 소문자·숫자를 하이픈으로 구분한 형태(예: `database-index`)로 고유하게 지정하고 등록 후 제목이나 파일명을 바꾸더라도 유지합니다. `name`, `domains`(하나 이상), `definition`, `summary`, `recall.question`, `recall.answer`, `aiAssistance`와 본문을 채웁니다. `domains`는 일반 IT 분야이며 공식 시험 분류가 아닙니다. `examAreaIds`는 현재 `[]`로 둡니다.
-4. `sources`에 실제 확인한 HTTPS 출처의 `title`, `url`, `checked`(YYYY-MM-DD), `scope`를 기록합니다. 없으면 확인한 뒤 등록하세요. `relations`는 확인한 대상 ID와 `prerequisite`, `related`, `compare` 중 명시한 유형만 입력합니다. 관계가 없으면 `[]`입니다. 예시는 기존 파일을 참고하세요. 역방향 관계는 자동으로 추가되지 않습니다.
+3. `---` 사이 JSON 객체를 완성합니다. `id`는 영문 소문자·숫자를 하이픈으로 구분한 형태(예: `database-index`)로 고유하게 지정하고 등록 후 제목이나 파일명을 바꾸더라도 유지합니다. `name`, `domains`(하나 이상), `definition`, `summary`, `recall.question`, `recall.answer`, `aiAssistance`와 본문을 채웁니다. `domains`는 일반 IT 분야이며 공식 시험 분류가 아닙니다. 검색에 필요하면 `aliases`(별칭)와 `tags`(태그)를 추가합니다. 각 배열에는 `"aliases": ["다중 버전 동시성 제어"]`처럼 비어 있지 않은 문자열을 넣습니다. `examAreaIds`는 현재 `[]`로 둡니다.
+4. `sources`에 실제 확인한 HTTPS 출처의 `title`, `url`, `checked`(YYYY-MM-DD), `scope`를 기록합니다. 없으면 확인한 뒤 등록하세요. `relations`는 확인한 대상 ID와 `prerequisite`, `related`, `compare` 중 명시한 유형만 입력합니다. 관계가 없으면 `[]`입니다. 예시는 기존 파일을 참고하세요. 상세에서 역방향 참조도 계산하므로 양쪽 파일에 같은 관계를 반복할 필요가 없습니다.
 5. `verification`은 초안이면 `draft`, 사실 검토가 필요하면 `needs_review`입니다. `aiAssistance`는 AI 사용 여부와 범위를 별도로 기록합니다. 형식 검사는 사실 검증이 아닙니다. `verified`는 검토 기록 기능이 없어 현재 허용되지 않습니다. 회상 질문은 일반 연습이며 기출문제가 아닙니다.
 
 본문은 현재 빈 줄로 구분한 문단만 화면에 표시합니다. 제목, 목록, Obsidian 위키 링크, 코드 블록 및 Markdown 링크는 서식으로 렌더링되지 않습니다. 원본과 대조해 문단으로 직접 정리하고 출처 링크는 `sources`에 기입하세요. 원본의 메타데이터는 초안 본문에 남으므로 등록 전 정리해야 합니다.
