@@ -250,5 +250,113 @@
       "js-array-slice",
       "js-array-splice"
     ]
+  },
+  {
+    "id": "java-checked-numbers",
+    "question": "자바에서 수를 읽고 계산할 때 어디서 실패를 확인할까?",
+    "conceptIds": [
+      "java-parse-int",
+      "java-exact-multiply",
+      "java-decimal-division"
+    ]
+  },
+  {
+    "id": "java-text-operations",
+    "question": "자바 문자열의 비교와 분리, 조립에서 원래 값은 어떻게 남을까?",
+    "conceptIds": [
+      "java-string-equals",
+      "java-string-split",
+      "java-string-builder"
+    ]
+  },
+  {
+    "id": "java-object-identity",
+    "question": "두 값이 같은지 판단할 때 null과 해시값, 배열 요소는 어떻게 다룰까?",
+    "conceptIds": [
+      "java-objects-equals",
+      "java-hash-contract",
+      "java-array-equality"
+    ]
+  },
+  {
+    "id": "java-list-creation",
+    "question": "목록을 만들 때 크기와 내용, 원본과의 연결을 어떻게 선택할까?",
+    "conceptIds": [
+      "java-arrays-as-list",
+      "java-list-of",
+      "java-list-copy"
+    ]
+  },
+  {
+    "id": "java-list-editing",
+    "question": "자바 목록의 위치와 값, 순회 범위를 구분해 항목을 지우려면 어떻게 할까?",
+    "conceptIds": [
+      "java-list-remove",
+      "java-iterator-remove",
+      "java-sub-list"
+    ]
+  },
+  {
+    "id": "java-map-updates",
+    "question": "자바 Map에서 없는 값의 조회와 첫 등록, 기존 값의 집계를 어떻게 나눌까?",
+    "conceptIds": [
+      "java-map-default",
+      "java-compute-if-absent",
+      "java-map-merge"
+    ]
+  },
+  {
+    "id": "java-ordering",
+    "question": "값을 줄 세우는 규칙이 정렬과 중복 판정에 어떤 영향을 미칠까?",
+    "conceptIds": [
+      "java-comparator",
+      "java-tree-set",
+      "java-enum-set"
+    ]
+  },
+  {
+    "id": "java-queue-contract",
+    "question": "대기열의 앞을 보고 꺼낼 때 순서와 빈 상태를 어떻게 처리할까?",
+    "conceptIds": [
+      "java-queue-head",
+      "java-array-deque",
+      "java-priority-queue"
+    ]
+  },
+  {
+    "id": "java-optional-values",
+    "question": "자바에서 조회 결과가 없을 때 어떤 계산을 건너뛰고 무엇을 대신 쓸까?",
+    "conceptIds": [
+      "java-optional",
+      "java-optional-map",
+      "java-optional-fallback"
+    ]
+  },
+  {
+    "id": "java-stream-pipeline",
+    "question": "자바 스트림에서 계산이 시작되는 시점과 통과하는 항목 수를 어떻게 알까?",
+    "conceptIds": [
+      "java-stream-terminal",
+      "java-stream-distinct",
+      "java-stream-flat-map"
+    ]
+  },
+  {
+    "id": "java-stream-results",
+    "question": "항목 여러 개를 문자열이나 키별 집계로 바꾸면 중복과 순서가 어떻게 남을까?",
+    "conceptIds": [
+      "java-joining",
+      "java-grouping-by",
+      "java-collect-map"
+    ]
+  },
+  {
+    "id": "java-time-model",
+    "question": "자바에서 달력 날짜와 기간, 정확한 시점을 어떻게 구분할까?",
+    "conceptIds": [
+      "java-local-date",
+      "java-period",
+      "java-instant"
+    ]
   }
 ]
