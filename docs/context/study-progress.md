@@ -2,24 +2,45 @@
 
 2026-12-12 인수인계 · [비전](../vision.md) · [MVP](../mvp.md) · [디자인](../../DESIGN.md) · [검증 역할](../../AGENTS.md)
 
-**결정한 방향은 C의 단계별 학습 경로와 03 개정 천문도다.** 디자인 탐색은 여기서 마친다. 기준 커밋 `871075c` 이후 [Storybook 시안](../../preview/README.md)과 검토 문서를 로컬 main에 통합했다. 실제 앱의 화면·인증·복습 저장·API·DB는 그대로다. 원격 push, PR, 이슈 수정, 배포는 하지 않았다.
+**결정한 방향은 C의 단계별 학습 경로와 03 개정 천문도다.** [Storybook 시안](../../preview/README.md)은 main에 있다. 실제 앱에는 개념 검색과 연결 탐색부터 적용했다. 전체 디자인 전환, 시안의 고정 진도와 임시 저장은 포함하지 않았다.
+
+## 2026-12-12 실제 앱 작업
+
+**#25와 #27은 로컬 `main`에 통합했다.** 두 브랜치가 모두 `9cd7d64`를 가리켜 공통으로 수정한 [개념 상세](../../app/concepts/[id]/page.tsx)는 공통 원본을 기준으로 합쳤다. 코드·테스트·스타일 11개 파일이 검증본과 일치함을 확인하고 두 기능 워크트리와 로컬 브랜치를 삭제했다. 푸시·PR·이슈 수정·배포는 하지 않았다.
+
+| 이슈와 구현 | 확인 방법과 남은 범위 |
+| --- | --- |
+| [#25](https://github.com/yellow-pang/it-knowledge-atlas/issues/25) · [검색](../../app/concept-search.tsx) | 홈의 **개념 검색**에서 제목 전체 → 제목 일부 → 본문 순으로 찾는다. 같은 순위는 ID 순이다. `lib/concept-search.ts`와 `app/concept-search.tsx`에서 한글 정규화, 영문 대소문자와 연속 공백 처리, 일치 필드·본문 발췌를 확인한다. 본문 일치는 ‘원리와 사례’로 열린다. 검색어는 저장하지 않아 상세에서 브라우저 뒤로 가기를 하면 WebKit에서 초기화됐다. 별칭·태그 원본과 검색 결과의 시험 연결 상태·공식 자료 이동은 남았다. |
+| [#27](https://github.com/yellow-pang/it-knowledge-atlas/issues/27) · [연결 탐색](../../app/concepts/[id]/connections.tsx) | 상세의 **연결된 개념 보기**에서 선행과 후속, 관련·비교의 참조 방향을 구분한다. `lib/concept-relations.ts`가 원본을 읽어 한 대상의 여러 의미를 보존한다. `app/concepts/[id]/connections.tsx`에서 여러 개념을 읽어도 돌아가기로 첫 학습을 이어간다. 회상·평가로 바로 이동할 수 있고, 출처와 전체 학습은 새 탭에서 연다. 비교 관계는 합성 사례로만 확인했다. |
+
+### 첫 빌드와 보안 대응
+
+- 운영 환경 파일을 제외한 임시 복사본에서 Node.js 24.20.0으로 재현했다. Next.js 16.4.3은 컴파일·타입 검사·정적 페이지 6개 생성 뒤 `SecurityFatalError`로 종료했다. 설치본의 `next/dist/esm/lib/upgrade/nudge.js`에서 에이전트의 동일 명령에 5분 이내 한 번의 재시도를 허용한다. 다시 빌드하자 경고와 함께 통과했다. 취약점은 남는다.
+- npm 보안 API와 [Next.js 공식 공지](https://github.com/vercel/next.js/security/advisories)의 2026-11-03 중간 위험도 7건이 일치했다. 16.4.3은 모두 영향 버전이다. 캐시 관련 4건, [Edge 쿠키 노출](https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2), [외부 응답 전달](https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385)의 전제는 앱 코드에서 찾지 못했다. [SVG 차단 우회](https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2)는 자체 호스팅의 기본 이미지 최적화 경로도 대상이다. 운영 노출 여부는 미확인이다.
+- 7건의 최소 수정 버전은 [16.4.5](https://github.com/vercel/next.js/releases/tag/v16.4.5)다. 별도 임시 복사본에서만 `next`와 `eslint-config-next`를 16.4.5로 맞춰 첫 빌드와 린트를 통과했다. 저장소의 패키지·잠금 파일은 유지했다. 배포 전 보안 패치 적용과 잠금 파일 검토, 깨끗한 CI·Docker 빌드 및 패치 버전의 인증·복습 회귀 검증이 남았다.
+
+### 검증 범위
+
+- 각 워크트리에서 타입 검사를 통과했다. 두 변경을 함께 넣은 임시 소스와 통합 후 로컬 `main`에서 각각 단위 테스트 16건, 콘텐츠 검사, 타입 검사, 린트를 통과했다. 새 테스트 두 건은 검색 순위·정규화와 관계 방향·중복·고립 개념을 각각 다룬다. 코드 품질과 학습 경험을 독립 검토한 뒤 대화상자 재진입 초점, 방향 문구, 접힌 검색창과 회상 복귀 링크를 보완했다.
+- 16.4.3 로컬 앱에서 Lightpanda로 [검색 예시 7건](../discovery.md), 트랜잭션의 후속 4건, 잠금 → MVCC 중복 제거와 처음 펼친 회상 복귀를 확인했다. Playwright WebKit에서 320px 검색·본문 도착과 320·375·430·741·768·1280px 연결 목록·다단계 탐색·복귀를 확인했다. 검토 뒤 화면 폭에 따라 방향이 달라지는 복귀 화살표를 제거했다.
+- 로컬 HTTPS와 일회용 PostgreSQL 16에서 마이그레이션, 미인증 차단과 로그인, ACID 평가 저장 후 응답 유실을 검증했다. 탐색 후 같은 요청으로 재시도해 다음 복습일과 이력 1건·학습 상태 1건의 일치를 확인했다. 인증·복습 규칙·API·DB 스키마·콘텐츠 원본은 변경하지 않았다. 실제 스마트폰·한글 키보드, 운영 데이터, 원격 CI와 기존 통합 검사 전체는 미검증이다.
 
 ## 새 세션 시작 프롬프트
 
 ```text
 IT Knowledge Atlas의 작업을 이어가자. 로컬 main에서 git status -sb, git worktree list, git log -3을 확인하고 AGENTS.md, docs/context/study-progress.md와 연결된 비전·MVP·디자인 기준을 읽어줘. C의 단계별 경로와 03 개정 천문도로 방향을 정했으니 시안 선정은 반복하지 마.
 
-먼저 Next.js 16.4.3의 첫 빌드 중단과 관련 공식 보안 공지를 대조하고 대응 범위를 보고해줘. 다음 개발 우선순위는 실제 앱의 #25 검색과 #27 역방향 탐색이야. GitHub 이슈와 docs/discovery.md를 대조한 뒤 제목·본문 검색, 일치 근거, 선행·후속 구분과 원래 학습으로 복귀하는 흐름부터 진행해줘. 시안의 고정 진도와 임시 저장은 앱에 이식하지 마. 기존 인증·복습 일정·API·DB와 사용자 변경을 보존해줘.
+먼저 로컬 main에 통합한 #25·#27의 구현과 진행 기록을 확인해줘. Next.js 16.4.5의 첫 빌드는 임시 복사본에서만 검증했어. 배포 전 보안 패치와 탐색의 남은 검증 범위를 구분해줘. 시안의 고정 진도와 임시 저장은 앱에 이식하지 마. 기존 인증·복습 일정·API·DB와 사용자 변경을 보존해줘.
 
 독립 작업은 별도 브랜치와 워크트리로 나누고 코드 품질과 학습 경험을 각각 검토하는 에이전트를 활용해줘. 중복 테스트는 피하고 동작은 Lightpanda, 화면은 Playwright WebKit으로 확인해줘. 실제 기기·운영 데이터 검증과 구분하고, 결과와 남은 일은 같은 진행 문서에 갱신해줘. 커밋·병합·푸시·배포는 새 요청이 있을 때만 진행해줘.
 ```
 
-## 인수인계 확인 사항
+## 이전 시안 작업의 인수인계
 
 - **현재 소스**는 [학습 화면](../../preview/Atlas.jsx), [검색과 연결](../../preview/ConceptBrowser.jsx), [천문도](../../preview/StarChart.jsx)와 [스타일](../../preview/celestial.css)에 있다. Node.js 24에서 `cd preview` 후 `npm ci`, `npm run storybook` 순으로 실행한다. 로컬 6016 포트에서 Atlas → Design → 03 개정 · 천문도를 연다. `preview/dist`의 보관본은 Git에 포함되지 않는다.
-- **우선 확인**은 기본 빌드의 `SecurityFatalError`다. 임시 디렉터리에서 운영 환경 파일 없이 병합 전 `871075c`와 시안 포함 소스를 각각 확인했다. Next.js 16.4.3에서 양쪽 모두 깨끗한 첫 빌드가 컴파일 후 중단됐다. 시안 포함 소스에서 같은 명령 재실행은 성공했다. 의존성 버전은 유지했다. 공지 적용 여부, 수정 버전과 CI 재현은 미확인이다.
+- 시안 반영 전 `871075c`와 시안 포함 소스에서 모두 첫 빌드가 중단됐다. 이후 확인한 원인과 대응 범위는 위에 기록했다.
 - **검증 결과**는 Node.js 24에서 `npm test` 14건, `npm run content:check`, `npm run typecheck`, `npm run lint`, 시안 폴더의 `npm run build` 통과다. 시안에는 큰 번들 경고가 있다. WebKit에서 여섯 시안 일괄 전환과 메모 유지, 천문도 평가 후 다음 날짜 표시를 재확인했다. DB 통합 검사와 실제 스마트폰 검증은 남았다.
-- **권장 후속 작업**은 [탐색 검증](../discovery.md)의 #25·#27을 실제 서비스에 연결하는 것이다. [콘텐츠 기준](../content-review.md) #13, #19의 격리 검사 설계는 병행 가능하다. #10 운영 기록 보호와 #12 실기기 관찰도 디자인 확정과 독립적이다. #14의 실기기 전후 비교는 #12가 선행한다.
+- **권장 후속 작업**으로 [콘텐츠 기준](../content-review.md) #13, #19의 격리 검사 설계는 병행 가능하다. #10 운영 기록 보호와 #12 실기기 관찰도 디자인 확정과 독립적이다. #14의 실기기 전후 비교는 #12가 선행한다.
 - 이 문서는 수동으로 갱신한다. 작업을 마칠 때 날짜, 이슈, 변경 위치, 검증과 남은 조건을 기록한다. 시안과 실제 앱, 운영 검증을 구분하며 로그인 정보와 개인 기록은 남기지 않는다.
 
 ## 어떤 결정을 거쳤나
@@ -29,7 +50,7 @@ IT Knowledge Atlas의 작업을 이어가자. 로컬 main에서 git status -sb, 
 3. 천문도 개정안에서는 발광 효과와 둥근 강조를 줄이고, 별 다섯 곳 중 현재 단계만 강조한다. 학습 화면에서는 회상과 답 비교에 집중한다. 별자리는 이 단원의 추천 순서를 표현한다. 실제 선행 관계는 트랜잭션을 네 개념이 공통으로 참조한다.
 4. Storybook은 별도 시안에만 적용했다. 경로 조작은 Lightpanda로, 화면은 Playwright의 WebKit으로 확인했다. 디자인 도구 후보 전체의 비용·라이선스 비교표와 GitHub Star 조사 결과는 별도 기록을 확인하지 못했다. 추가 서비스 연동은 결정하지 않았다.
 
-## 이번 확인 결과
+## 시안 검증 당시의 결과
 
 - 실제 앱에는 기존 개념 상세·회상·복습 저장 기능이 있다. [홈](../../app/page.tsx)은 목록에서 정의를 먼저 보여 준다. 시안의 복습은 정답 단서를 줄이려고 질문부터 제시한다. 기존 개념·복습 기록·API·DB와 운영 배포를 변경하지 않았다.
 - 시안은 기존 개념 5건과 가상 진도를 사용한다. 검색, 연결 이동, 책갈피와 답 입력은 브라우저에서만 동작한다. 메모와 평가는 새로고침하면 사라진다. 운영 앱의 백업이나 저장 검증을 대신하지 않는다.
@@ -64,9 +85,9 @@ IT Knowledge Atlas의 작업을 이어가자. 로컬 main에서 git status -sb, 
 | [#22](https://github.com/yellow-pang/it-knowledge-atlas/issues/22) | 기술사 답안 목차·키워드 작성과 반복 비교 | #10 | 시안의 일회성 답 비교만 가능 |
 | [#23](https://github.com/yellow-pang/it-knowledge-atlas/issues/23) | 개념별 능동 회상 퀴즈와 어려운 항목 재학습 | #13, #10 | 시안에서 답 확인·평가 가능 · 재학습 목록 미구현 |
 | [#24](https://github.com/yellow-pang/it-knowledge-atlas/issues/24) | 선행 개념 기반의 설명 가능한 학습 경로 추천 | #13, #21 | 시안은 고정 순서 · 개인화 추천 미구현 |
-| [#25](https://github.com/yellow-pang/it-knowledge-atlas/issues/25) | 개념 제목·별칭·본문 검색 | — | 제목·본문 시안 확인 · 별칭·태그·시험 연결 남음 |
+| [#25](https://github.com/yellow-pang/it-knowledge-atlas/issues/25) | 개념 제목·별칭·본문 검색 | — | 로컬 앱에서 제목·본문·일치 근거 확인 · 별칭·태그·시험 연결 남음 |
 | [#26](https://github.com/yellow-pang/it-knowledge-atlas/issues/26) | 개념 비교표와 다이어그램의 표현·모바일 가독성 개선 | #13 | 이번 작업에서 미착수 |
-| [#27](https://github.com/yellow-pang/it-knowledge-atlas/issues/27) | 개념 백링크와 관계 유형별 역방향 탐색 | — | 시안에서 선행·후속·관련 확인 · 비교 원본 없음 |
+| [#27](https://github.com/yellow-pang/it-knowledge-atlas/issues/27) | 개념 백링크와 관계 유형별 역방향 탐색 | — | 로컬 앱에서 방향·중복·학습 복귀 확인 · 비교 원본 없음 |
 | [#28](https://github.com/yellow-pang/it-knowledge-atlas/issues/28) | 모바일 PWA의 제한적 오프라인 개념 읽기 | #12 | 이번 작업에서 미착수 |
 | [#29](https://github.com/yellow-pang/it-knowledge-atlas/issues/29) | 고정 복습 간격과 FSRS 도입 가치 비교 | #10 | 이번 작업에서 미착수 |
 | [#30](https://github.com/yellow-pang/it-knowledge-atlas/issues/30) | 기술사 답안에 대한 근거 기반 AI 피드백 타당성 검토 | #22, #13 | 이번 작업에서 미착수 |

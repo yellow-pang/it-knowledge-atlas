@@ -17,7 +17,7 @@ h1, h2, h3, p { margin: 0; }
 .intro h1 em { font-style: normal; color: #648b73; }
 .intro > p:last-child, .section-description { color: #647369; line-height: 1.8; font-size: 15px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; }
-.section-heading h2, .reading h2, .recall h2, .relations h2 { margin-top: 10px; font-size: 25px; letter-spacing: -.04em; }
+.section-heading h2, .reading h2, .recall h2 { margin-top: 10px; font-size: 25px; letter-spacing: -.04em; }
 .section-heading > span { color: #78877c; font-size: 13px; }
 .section-description { margin: 12px 0 24px; }
 .concept-list { border-top: 1px solid #aebfb0; }
@@ -42,16 +42,11 @@ footer span { margin: 0 6px; }
 .recall details { margin-top: 20px; line-height: 1.8; color: #304c3a; }
 .recall summary { cursor: pointer; font-weight: bold; padding: 10px 0; min-height: 44px; }
 .recall details p { margin-top: 10px; }
-.relations { border-top: 1px solid #aebfb0; padding-top: 20px; }
-.relations h2 { font-size: 20px; }
-.relation-group { margin-top: 28px; }
-.relation-group h3 { color: #788a7d; font-size: 12px; margin-bottom: 8px; }
-.relation-group a { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #dce3dc; font-size: 14px; text-decoration: none; }
-.relation-group a:hover, .back:hover, .sources a:hover { text-decoration: underline; }
+.back:hover, .sources a:hover { text-decoration: underline; }
 .sources { margin-top: 50px; font-size: 13px; color: #687a6d; line-height: 1.8; overflow-wrap: anywhere; }
 .sources h2 { color: #344c3d; font-size: 17px; margin-bottom: 10px; }
 .sources ul { padding-left: 20px; margin-top: 12px; }.sources li { margin: 8px 0; }
-@media (max-width: 700px) { .site-header { height: 68px; }.intro { padding: 65px 0; }.detail-title { padding: 50px 0 35px; }.detail-grid { grid-template-columns: 1fr; gap: 42px; }.relations { grid-row: 2; }.concept-card { grid-template-columns: 28px 1fr 20px; gap: 10px; }.recall { padding: 22px; } footer { margin-top: 70px; } }
+@media (max-width: 700px) { .site-header { height: 68px; }.intro { padding: 65px 0; }.detail-title { padding: 50px 0 35px; }.detail-grid { grid-template-columns: 1fr; gap: 42px; }.concept-card { grid-template-columns: 28px 1fr 20px; gap: 10px; }.recall { padding: 22px; } footer { margin-top: 70px; } }
 .home-section { margin-bottom: 64px; }
 .empty { padding: 24px 0; border-top: 1px solid #aebfb0; color: #647369; line-height: 1.7; }
 .progress-list { padding-left: 20px; color: #405348; line-height: 1.9; }
