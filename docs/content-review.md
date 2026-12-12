@@ -121,3 +121,16 @@ GitHub Star에서 골라 본 24개 프로젝트 중 TheAlgorithms/Java, HypoPG, 
 - [mlabonne/llm-course의 양자화 자료](https://mlabonne.github.io/blog/posts/Introduction_to_Weight_Quantization.html)에서 절댓값 최댓값이 3.2이면 0.1을 4로 바꾸고 4 × 3.2 ÷ 127 ≈ 0.100787로 복원한다. 절대 오차는 약 0.000787이다. 글의 0.008을 절대 오차로 옮기지 않았다. [양자화](../content/concepts/quantization.md)에는 두 값이 같은 번호가 되는 4비트 예시를 썼다.
 - [AlaSQL의 배열 집계](https://github.com/AlaSQL/alasql#array-of-objects), [Spec Kit의 요구사항과 구현 계획](https://github.com/github/spec-kit#spec-driven-development), [Chrome DevTools MCP의 성능 추적](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt)은 확장 실습 후보다. 특정 도구의 문법이나 실행 결과를 다른 환경까지 일반화하지 않았다.
 - [ggml의 계산 그래프](https://github.com/ggml-org/ggml/blob/master/examples/simple/simple-ctx.cpp#L45-L64), [SkillEvaluator의 대조 실험](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation), [Supermemory의 검색 모드](https://github.com/supermemoryai/supermemory#search-modes)는 후속 주제다. 서로 다른 입력으로 나온 예시 결과를 품질 순위에 쓰지 않는다.
+
+## 2026-12-12 · 100편에서 200편으로 확장
+
+AI가 분야별 원자료를 대조하고 새 원고를 작성했다. 다른 에이전트가 원리·사례와 회상 질문을 비교해 빠진 조건과 계산을 검토했다. 묶음별로 미리보기와 적용을 거쳤으며 누적 130, 160, 180, 200편에서 콘텐츠 검사를 통과했다. 200편 모두 사람의 독립 검토 전이다. 확인한 원자료의 절과 범위는 각 글에 적었다.
+
+| 등록한 글 | 확인한 내용과 문장 수정 |
+| --- | --- |
+| 컴퓨터 구조·운영체제 20편, 자료구조 10편 | [CPU 캐시](../content/concepts/cpu-cache.md)는 첫 접근 2ns에 실패할 때만 추가되는 20ns를 구분해 80% 적중 시 평균 6ns로 확인했다. [그래프](../content/concepts/graph.md)는 고립된 점이 있을 수 있어 ‘정점은 몇 개’에서 ‘두 간선에 등장하는 서로 다른 정점은 몇 개’로 바꿨다. 선행 예시도 앱의 순차 탐색·정렬 → 이진 탐색 관계와 맞췄다. |
+| 데이터베이스 10편, 데이터·AI 20편 | SQLite 메모리 DB에서 EXISTS, 일반 뷰, 윈도 집계, WITH와 집합 연산 예시를 확인했다. [구체화 뷰](../content/concepts/materialized-view.md)는 PostgreSQL 문서만 대조했다. [경사 하강법](../content/concepts/gradient-descent.md)은 이 예제에서만 w가 예측값 그 자체임을 밝혔다. [DPO](../content/concepts/direct-preference-optimization.md)는 비교할 두 출력이 서로 다른 질문을 작성하는 사례라서 ‘질문이 다르다’를 ‘입력 지시가 달랐다’로 구체화했다. |
+| 네트워크 10편, 정보보안 10편 | [TCP 연결](../content/concepts/tcp-connection.md)의 두 연결에 같은 노트북이라는 조건만 있으면 주소가 달라질 수도 있어 양쪽 IP 주소를 명시했다. [라우팅 테이블](../content/concepts/routing-table.md)의 160과 16이 서로 다른 길이의 접두사에 일치하는 예제와 리눅스 문서의 트라이 탐색을 대조했다. [웹 세션](../content/concepts/web-session.md)은 로그인 상태와 별도로 보관하는 기록을 구분했다. |
+| 소프트웨어 공학·아키텍처 20편 | [ATAM](../content/concepts/atam.md)은 모든 설계 선택을 민감점으로 해석하지 않도록 목표 달성 여부를 좌우하는 요소로 범위를 좁혔다. [종단 간 테스트](../content/concepts/end-to-end-testing.md)는 실제로 시험하는 범위에 맞춰 새 세션에서 복습 예정일을 다시 볼 수 있는지로 목표를 한정했다. |
+
+[제137~140회 문제지](exam-topics.md)를 다시 열고 새로 연결한 12문항과 기존 제139회 4교시 4번의 추가 개념을 대조했다. 제140회 1교시 5번은 품질 특성의 일부 사례만 다룬다. 특정 판본을 문항이 지정했다고 가정하지 않았다. 소프트웨어 품질의 전체 분류와 각 기출의 모범 답안은 검증 범위에 포함하지 않았다.
