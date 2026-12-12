@@ -1,5 +1,5 @@
 import { authenticated, sameOrigin } from "@/lib/auth";
-import { getConcepts } from "@/lib/concepts";
+import { getCatalog } from "@/lib/catalog";
 import { RequestConflict, saveReview } from "@/lib/progress";
 import { isRating } from "@/lib/review";
 import { revalidatePath } from "next/cache";
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const { id, conceptId, rating } = data as Record<string, unknown>;
   if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) || typeof conceptId !== "string" || !isRating(rating)) return Response.json({ error: "평가 값을 확인해 주세요." }, { status: 400 });
   try {
-    if (!getConcepts().some((concept) => concept.id === conceptId)) return Response.json({ error: "존재하지 않는 개념입니다." }, { status: 404 });
+    if (!getCatalog().byId.has(conceptId)) return Response.json({ error: "존재하지 않는 개념입니다." }, { status: 404 });
     const nextReviewDate = await saveReview(id, conceptId, rating);
     revalidatePath("/");
     return Response.json({ nextReviewDate });

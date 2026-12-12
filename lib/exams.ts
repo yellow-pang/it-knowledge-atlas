@@ -65,18 +65,45 @@ export function getExamData(concepts: Pick<Concept, "id">[]): ExamData {
   return parseExamData(readdirSync(dir).filter(n => n.endsWith(".md")).sort().map(n => ({ name: n, text: readFileSync(join(dir, n), "utf8") })), concepts);
 }
 
-export function getVerifiedExamConnections(exams: ExamData, conceptId: string) {
-  const areas = exams.areaRelations.flatMap(relation => {
-    if (relation.conceptId !== conceptId || relation.verification !== "verified") return [];
-    const area = exams.areas.find(item => item.id === relation.areaId);
-    if (area?.verification !== "verified") return [];
-    const syllabus = exams.syllabi.find(item => item.id === area.syllabusId);
-    return syllabus?.verification === "verified" ? [{ relation, area, syllabus }] : [];
-  });
-  const questions = exams.questionRelations.flatMap(relation => {
-    if (relation.conceptId !== conceptId || relation.verification !== "verified") return [];
-    const paper = exams.papers.find(item => item.id === relation.paperId);
-    return paper?.verification === "verified" ? [{ relation, paper }] : [];
-  });
-  return { areas, questions };
+type VerifiedLinks = {
+  areas: { area: Area; syllabus: Syllabus; relation: ExamData["areaRelations"][number] }[];
+  questions: { paper: Paper; relation: ExamData["questionRelations"][number] }[];
+};
+
+const verifiedByExam = new WeakMap<ExamData, Map<string, VerifiedLinks>>();
+
+function indexExamLinks(exams: ExamData) {
+  const links = new Map<string, VerifiedLinks>();
+  function forConcept(id: string) {
+    const entry = links.get(id) ?? { areas: [], questions: [] };
+    links.set(id, entry);
+    return entry;
+  }
+
+  const areas = new Map(exams.areas.map(item => [item.id, item]));
+  const syllabi = new Map(exams.syllabi.map(item => [item.id, item]));
+  const papers = new Map(exams.papers.map(item => [item.id, item]));
+  for (const relation of exams.areaRelations) {
+    const area = areas.get(relation.areaId);
+    const syllabus = area && syllabi.get(area.syllabusId);
+    if (relation.verification === "verified" && area?.verification === "verified" && syllabus?.verification === "verified") {
+      forConcept(relation.conceptId).areas.push({ relation, area, syllabus });
+    }
+  }
+  for (const relation of exams.questionRelations) {
+    const paper = papers.get(relation.paperId);
+    if (relation.verification === "verified" && paper?.verification === "verified") {
+      forConcept(relation.conceptId).questions.push({ relation, paper });
+    }
+  }
+  return links;
+}
+
+export function getVerifiedExamConnections(exams: ExamData, conceptId: string): VerifiedLinks {
+  let links = verifiedByExam.get(exams);
+  if (!links) {
+    links = indexExamLinks(exams);
+    verifiedByExam.set(exams, links);
+  }
+  return links.get(conceptId) ?? { areas: [], questions: [] };
 }

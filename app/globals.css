@@ -68,7 +68,7 @@ button:disabled { opacity: .6; cursor: default; }
 .atlas-nav button { font-size: .9rem; color: var(--muted); }
 .atlas-nav :is(a,button):hover, .quick-actions a:hover, .inline-actions a:not(.primary):hover { color: var(--gold); }
 .mobile-menu { display: none; }
-.sky { width: 100%; pointer-events: none; mask-image: linear-gradient(to right, transparent, #000 17%, #000 94%, transparent); }
+.sky { background: url("./sky-background.svg") center / contain no-repeat; width: 100%; pointer-events: none; mask-image: linear-gradient(to right, transparent, #000 17%, #000 94%, transparent); }
 .review { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
 .review h2 { font-size: 1.32rem; margin-bottom: 8px; }
 .review p { color: var(--muted); }

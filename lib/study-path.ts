@@ -1,5 +1,5 @@
 import type { Concept } from "./concepts";
-import type { State } from "./progress";
+import type { ProgressSummary } from "./progress";
 
 export function prerequisiteIds(concept: Concept) {
   return [...new Set(concept.relations.filter(relation => relation.type === "prerequisite").map(relation => relation.id))];
@@ -31,39 +31,55 @@ export function checkPrerequisites(concepts: Concept[]) {
   }
 }
 
-export function recommend(concepts: Concept[], states: State[], today: string): { concept: Concept; reason: string } | undefined {
-  const byId = new Map(concepts.map(concept => [concept.id, concept]));
-  const stateById = new Map(states.map(state => [state.concept_id, state]));
-  const due = states
-    .filter(state => byId.has(state.concept_id) && state.next_review_date <= today)
-    .sort((a, b) => a.next_review_date.localeCompare(b.next_review_date) || a.concept_id.localeCompare(b.concept_id))[0];
+export function createStudyPlan(concepts: Concept[]) {
+  const order = orderStudyPath(concepts);
+  const byId = new Map(concepts.map(c => [c.id, c]));
+  const nodes = order.ordered.map((concept, rank) => ({
+    concept, rank, before: prerequisiteIds(concept), after: [] as string[],
+  }));
+  const graph = new Map(nodes.map(node => [node.concept.id, node]));
+  for (const node of nodes) {
+    for (const id of node.before) graph.get(id)!.after.push(node.concept.id);
+  }
+  const roots = nodes.filter(node => !node.before.length);
+  const initial = roots.map(node => ({
+    node, count: node.after.filter(id => graph.get(id)!.before.length === 1).length,
+  })).sort((a, b) => b.count - a.count);
 
-  if (due) {
-    return {
+  function suggest(summary: ProgressSummary, today: string) {
+    const due = summary.due[0];
+    if (due) return {
       concept: byId.get(due.concept_id)!,
       reason: due.next_review_date === today ? "오늘 복습할 개념입니다." : `복습 예정일 ${due.next_review_date}이 지났습니다.`,
     };
-  }
 
-  const { ordered } = orderStudyPath(concepts);
-  const pending = ordered.filter(concept => !stateById.has(concept.id)).map(concept => ({
-    concept,
-    needed: prerequisiteIds(concept).filter(id => !stateById.has(id)),
-  }));
-  const unlocks = new Map<string, number>();
-  for (const { needed } of pending) {
-    if (needed.length === 1) unlocks.set(needed[0], (unlocks.get(needed[0]) ?? 0) + 1);
-  }
-  const ready = pending.filter(({ needed }) => !needed.length).sort((a, b) =>
-    (unlocks.get(b.concept.id) ?? 0) - (unlocks.get(a.concept.id) ?? 0),
-  )[0]?.concept;
-
-  if (ready) {
-    const count = unlocks.get(ready.id);
-    const readiness = prerequisiteIds(ready).length ? "선행 개념에 학습 기록이 있습니다." : "등록된 선행 개념이 없어 바로 시작할 수 있습니다.";
+    // 평가한 글 주변에서만 새로 읽을 수 있는 글과 후속 조건이 달라진 글을 찾는다.
+    const learned = new Set(summary.learned);
+    const changed = new Set<string>();
+    for (const id of learned) {
+      const node = graph.get(id);
+      if (!node) continue;
+      for (const before of node.before) changed.add(before);
+      for (const after of node.after) {
+        changed.add(after);
+        for (const sibling of graph.get(after)!.before) changed.add(sibling);
+      }
+    }
+    let best = initial.find(({ node }) => !learned.has(node.concept.id) && !changed.has(node.concept.id));
+    for (const id of changed) {
+      const node = graph.get(id)!;
+      if (learned.has(id) || !node.before.every(key => learned.has(key))) continue;
+      const count = node.after.filter(key => !learned.has(key) &&
+        graph.get(key)!.before.every(before => before === id || learned.has(before))).length;
+      if (!best || count > best.count || (count === best.count && node.rank < best.node.rank)) best = { node, count };
+    }
+    if (!best) return;
+    const { node, count } = best;
+    const readiness = node.before.length ? "선행 개념에 학습 기록이 있습니다." : "등록된 선행 개념이 없어 바로 시작할 수 있습니다.";
     return {
-      concept: ready,
+      concept: node.concept,
       reason: count ? `${readiness} 이 개념을 평가하면 후속 개념 ${count}개의 선행 조건을 채웁니다.` : `아직 평가하지 않은 개념입니다. ${readiness}`,
     };
   }
+  return { order, byId, suggest };
 }

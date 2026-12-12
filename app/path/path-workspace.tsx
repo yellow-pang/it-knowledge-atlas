@@ -2,31 +2,36 @@
 
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
-import type { Concept } from "@/lib/concepts";
+import type { Reading } from "@/lib/catalog";
+import { signInAgain, useResource } from "../use-resource";
 import { ConceptComparison } from "../concepts/[id]/concept-comparison";
-import { RouteIndex, type ExamLink } from "./route-index";
+import { Disclosure } from "./disclosure";
+import { RouteIndex } from "./route-index";
 import { Sky, stepLabel } from "../sky";
 import { StudyLink } from "../study-navigation";
-import type { Chapter } from "./chapters";
+import type { Chapter, Domain } from "@/lib/chapters";
 
-type Reading = Pick<Concept, "id" | "name" | "definition" | "summary" | "body" | "comparisonTable">;
 type PathProps = {
   currentId: string;
-  chapters: Chapter[];
-  initialDomain?: string;
+  current: Chapter;
+  domains: Domain[];
   today: string;
-  unavailable: boolean;
-  practice: boolean;
   open: boolean;
   recommendedId?: string;
   reason?: string;
   invalid: boolean;
-  readings: Reading[];
-  examLinks: ExamLink[];
+  initialReading?: Reading;
   children: ReactNode;
 };
 
-function Principles({ reading }: { reading: Reading }) {
+function Principles({ id, initial }: { id: string; initial?: Reading }) {
+  const { data, error, retry } = useResource<Reading>(initial ? null : `/api/reading?view=path&id=${id}`);
+  const reading = initial ?? data;
+  if (!reading) return (
+    <p role="status">{error
+      ? <>{error} <button onClick={retry}>다시 시도</button></>
+      : "본문을 불러오는 중입니다."}</p>
+  );
   return (
     <article className="reading">
       <p className="definition">{reading.definition}</p>
@@ -37,7 +42,7 @@ function Principles({ reading }: { reading: Reading }) {
         <p key={index}>{paragraph}</p>
       ))}
       <ConceptComparison table={reading.comparisonTable} />
-      <Link href={`/concepts/${reading.id}`} target="_blank" rel="noopener">
+      <Link prefetch={false} href={`/concepts/${reading.id}`} target="_blank" rel="noopener">
         출처·검토 상태와 연결된 개념 ↗
       </Link>
     </article>
@@ -46,33 +51,33 @@ function Principles({ reading }: { reading: Reading }) {
 
 export function PathWorkspace({
   currentId,
-  chapters,
-  initialDomain,
+  current,
+  domains,
   today,
-  unavailable,
-  practice,
   open,
   recommendedId,
   reason,
   invalid,
-  readings,
-  examLinks,
+  initialReading,
   children,
 }: PathProps) {
-  const groups = chapters.filter((group) => group.steps.some((step) => step.id === currentId));
-  const current = groups.find((group) => group.domain === initialDomain) ?? groups[0];
   const initial = current.steps.find((step) => step.id === currentId)!;
-  const [trail, setTrail] = useState<{ domain: string; id: string }[]>([]);
-  const selection = trail.at(-1) ?? { domain: current.domain, id: currentId };
+  const [trail, setTrail] = useState<{ chapter: Chapter; id: string }[]>([]);
+  const selection = trail.at(-1) ?? { chapter: current, id: currentId };
   const [studying, setStudying] = useState(open);
-  const [reading, setReading] = useState(!practice && (!initial.date || initial.date > today));
+  const [reading, setReading] = useState(open ? Boolean(initialReading) : !initial.date || initial.date > today);
+  const [practiceStarted, setPracticeStarted] = useState(open && !initialReading);
   const lesson = useRef<HTMLElement>(null);
-  const chapter = chapters.find((group) => group.domain === selection.domain)!;
+  const { chapter } = selection;
+  const unavailable = chapter.unavailable;
+  const pending = useRef<AbortController | null>(null);
+  const [message, setMessage] = useState("");
   const position = chapter.steps.findIndex((item) => item.id === selection.id) + 1;
   const step = chapter.steps[position - 1];
   const topic = chapter.sections.find(section => section.start < position && position <= section.end);
   const nextReading = topic?.id && position < topic.end ? chapter.steps[position] : undefined;
   const preview = step.id !== currentId;
+  const principles = <Principles id={step.id} initial={preview ? undefined : initialReading} />;
   const due = step.date && step.date <= today;
   const mode = preview && due ? "review" : preview || reading ? "read" : "recall";
   const modeLabel = { review: "복습", read: "개념 읽기", recall: "회상" };
@@ -87,21 +92,53 @@ export function PathWorkspace({
     });
   }
 
-  function select(domain: string, id: string, follow = false) {
-    const previous = follow ? trail.findIndex(item => item.id === id && item.domain === domain) : -1;
+  function cancelPending() {
+    pending.current?.abort();
+    setMessage("");
+  }
+
+  async function followPrerequisite(domain: string, id: string) {
+    const known = [current, ...trail.map(item => item.chapter)].find(group => group.domain === domain);
+    if (known) return select(known, id, true);
+    cancelPending();
+    const controller = new AbortController();
+    pending.current = controller;
+    setMessage("선행 분야를 불러오는 중입니다.");
+    try {
+      const response = await fetch(`/api/chapters?domain=${encodeURIComponent(domain)}`, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      if (response.status === 401) return setMessage(signInAgain);
+      if (!response.ok) throw new Error();
+      const group: Chapter = await response.json();
+      if (!controller.signal.aborted) select(group, id, true);
+    } catch {
+      if (!controller.signal.aborted) setMessage("선행 분야를 불러오지 못했습니다. 먼저 읽기를 다시 눌러 주세요.");
+    }
+  }
+
+  function select(chapter: Chapter, id: string, follow = false) {
+    cancelPending();
+    if (!chapter.steps.some(step => step.id === id)) {
+      setMessage("목차가 변경되었습니다. 작성 중인 답안을 보관한 뒤 새로고침해 주세요.");
+      return;
+    }
+    const previous = follow ? trail.findIndex(item => item.id === id && item.chapter.domain === chapter.domain) : -1;
     const history = follow ? trail : [];
-    const path = previous < 0 ? [...history, { domain, id }] : history.slice(0, previous + 1);
-    setTrail(id === currentId && domain === current.domain ? [] : path);
+    const path = previous < 0 ? [...history, { chapter, id }] : history.slice(0, previous + 1);
+    setTrail(id === currentId && chapter.domain === current.domain ? [] : path);
     setStudying(true);
     focusLesson();
   }
 
   function switchMode(read: boolean) {
+    cancelPending();
+    if (!read) setPracticeStarted(true);
     setReading(read);
     focusLesson();
   }
 
   function showPath() {
+    cancelPending();
     setStudying(false);
     requestAnimationFrame(() => {
       const currentStep = document.querySelector<HTMLElement>(".steps [aria-current=step]");
@@ -135,26 +172,26 @@ export function PathWorkspace({
       <div className="spread">
         <RouteIndex
           key={`${chapter.domain}-${studying}`}
-          chapters={chapters}
+          domains={domains}
           today={today}
-          unavailable={unavailable}
-          domain={chapter.domain}
+          activeChapter={chapter}
           selectedId={step.id}
           inLesson={open}
           select={select}
-          examLinks={examLinks}
         />
         <section className="lesson" tabIndex={-1} ref={lesson} aria-label="선택한 단계">
           <div className="lesson-tools">
             <button onClick={showPath}>← 전체 경로</button>
-            {preview && <button onClick={() => select(current.domain, currentId)}>{initial.name} 복귀 ↩</button>}
+            {preview && <button onClick={() => select(current, currentId)}>{initial.name} 복귀 ↩</button>}
           </div>
           <p className="eyebrow">
             {chapter.title}　/　{stepLabel(position)} 단계　·　{modeLabel[mode]}
           </p>
           <h2>{step.name}</h2>
+          {message && <p role="status">{message}</p>}
           {trail.length > 1 && (
             <button className="reading-link" onClick={() => {
+              cancelPending();
               setTrail(trail.slice(0, -1));
               focusLesson();
             }}>← 직전에 읽던 글로</button>
@@ -163,7 +200,7 @@ export function PathWorkspace({
             <>
               <p>{recommendation}</p>
               {recommendedId && (
-                <Link className="primary" href={`/path?concept=${step.id}&domain=${chapter.domain}`}>
+                <Link prefetch={false} className="primary" href={`/path?concept=${step.id}&domain=${chapter.domain}`}>
                   {due ? "회상 문제 풀기" : "원리와 사례 읽기"} <span aria-hidden="true">→</span>
                 </Link>
               )}
@@ -174,20 +211,19 @@ export function PathWorkspace({
               <StudyLink className="primary" href={`/path?concept=${step.id}&domain=${chapter.domain}`}>
                 회상 문제 풀기 →
               </StudyLink>
-              <details key={step.id}>
-                <summary>원리와 사례 먼저 읽기</summary>
-                <Principles reading={readings.find(item => item.id === step.id)!} />
-              </details>
+              <Disclosure key={step.id} title="원리와 사례 먼저 읽기">
+                {principles}
+              </Disclosure>
             </>
           )}
           {open && mode === "read" && (
             <>
               {!unavailable && step.prerequisites.map(link => !link.date && link.domain && (
-                <button className="reading-link" key={link.id} onClick={() => select(link.domain ?? chapter.domain, link.id, true)}>
+                <button className="reading-link" key={link.id} onClick={() => followPrerequisite(link.domain ?? chapter.domain, link.id)}>
                   먼저 읽기 · {link.name} →
                 </button>
               ))}
-              <Principles reading={readings.find((item) => item.id === step.id)!} />
+              {principles}
               {preview ? (
                 <StudyLink className="primary" href={`/practice?concept=${step.id}&domain=${chapter.domain}`}>
                   본문 가리고 회상하기 →
@@ -200,10 +236,10 @@ export function PathWorkspace({
             </>
           )}
           <div hidden={!open || mode !== "recall"}>
-            {children}
+            {practiceStarted && children}
             <div className="inline-actions">
               <button onClick={() => switchMode(true)}>원리와 사례 보기</button>
-              <Link href={`/concepts/${currentId}#connections`} target="_blank" rel="noopener">
+              <Link prefetch={false} href={`/concepts/${currentId}#connections`} target="_blank" rel="noopener">
                 연결된 개념 ↗
               </Link>
             </div>
@@ -211,13 +247,13 @@ export function PathWorkspace({
           {open && nextReading && (
             <div className="topic-next">
               <p>{topic?.question}</p>
-              <button className="reading-link" onClick={() => select(chapter.domain, nextReading.id, true)}>
+              <button className="reading-link" onClick={() => select(chapter, nextReading.id, true)}>
                 이어 읽기 · {nextReading.name} →
               </button>
             </div>
           )}
           {open && preview && (
-            <button className="return" onClick={() => select(current.domain, currentId)}>
+            <button className="return" onClick={() => select(current, currentId)}>
               ← {initial.name} 학습으로 돌아가기
             </button>
           )}

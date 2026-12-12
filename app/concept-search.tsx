@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { searchConcepts, type SearchConcept } from "@/lib/concept-search";
+import type { SearchPage } from "./api/search/route";
+import { Pagination } from "./catalog-list";
+import { useResource } from "./use-resource";
 import "./concept-search.css";
 
-type ExamSource = { id: string; label: string; url: string; review?: string };
-type SearchItem = SearchConcept & { examSources: ExamSource[] };
-type SearchState = { query: string; open: boolean };
+type SearchState = { query: string; open: boolean; offset: number };
 
 let snapshot: { entryId: string; search: SearchState } | undefined;
 
 function restoreSearch(): SearchState {
   if (typeof window !== "undefined" && snapshot
     && snapshot.entryId === window.history.state?.atlasSearchEntry) return snapshot.search;
-  return { query: "", open: false };
+  return { query: "", open: false, offset: 0 };
 }
 
 function rememberSearch(search: SearchState) {
@@ -26,9 +26,13 @@ function rememberSearch(search: SearchState) {
 
 const matchLabels = { exact: "전체 일치", partial: "부분 일치" };
 
-export function ConceptSearch({ concepts }: { concepts: SearchItem[] }) {
+export function ConceptSearch() {
   const [search, setSearch] = useState(restoreSearch);
-  const results = searchConcepts(concepts, search.query);
+  const { query, open, offset } = search;
+  const { data, error, retry } = useResource<SearchPage>(
+    open && query.trim() ? "/api/search" : null, JSON.stringify({ query, offset }),
+  );
+  const results = data?.items ?? [];
 
   function updateSearch(next: SearchState) {
     if (snapshot && snapshot.entryId === window.history.state?.atlasSearchEntry) {
@@ -46,14 +50,17 @@ export function ConceptSearch({ concepts }: { concepts: SearchItem[] }) {
       <summary>개념 검색</summary>
       <label>
         제목·별칭·태그·본문에서 찾기
-        <input type="search" value={search.query} onChange={event => {
+        <input type="search" maxLength={256} value={search.query} onChange={event => {
           const query = event.target.value;
-          updateSearch({ ...search, query });
+          updateSearch({ ...search, query, offset: 0 });
         }} placeholder="예) 교착 상태, MVCC" autoComplete="off" />
       </label>
-      <p role="status">{search.query.trim() && (results.length
-        ? `검색 결과 ${results.length}개`
-        : "일치하는 개념이 없습니다. 다른 단어로 찾아보세요.")}</p>
+      <p role="status">{query.trim() && (error
+        ? <>{error} <button onClick={retry}>다시 시도</button></>
+        : !data ? "검색 중입니다." : data.total
+          ? `검색 결과 ${data.total}개`
+          : "일치하는 개념이 없습니다. 다른 단어로 찾아보세요.")}</p>
+      {data && <Pagination offset={offset} total={data.total} change={offset => updateSearch({ ...search, offset })} />}
       {results.length > 0 && <ul className="search-results">
         {results.map(({ concept, titleMatch, aliasMatches, tagMatches, excerpt }) => (
           <li key={concept.id}>

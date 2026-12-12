@@ -1,10 +1,9 @@
 import { authenticated, sameOrigin } from "@/lib/auth";
-import { getConcepts } from "@/lib/concepts";
-import { getExamData } from "@/lib/exams";
+import { getCatalog } from "@/lib/catalog";
 import {
   hasPracticeAnswer, improvementLimit, practiceChecks, practiceFields, recallTaskId, type PracticeRequest,
 } from "@/lib/practice";
-import { savePracticeAttempt } from "@/lib/practice-storage";
+import { getPracticeAttempt, listAttemptedTasks, listPracticeAttempts, savePracticeAttempt } from "@/lib/practice-storage";
 import { getPracticeTasks, getRecallPracticeTask } from "@/lib/practice-tasks";
 
 const requestId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -36,6 +35,20 @@ function parseRequest(value: unknown): PracticeRequest | null {
   return hasPracticeAnswer(attempt) ? attempt : null;
 }
 
+export async function GET(request: Request) {
+  if (!await authenticated()) return new Response(null, { status: 401 });
+  const params = new URL(request.url).searchParams;
+  const concept = params.get("concept");
+  const task = params.get("task");
+  const id = params.get("id");
+  if (!concept || !contentId.test(concept) || (task !== null && !contentId.test(task)) ||
+    (id !== null && (!task || !requestId.test(id)))) return new Response(null, { status: 400 });
+  if (!task) return Response.json(await listAttemptedTasks(concept));
+  if (!id) return Response.json(await listPracticeAttempts(concept, task));
+  const attempt = await getPracticeAttempt(concept, task, id);
+  return attempt ? Response.json(attempt) : new Response(null, { status: 404 });
+}
+
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "요청을 확인해 주세요." }, { status: 403 });
   if (!await authenticated()) return Response.json({ error: "로그인이 필요합니다." }, { status: 401 });
@@ -44,11 +57,11 @@ export async function POST(request: Request) {
   if (!attempt) return Response.json({ error: "답안 입력과 요청 형식을 확인해 주세요." }, { status: 400 });
 
   try {
-    const concepts = getConcepts();
-    const concept = concepts.find(({ id }) => id === attempt.conceptId);
+    const { byId, exams } = getCatalog();
+    const concept = byId.get(attempt.conceptId);
     const currentTask = concept && (attempt.taskId === recallTaskId
       ? getRecallPracticeTask(concept)
-      : getPracticeTasks(concept, getExamData(concepts)).find(({ id }) => id === attempt.taskId));
+      : getPracticeTasks(concept, exams).find(({ id }) => id === attempt.taskId));
     const result = await savePracticeAttempt(attempt, currentTask?.snapshot);
     if (result.status === "missing") return Response.json({
       error: "현재 선택할 수 없는 연습 과제입니다. 작성한 답안이 있다면 복사한 뒤 연습 목록을 다시 열어 주세요.",

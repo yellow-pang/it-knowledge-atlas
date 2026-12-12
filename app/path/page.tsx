@@ -1,5 +1,5 @@
 import { requireAuth } from "@/lib/auth";
-import { getConcepts } from "@/lib/concepts";
+import { getCatalog } from "@/lib/catalog";
 import { StudyScreen } from "../study-screen";
 import { StudyPath, type StudyQuery } from "./study-path";
 
@@ -8,9 +8,9 @@ export const metadata = { title: "학습 경로 · IT Knowledge Atlas" };
 
 export default async function PathPage({ searchParams }: { searchParams: Promise<StudyQuery> }) {
   await requireAuth();
-  let concepts;
+  let catalog;
   try {
-    concepts = getConcepts();
+    catalog = getCatalog();
   } catch {
     return (
       <StudyScreen title="학습 경로">
@@ -18,5 +18,5 @@ export default async function PathPage({ searchParams }: { searchParams: Promise
       </StudyScreen>
     );
   }
-  return <StudyPath concepts={concepts} query={await searchParams} />;
+  return <StudyPath catalog={catalog} query={await searchParams} />;
 }

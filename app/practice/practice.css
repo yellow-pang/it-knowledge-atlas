@@ -38,7 +38,7 @@
   color: var(--ink);
   font-size: 16px;
 }
-.practice-concept-picker select, .practice-attempt-picker select { min-height: 44px; }
+.practice-concept-picker select, .practice-attempt-picker select { min-height: 44px; height: 46px; }
 
 .practice-task-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .practice-button-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--edge); padding: 8px 12px; }

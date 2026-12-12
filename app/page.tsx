@@ -1,103 +1,39 @@
-import { Sky, stepLabel } from "./sky";
-import { chaptersFor } from "./path/chapters";
-import "./today.css";
-import { recommend } from "@/lib/study-path";
-import { ConceptSearch } from "./concept-search";
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
-import { domainLabel, getConcepts, type Concept } from "@/lib/concepts";
-import { getExamData, getVerifiedExamConnections } from "@/lib/exams";
-import { getStates, type State } from "@/lib/progress";
+import { getCatalog } from "@/lib/catalog";
+import { pageSize } from "@/lib/pagination";
+import { getProgressSummary } from "@/lib/progress";
 import { seoulDate } from "@/lib/review";
+import { listItem, todayPlan } from "@/lib/today";
+import { CatalogList, ConceptList } from "./catalog-list";
+import { ConceptSearch } from "./concept-search";
+import { Sky, stepLabel } from "./sky";
+import "./today.css";
 
 export const dynamic = "force-dynamic";
-function ConceptList({ concepts, dates }: { concepts: Concept[]; dates?: Map<string, string> }) {
-  return (
-    <ul className="concept-list">
-      {concepts.map((concept) => {
-        const due = dates?.get(concept.id);
-        return (
-          <li key={concept.id}>
-            <Link href={due ? `/practice?concept=${concept.id}` : `/concepts/${concept.id}`}>
-              <span>{concept.name}</span>
-              <small>{due ? `복습 예정일 ${due}` : concept.domains.map(domainLabel).join(" · ")}</small>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 export default async function Home() {
   await requireAuth();
-  const concepts = getConcepts().sort((a, b) => a.id.localeCompare(b.id, "en"));
-  const exams = getExamData(concepts);
-  const search = (
-    <ConceptSearch
-      concepts={concepts.map(({ id, name, body, aliases, tags }) => {
-        const { areas, questions } = getVerifiedExamConnections(exams, id);
-        const examSources = [
-          ...areas.map(({ area, relation }) => ({
-            id: `area:${area.id}`,
-            label: `${area.source.title} · ${area.name}`,
-            url: area.source.url,
-            review: relation.review,
-          })),
-          ...questions.map(({ paper, relation }) => ({
-            id: `paper:${paper.id}`,
-            label: [
-              exams.tracks.find((track) => track.id === paper.trackId)!.name,
-              `제${paper.session}회`,
-              paper.period && `${paper.period}교시`,
-              paper.question && `${paper.question}번`,
-              "공식 문제지",
-            ]
-              .filter(Boolean)
-              .join(" "),
-            url: paper.source.url,
-            review: relation.review,
-          })),
-        ];
-        return { id, name, body, aliases, tags, examSources };
-      })}
-    />
-  );
-  let states: State[];
-  try {
-    states = await getStates();
-  } catch {
+  const catalog = getCatalog();
+  const total = catalog.byId.size;
+  const all = <CatalogList list="all" summary={`전체 개념 · ${total}`} />;
+  const today = seoulDate(new Date());
+  const states = await getProgressSummary(catalog.ids, today, pageSize + 1).catch(() => undefined);
+  if (!states) {
     return (
       <main className="shell">
         <h1>학습 기록을 불러오지 못했습니다</h1>
         <p role="alert">연결을 확인하고 새로고침해 주세요. 개념은 계속 읽을 수 있습니다.</p>
-        {search}
-        <ConceptList concepts={concepts} />
+        <ConceptSearch />
+        {all}
       </main>
     );
   }
-  const today = seoulDate(new Date());
-  const dates = new Map(states.map((state) => [state.concept_id, state.next_review_date]));
-  const due = concepts
-    .filter((item) => {
-      const date = dates.get(item.id);
-      return date && date <= today;
-    })
-    .sort((a, b) => dates.get(a.id)!.localeCompare(dates.get(b.id)!));
-  const fresh = concepts.filter((item) => !dates.has(item.id));
-  const chapters = chaptersFor(concepts, states);
-  const suggestion = recommend(concepts, states, today);
+  const { dueCount, due } = states;
+  const { suggestion, fresh, more, starters, counts } = todayPlan(catalog, states, today);
   const next = suggestion?.concept;
-  const chapter = chapters.find((group) => group.steps.some((step) => step.id === next?.id));
-  const position = chapter ? chapter.steps.findIndex((step) => step.id === next?.id) + 1 : 0;
-  const remaining = due.filter((item) => item.id !== next?.id);
-  const firstSteps = new Set(chapters.map(({ steps }) =>
-    steps.find((step) => !step.date && !step.unresolved && step.prerequisites.every((link) => link.date))?.id,
-  ));
-  const otherFresh = fresh.filter((item) => item.id !== next?.id);
-  const starters = otherFresh.filter((item) => firstSteps.has(item.id));
-  const more = otherFresh.filter((item) => !firstSteps.has(item.id));
+  const chapter = next && catalog.byDomain.get(next.domains.slice().sort()[0]);
+  const position = chapter ? chapter.steps.findIndex(step => step.id === next?.id) + 1 : 0;
   return (
     <main className="shell today">
       <section className="today-start">
@@ -108,11 +44,11 @@ export default async function Home() {
           <h1>{next?.name ?? "오늘 예정된 복습이 없어요"}</h1>
           <p>{suggestion?.reason ?? "기록을 보고 다시 연습할 개념을 고르세요."}</p>
           <div className="inline-actions">
-            <Link className="primary" href={next ? `/path?concept=${next.id}` : "/history"}>
-              {next ? (due.length ? "회상 문제 풀기" : "개념 읽기") : "학습 기록 보기"}{" "}
+            <Link prefetch={false} className="primary" href={next ? `/path?concept=${next.id}` : "/history"}>
+              {next ? (dueCount ? "회상 문제 풀기" : "개념 읽기") : "학습 기록 보기"}{" "}
               <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/path">학습 경로 보기</Link>
+            <Link prefetch={false} href="/path">학습 경로 보기</Link>
           </div>
         </div>
         {chapter && (
@@ -124,21 +60,24 @@ export default async function Home() {
           </figure>
         )}
       </section>
-      {search}
+      <ConceptSearch />
       <div className="today-grid">
         <div>
           <section id="review">
             <h2>
-              오늘의 복습 <span>{due.length}개</span>
+              오늘의 복습 <span>{dueCount}개</span>
             </h2>
-            {remaining.length ? (
+            {dueCount > 1 ? (
               <>
                 <p className="muted">위 문제에 이어 복습할 개념입니다.</p>
-                <ConceptList concepts={remaining} dates={dates} />
+                <CatalogList list="due" first={{
+                  items: due.slice(1).map(row => listItem(catalog.byId.get(row.concept_id)!, row.next_review_date)),
+                  total: dueCount - 1,
+                }} />
               </>
             ) : (
               <p className="muted">
-                {due.length
+                {dueCount
                   ? "위 문제에서 기억 상태를 평가하면 오늘 복습이 끝납니다."
                   : "오늘 복습할 개념이 없습니다."}
               </p>
@@ -146,19 +85,14 @@ export default async function Home() {
           </section>
           <section id="new">
             <h2>
-              새로운 학습 <span>{fresh.length}개</span>
+              새로운 학습 <span>{fresh}개</span>
             </h2>
-            {fresh.length !== otherFresh.length && (
+            {next && !dueCount && (
               <p className="muted">위에서 추천한 {next?.name}부터 시작해 보세요.</p>
             )}
-            {starters.length > 0 && <ConceptList concepts={starters} />}
-            {more.length > 0 && (
-              <details>
-                <summary>나머지 새 개념 {more.length}개 보기</summary>
-                <ConceptList concepts={more} />
-              </details>
-            )}
-            {!fresh.length && <p>모든 개념을 한 번 이상 평가했습니다.</p>}
+            {starters.length > 0 && <ConceptList items={starters} />}
+            {more > 0 && <CatalogList list="fresh" summary={`나머지 새 개념 ${more}개 보기`} />}
+            {!fresh && <p>모든 개념을 한 번 이상 평가했습니다.</p>}
           </section>
         </div>
         <div>
@@ -166,19 +100,19 @@ export default async function Home() {
             <h2>
               학습 현황{" "}
               <span>
-                {concepts.length - fresh.length} / {concepts.length}
+                {total - fresh} / {total}
               </span>
             </h2>
-            {chapters.map(({ domain, title, steps }) => {
-              const started = steps.filter((step) => step.date).length;
+            {catalog.domains.map(({ domain, title, count }) => {
+              const started = counts.get(domain) ?? 0;
               return (
                 <div className="domain-count" key={domain}>
                   <label>
                     {title}{" "}
                     <span>
-                      {started} / {steps.length}
+                      {started} / {count}
                     </span>
-                    <progress value={started} max={steps.length} />
+                    <progress value={started} max={count} />
                   </label>
                 </div>
               );
@@ -189,10 +123,7 @@ export default async function Home() {
             </details>
           </section>
           <section>
-            <details>
-              <summary>전체 개념 · {concepts.length}</summary>
-              <ConceptList concepts={concepts} />
-            </details>
+            {all}
             <a className="offline" href="/reader.html">
               오프라인 읽기 ↗
             </a>

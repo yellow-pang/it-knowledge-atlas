@@ -23,6 +23,9 @@ type PracticeSubmission = PracticeAnswer & { id: string; conceptId: string; task
 export type PracticeRequest = PracticeSubmission & { taskRevision?: string };
 export type PracticeAttempt = PracticeSubmission & { submittedAt: string; taskSnapshot: PracticeTaskSnapshot | null };
 
+export type AttemptSummary = Pick<PracticeAttempt, "id" | "submittedAt"> & { revision: string | null };
+export type AttemptedTask = { id: string; title: string | null };
+
 export type PracticePrompt =
   | { kind: "recall"; title: string; question: string }
   | { kind: "exam"; title: string; url: string; location: string };

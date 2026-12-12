@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Concept } from "@/lib/concepts";
 import {
   emptyPracticeAnswer, hasPracticeAnswer, improvementLimit, practiceChecks, practiceFields,
-  type PracticeAnswer, type PracticeAttempt, type PracticeCheck, type PracticeRequest, type PracticeTask,
+  type PracticeAnswer, type PracticeCheck, type PracticeRequest, type PracticeTask,
 } from "@/lib/practice";
 import { AnswerText, PracticeHistory } from "./practice-history";
 
@@ -62,7 +62,7 @@ function CompareReference({ answer, reference, conceptId, evidence }: {
           </>
         ) : <h4>개념 원본의 핵심 내용</h4>}
         <p>{reference.recall.answer}</p>
-        <Link className="practice-link" href={`/concepts/${conceptId}#principles`} target="_blank" rel="noreferrer">
+        <Link prefetch={false} className="practice-link" href={`/concepts/${conceptId}#principles`} target="_blank" rel="noreferrer">
           개념의 원리와 사례 보기 (새 탭)
         </Link>
         <details>
@@ -83,20 +83,20 @@ function CompareReference({ answer, reference, conceptId, evidence }: {
 }
 
 export function PracticeEditor({
-  conceptId, task: currentTask, reference: currentReference, revealed, onReveal, initialAttempts,
+  conceptId, task: currentTask, reference: currentReference, revealed, onReveal, hasHistory,
 }: {
   conceptId: string;
   task: PracticeTask;
   reference: PracticeReference;
   revealed: boolean;
   onReveal: (show: boolean) => void;
-  initialAttempts: PracticeAttempt[] | null;
+  hasHistory: boolean;
 }) {
   // A history refresh can bring new props while the draft still belongs to the opened prompt.
   const [{ task, reference }] = useState({ task: currentTask, reference: currentReference });
   const [attemptNumber, setAttemptNumber] = useState(1);
   const [answer, setAnswer] = useState(emptyPracticeAnswer);
-  const [savedAttempts, setSavedAttempts] = useState<PracticeAttempt[]>([]);
+  const [lastSavedId, setLastSavedId] = useState("");
   const [saved, setSaved] = useState(false);
   const [retry, setRetry] = useState<PracticeRequest | null>(null);
   const [pending, setPending] = useState(false);
@@ -105,11 +105,6 @@ export function PracticeEditor({
   const writing = useRef<HTMLDetailsElement>(null);
   const firstInput = useRef<HTMLTextAreaElement>(null);
   const comparisonId = `practice-comparison-${task.id}`;
-  const attempts = [
-    ...savedAttempts,
-    ...(initialAttempts ?? []).filter(({ id }) => !savedAttempts.some((attempt) => attempt.id === id)),
-  ].sort((left, right) => right.submittedAt.localeCompare(left.submittedAt) || right.id.localeCompare(left.id));
-
   const hasAnswer = hasPracticeAnswer(answer);
   const hasSelfReview = Boolean(answer.improvement) || answer.checks.length > 0;
   const hasUnsavedInput = !saved && (hasAnswer || hasSelfReview);
@@ -169,8 +164,7 @@ export function PracticeEditor({
         throw new Error("저장 결과 확인 실패");
       }
 
-      const savedAttempt = { ...attempt, submittedAt: result.submittedAt, taskSnapshot: task.snapshot };
-      setSavedAttempts((previous) => [savedAttempt, ...previous]);
+      setLastSavedId(attempt.id);
       setSaved(true);
       setRetry(null);
       setMessage("답안 시도를 저장했습니다.");
@@ -272,11 +266,11 @@ export function PracticeEditor({
           )}
         </div>
       </form>
-      {(revealed || attempts.length > 0 || initialAttempts === null) && (
-        <PracticeHistory key={attemptNumber}
-          attempts={attempts}
+      {(revealed || hasHistory || lastSavedId) && (
+        <PracticeHistory key={`${attemptNumber}-${lastSavedId}`}
+          conceptId={conceptId}
+          taskId={task.id}
           currentRevision={currentTask.snapshot.revision}
-          loadFailed={initialAttempts === null}
         />
       )}
     </section>

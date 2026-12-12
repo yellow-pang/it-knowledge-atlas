@@ -2,9 +2,17 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getConcepts, type Concept } from "../lib/concepts.ts";
 import type { State } from "../lib/progress.ts";
-import { orderStudyPath, recommend } from "../lib/study-path.ts";
+import { orderStudyPath, createStudyPlan } from "../lib/study-path.ts";
 
 const concepts = getConcepts();
+const plan = createStudyPlan(concepts);
+function recommend(graph: Concept[], states: State[], today: string) {
+  const index = graph === concepts ? plan : createStudyPlan(graph);
+  const active = states.filter(row => index.byId.has(row.concept_id));
+  const due = active.filter(row => row.next_review_date <= today)
+    .sort((a, b) => a.next_review_date.localeCompare(b.next_review_date));
+  return index.suggest({ learned: active.map(row => row.concept_id), due, dueCount: due.length }, today);
+}
 const today = "2026-12-12";
 const state = (concept_id: string, next_review_date = "2026-12-13"): State => ({
   concept_id,
@@ -78,4 +86,15 @@ test("모든 개념을 평가한 뒤에는 예정일이 온 복습만 추천한�
   const next = recommend(concepts, due, today);
   assert.equal(next?.concept.id, "transaction");
   assert.match(next?.reason ?? "", /2026-12-11/);
+});
+
+test("선행을 건너뛴 평가와 공동 선행 조건이 추천의 후속 개수에 반영된다", () => {
+  const partial = [
+    node("a"), node("b"), node("c"), node("d", "a"), node("e", "a"), node("f", "b", "c"), node("g", "b", "c"),
+  ];
+  assert.equal(recommend(partial, [], today)?.concept.id, "a");
+  assert.equal(recommend(partial, [state("c")], today)?.concept.id, "a");
+  const next = recommend(partial, [state("c"), state("d")], today);
+  assert.equal(next?.concept.id, "b");
+  assert.match(next?.reason ?? "", /후속 개념 2개/);
 });

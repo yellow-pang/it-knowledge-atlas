@@ -1,12 +1,48 @@
 import "server-only";
+import { pageSize } from "./pagination";
 import { getDb } from "./db";
 import { nextReviewDate, REVIEW_RULE_VERSION, type Rating } from "./review";
 
 export type State = { concept_id: string; first_reviewed_at: Date; last_reviewed_at: Date; next_review_date: string; rule_version: string };
-export async function getStates(): Promise<State[]> {
-  const result = await getDb().query<State>("SELECT concept_id, first_reviewed_at, last_reviewed_at, next_review_date::text, rule_version FROM learning_state");
+export type ReviewDate = Pick<State, "concept_id" | "next_review_date">;
+
+export async function getReviewDates(ids: string[]): Promise<ReviewDate[]> {
+  if (!ids.length) return [];
+  const result = await getDb().query<ReviewDate>(
+    "SELECT concept_id, next_review_date::text FROM learning_state WHERE concept_id = ANY($1::text[])",
+    [ids],
+  );
   return result.rows;
 }
+
+export type ProgressSummary = { learned: string[]; dueCount: number; due: ReviewDate[] };
+
+// 추천·집계에는 평가 여부만 필요하다. 복습 날짜는 화면에 표시할 분량만 반환한다.
+export async function getProgressSummary(ids: string[], today: string, limit = 1) {
+  const { rows: [summary] } = await getDb().query<ProgressSummary>(`
+    WITH active AS (
+      SELECT concept_id, next_review_date FROM learning_state WHERE concept_id = ANY($1::text[])
+    )
+    SELECT COALESCE(array_agg(concept_id), ARRAY[]::text[]) AS learned,
+      (count(*) FILTER (WHERE next_review_date <= $2))::int AS "dueCount",
+      COALESCE((SELECT json_agg(item) FROM (
+        SELECT concept_id, next_review_date FROM active WHERE next_review_date <= $2
+        ORDER BY next_review_date, concept_id COLLATE "C" LIMIT $3
+      ) item), '[]') AS due
+    FROM active
+  `, [ids, today, limit]);
+  return summary;
+}
+
+export async function getDuePage(ids: string[], today: string, offset: number) {
+  const { rows } = await getDb().query<ReviewDate>(`
+    SELECT concept_id, next_review_date::text
+    FROM learning_state WHERE concept_id = ANY($1::text[]) AND next_review_date <= $2
+    ORDER BY learning_state.next_review_date, concept_id COLLATE "C" LIMIT $3 OFFSET $4
+  `, [ids, today, pageSize, offset + 1]);
+  return rows;
+}
+
 export class RequestConflict extends Error {}
 export async function saveReview(id: string, conceptId: string, rating: Rating) {
   const client = await getDb().connect();

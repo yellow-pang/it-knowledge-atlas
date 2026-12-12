@@ -1,8 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
-import { practiceChecks, practiceFields, type PracticeAnswer, type PracticeAttempt, type PracticeTaskSnapshot } from "@/lib/practice";
+import { useResource } from "../use-resource";
+import { Disclosure } from "../path/disclosure";
+import { useState } from "react";
+import { practiceChecks, practiceFields, type AttemptSummary, type PracticeAnswer, type PracticeAttempt, type PracticeTaskSnapshot } from "@/lib/practice";
 
 const attemptDate = new Intl.DateTimeFormat("ko-KR", {
   dateStyle: "medium",
@@ -25,11 +26,16 @@ export function AnswerText({ answer }: { answer: PracticeAnswer }) {
   );
 }
 
-function AttemptDetails({ title, attempt }: { title: string; attempt: PracticeAttempt }) {
+function AttemptDetails({ title, url, showPrompt }: { title: string; url: string; showPrompt?: boolean }) {
+  const { data: attempt, error, retry } = useResource<PracticeAttempt>(url);
+  if (!attempt) return (
+    <p role="status">{error ? <>{error} <button onClick={retry}>다시 시도</button></> : "답안을 불러오는 중입니다."}</p>
+  );
   const checkedLabels = practiceChecks.filter(({ key }) => attempt.checks.includes(key)).map(({ label }) => label);
   return (
     <div>
       <h4>{title}</h4>
+      {showPrompt && attempt.taskSnapshot && <StoredPrompt snapshot={attempt.taskSnapshot} />}
       <time dateTime={attempt.submittedAt}>{formatAttemptDate(attempt.submittedAt)}</time>
       <AnswerText answer={attempt} />
       {checkedLabels.length > 0 && <p>점검한 항목 · {checkedLabels.join(", ")}</p>}
@@ -40,7 +46,9 @@ function AttemptDetails({ title, attempt }: { title: string; attempt: PracticeAt
   );
 }
 
-function AttemptSelection({ attempts, compare = true }: { attempts: PracticeAttempt[]; compare?: boolean }) {
+function AttemptSelection({ attempts, url, compare = true, previous }: {
+  attempts: AttemptSummary[]; url: string; compare?: boolean; previous?: boolean;
+}) {
   const [firstId, setFirstId] = useState("");
   const [secondId, setSecondId] = useState("");
   const first = attempts.find(({ id }) => id === firstId) ?? attempts[0];
@@ -72,8 +80,8 @@ function AttemptSelection({ attempts, compare = true }: { attempts: PracticeAtte
         </div>
       )}
       <div className="practice-columns">
-        <AttemptDetails title={second ? "첫 번째 시도" : "저장한 시도"} attempt={first} />
-        {second && <AttemptDetails title="두 번째 시도" attempt={second} />}
+        <AttemptDetails title={second ? "첫 번째 시도" : "저장한 시도"} url={url + "&id=" + first.id} showPrompt={previous} />
+        {second && <AttemptDetails title="두 번째 시도" url={url + "&id=" + second.id} />}
       </div>
     </>
   );
@@ -88,68 +96,50 @@ function StoredPrompt({ snapshot }: { snapshot: PracticeTaskSnapshot }) {
   );
 }
 
-function groupAttempts(attempts: PracticeAttempt[]) {
-  const groups = new Map<string | undefined, PracticeAttempt[]>();
-  for (const attempt of attempts) {
-    const revision = attempt.taskSnapshot?.revision;
-    const group = groups.get(revision);
+function AttemptGroups({ url, currentRevision }: { url: string; currentRevision?: string }) {
+  const { data, error, retry } = useResource<AttemptSummary[]>(url);
+  if (!data) return (
+    <p role="status">{error ? <>{error} <button onClick={retry}>다시 시도</button></> : "시도 목록을 불러오는 중입니다."}</p>
+  );
+  const groups = new Map<string | null, AttemptSummary[]>();
+  for (const attempt of data) {
+    const group = groups.get(attempt.revision);
     if (group) group.push(attempt);
-    else groups.set(revision, [attempt]);
+    else groups.set(attempt.revision, [attempt]);
   }
-  return groups;
-}
-
-export function PracticeHistory({ attempts, currentRevision, loadFailed, initiallyOpen = false }: {
-  attempts: PracticeAttempt[];
-  currentRevision?: string;
-  loadFailed: boolean;
-  initiallyOpen?: boolean;
-}) {
-  const router = useRouter();
-  const [refreshing, startTransition] = useTransition();
-  const groups = groupAttempts(attempts);
-  const current = currentRevision ? groups.get(currentRevision) ?? [] : [];
-  const unknown = groups.get(undefined) ?? [];
-  const previous = Array.from(groups.values()).filter(([{ taskSnapshot }]) => taskSnapshot && taskSnapshot.revision !== currentRevision);
-
+  const unknown = groups.get(null);
   return (
-    <details className="practice-history" open={initiallyOpen || undefined}>
-      <summary>이 과제의 지난 시도</summary>
-      {loadFailed && (
-        <div>
-          <p role="status">저장된 시도를 불러오지 못했습니다.</p>
-          <button
-            type="button"
-            className="practice-button practice-button-secondary"
-            disabled={refreshing}
-            onClick={() => startTransition(() => router.refresh())}
-          >{refreshing ? "불러오는 중…" : "다시 불러오기"}</button>
-        </div>
-      )}
-      {currentRevision && (!loadFailed || current.length > 0) && (
+    <>
+      {currentRevision && (
         <div>
           <h4>현재 문항</h4>
-          <AttemptSelection key={currentRevision} attempts={current} />
+          <AttemptSelection url={url} attempts={groups.get(currentRevision) ?? []} />
         </div>
       )}
-      {previous.map((group) => {
-        const [{ taskSnapshot, submittedAt }] = group;
-        if (!taskSnapshot) return null;
-        return (
-          <details key={taskSnapshot.revision}>
-            <summary>지난 문항 · 최근 시도 {formatAttemptDate(submittedAt)}</summary>
-            <StoredPrompt snapshot={taskSnapshot} />
-            <AttemptSelection attempts={group} />
-          </details>
-        );
-      })}
-      {unknown.length > 0 && (
-        <details>
-          <summary>문항 버전 미상</summary>
+      {Array.from(groups, ([revision, attempts]) => revision && revision !== currentRevision && (
+        <Disclosure key={revision} title={`지난 문항 · 최근 시도 ${formatAttemptDate(attempts[0].submittedAt)}`}>
+          <AttemptSelection url={url} attempts={attempts} previous />
+        </Disclosure>
+      ))}
+      {unknown && (
+        <Disclosure title="문항 버전 미상">
           <p>저장 당시 문항 정보가 없어 답안을 한 건씩 열 수 있습니다.</p>
-          <AttemptSelection attempts={unknown} compare={false} />
-        </details>
+          <AttemptSelection url={url} attempts={unknown} compare={false} />
+        </Disclosure>
       )}
-    </details>
+    </>
+  );
+}
+
+export function PracticeHistory({ conceptId, taskId, currentRevision, initiallyOpen }: {
+  conceptId: string;
+  taskId: string;
+  currentRevision?: string;
+  initiallyOpen?: boolean;
+}) {
+  return (
+    <Disclosure title="이 과제의 지난 시도" className="practice-history" active={initiallyOpen}>
+      <AttemptGroups url={`/api/practice?concept=${conceptId}&task=${taskId}`} currentRevision={currentRevision} />
+    </Disclosure>
   );
 }

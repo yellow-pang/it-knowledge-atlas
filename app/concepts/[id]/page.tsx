@@ -3,8 +3,9 @@ import { seoulDate } from "@/lib/review";
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { notFound } from "next/navigation";
-import { domainLabel, getConcepts } from "@/lib/concepts";
-import { getExamData, getVerifiedExamConnections } from "@/lib/exams";
+import { getCatalog } from "@/lib/catalog";
+import { domainLabel } from "@/lib/concepts";
+import { getVerifiedExamConnections } from "@/lib/exams";
 import { Connections } from "./connections";
 import { ConceptComparison } from "./concept-comparison";
 import { ReviewForm } from "./review-form";
@@ -13,10 +14,9 @@ export const dynamic = "force-dynamic";
 export default async function ConceptPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAuth();
   const { id } = await params;
-  const concepts = getConcepts();
-  const concept = concepts.find((item) => item.id === id);
+  const { byId, exams, links } = getCatalog();
+  const concept = byId.get(id);
   if (!concept) notFound();
-  const exams = getExamData(concepts);
   const { areas, questions } = getVerifiedExamConnections(exams, concept.id);
   const today = seoulDate(new Date());
   return (
@@ -49,7 +49,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
               ))}
               <ConceptComparison table={concept.comparisonTable} />
             </section>
-            <Link className="primary" href={`/practice?concept=${id}`}>
+            <Link prefetch={false} className="primary" href={`/practice?concept=${id}`}>
               본문 가리고 회상하기 →
             </Link>
             <section id="recall" className="recall">
@@ -64,7 +64,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
             </section>
             <ReviewForm conceptId={concept.id} />
             <nav className="quick-actions" aria-label="이어 학습하기">
-              <Link href={`/notes?concept=${id}`}>노트 쓰기</Link>
+              <Link prefetch={false} href={`/notes?concept=${id}`}>노트 쓰기</Link>
               <a href={`/reader.html?pick=${id}`}>오프라인 보관</a>
             </nav>
             <section className="reading">
@@ -151,17 +151,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
               </ul>
             </section>
           </div>
-          <Connections
-            originId={id}
-            concepts={concepts.map(({ id, name, definition, body, relations, comparisonTable }) => ({
-              id,
-              name,
-              definition,
-              body,
-              relations,
-              comparisonTable,
-            }))}
-          />
+          <Connections origin={{ id, name: concept.name }} links={links(concept)} />
         </div>
       </article>
     </main>
