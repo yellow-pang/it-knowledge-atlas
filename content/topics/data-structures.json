@@ -90,5 +90,13 @@
       "topological-sort",
       "dijkstra"
     ]
+  },
+  {
+    "id": "divide-to-sort",
+    "question": "정렬할 자료를 위치로 나누는 방법과 기준값으로 나누는 방법은 어떻게 다를까?",
+    "conceptIds": [
+      "merge-sort",
+      "quick-sort"
+    ]
   }
 ]

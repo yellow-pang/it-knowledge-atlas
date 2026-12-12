@@ -91,5 +91,50 @@
       "sql-view",
       "materialized-view"
     ]
+  },
+  {
+    "id": "sql-result-shape",
+    "question": "중복을 없애고 조건별로 건수를 셀 때 기준은 무엇일까?",
+    "conceptIds": [
+      "sql-distinct",
+      "sql-case",
+      "sql-aggregate-filter"
+    ]
+  },
+  {
+    "id": "join-execution",
+    "question": "같은 두 표에서 같은 짝을 찾는 방법이 왜 여러 가지일까?",
+    "conceptIds": [
+      "nested-loop-join",
+      "hash-join",
+      "merge-join"
+    ]
+  },
+  {
+    "id": "postgres-index-choice",
+    "question": "자주 쓰는 조회에 맞춰 인덱스에 무엇을 담을까?",
+    "conceptIds": [
+      "multicolumn-index",
+      "partial-index",
+      "index-only-scan"
+    ]
+  },
+  {
+    "id": "postgres-query-evidence",
+    "question": "예상 비용이 낮아졌다면 실제 읽기 작업과 대기 시간도 줄었을까?",
+    "conceptIds": [
+      "postgres-analyze",
+      "hypopg",
+      "postgres-explain-buffers"
+    ]
+  },
+  {
+    "id": "app-database-latency",
+    "question": "한 화면을 여는 동안 어떤 조회가 자주 실행되고 어디에서 기다릴까?",
+    "conceptIds": [
+      "keyset-pagination",
+      "pg-stat-statements",
+      "database-connection-pool"
+    ]
   }
 ]

@@ -67,5 +67,41 @@
     "conceptIds": [
       "http-cookie"
     ]
+  },
+  {
+    "id": "detect-correct-retransmit",
+    "question": "전송한 값이 바뀌거나 사라지면 어느 쪽이 어떻게 복구할까?",
+    "conceptIds": [
+      "parity-bit",
+      "repetition-code",
+      "stop-and-wait",
+      "go-back-n"
+    ]
+  },
+  {
+    "id": "deliver-ethernet",
+    "question": "목적지가 다른 네트워크에 있으면 첫 프레임을 누구에게 보낼까?",
+    "conceptIds": [
+      "ethernet-frame",
+      "ethernet-switch",
+      "address-resolution-protocol"
+    ]
+  },
+  {
+    "id": "inside-outside-ip",
+    "question": "여러 기기가 자기 주소를 얻은 뒤 어떻게 한 외부 주소로 통신할까?",
+    "conceptIds": [
+      "dhcp-lease",
+      "network-address-translation"
+    ]
+  },
+  {
+    "id": "subnet-capacity",
+    "question": "주소를 나눌 때 몇 대까지 쓸 수 있고, 경로는 어디까지 합칠 수 있을까?",
+    "conceptIds": [
+      "ipv4-subnetting",
+      "variable-length-subnet-mask",
+      "route-aggregation"
+    ]
   }
 ]

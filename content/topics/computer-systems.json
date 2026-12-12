@@ -112,5 +112,13 @@
       "deadlock",
       "bankers-algorithm"
     ]
+  },
+  {
+    "id": "number-limits",
+    "question": "같은 숫자를 컴퓨터에 담아도 범위를 넘치거나 반올림되는 이유는 무엇일까?",
+    "conceptIds": [
+      "twos-complement",
+      "floating-point"
+    ]
   }
 ]
