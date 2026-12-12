@@ -28,3 +28,13 @@ test("출처와 검증 상태를 검사한다", () => {
   assert.throws(() => parseConcepts([file({ ...base, verification: "verified" })]), /검토 기록/);
   assert.throws(() => parseConcepts([file({ ...base, verification: "unknown" })]), /verification:/);
 });
+test("별칭과 태그는 선택 문자열 배열이다", () => {
+  const [concept] = parseConcepts([file({ ...base, aliases: ["다른 이름"], tags: [] })]);
+  assert.deepEqual(concept.aliases, ["다른 이름"]);
+  assert.deepEqual(concept.tags, []);
+  for (const key of ["aliases", "tags"]) {
+    for (const value of ["다른 이름", null, ["   "], ["태그", 10]]) {
+      assert.throws(() => parseConcepts([file({ ...base, [key]: value })]), new RegExp(`${key}:`));
+    }
+  }
+});

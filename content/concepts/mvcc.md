@@ -2,6 +2,7 @@
 {
   "id": "mvcc",
   "name": "MVCC",
+  "aliases": ["다중 버전 동시성 제어"],
   "domains": [
     "database"
   ],

@@ -64,3 +64,19 @@ export function getExamData(concepts: Pick<Concept, "id">[]): ExamData {
   const dir = join(process.cwd(), "content", "exams");
   return parseExamData(readdirSync(dir).filter(n => n.endsWith(".md")).sort().map(n => ({ name: n, text: readFileSync(join(dir, n), "utf8") })), concepts);
 }
+
+export function getVerifiedExamConnections(exams: ExamData, conceptId: string) {
+  const areas = exams.areaRelations.flatMap(relation => {
+    if (relation.conceptId !== conceptId || relation.verification !== "verified") return [];
+    const area = exams.areas.find(item => item.id === relation.areaId);
+    if (area?.verification !== "verified") return [];
+    const syllabus = exams.syllabi.find(item => item.id === area.syllabusId);
+    return syllabus?.verification === "verified" ? [{ relation, area, syllabus }] : [];
+  });
+  const questions = exams.questionRelations.flatMap(relation => {
+    if (relation.conceptId !== conceptId || relation.verification !== "verified") return [];
+    const paper = exams.papers.find(item => item.id === relation.paperId);
+    return paper?.verification === "verified" ? [{ relation, paper }] : [];
+  });
+  return { areas, questions };
+}

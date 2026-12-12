@@ -2,6 +2,7 @@ import { ConceptSearch } from "./concept-search";
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { getConcepts, type Concept } from "@/lib/concepts";
+import { getExamData, getVerifiedExamConnections } from "@/lib/exams";
 import { getStates, type State } from "@/lib/progress";
 import { seoulDate } from "@/lib/review";
 
@@ -12,7 +13,26 @@ function Cards({ concepts, dates }: { concepts: Concept[]; dates?: Map<string, s
 export default async function Home() {
   await requireAuth();
   const concepts = getConcepts().sort((a, b) => a.id.localeCompare(b.id, "en"));
-  const search = <ConceptSearch concepts={concepts.map(({ id, name, body }) => ({ id, name, body }))} />;
+  const exams = getExamData(concepts);
+  const search = <ConceptSearch concepts={concepts.map(({ id, name, body, aliases, tags }) => {
+    const { areas, questions } = getVerifiedExamConnections(exams, id);
+    const examSources = [
+      ...areas.map(({ area, relation }) => ({
+        id: `area:${area.id}`,
+        label: `${area.source.title} · ${area.name}`,
+        url: area.source.url,
+        review: relation.review,
+      })),
+      ...questions.map(({ paper, relation }) => ({
+        id: `paper:${paper.id}`,
+        label: [exams.tracks.find(track => track.id === paper.trackId)!.name, `제${paper.session}회`,
+          paper.period && `${paper.period}교시`, paper.question && `${paper.question}번`, "공식 문제지"].filter(Boolean).join(" "),
+        url: paper.source.url,
+        review: relation.review,
+      })),
+    ];
+    return { id, name, body, aliases, tags, examSources };
+  })} />;
   let states: State[];
   try { states = await getStates(); } catch {
     return <main className="shell"><header className="site-header"><span className="brand">IT KNOWLEDGE ATLAS</span></header><section className="intro"><h1>학습 기록을 불러오지 못했습니다</h1><p>데이터베이스 연결을 확인한 뒤 새로고침해 주세요. 개념은 아래에서 계속 읽을 수 있습니다.</p></section>{search}<Cards concepts={concepts} /></main>;

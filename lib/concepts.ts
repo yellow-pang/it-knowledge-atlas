@@ -4,6 +4,7 @@ import { join } from "node:path";
 export type Relation = { type: "prerequisite" | "related" | "compare"; id: string };
 export type Concept = {
   id: string; name: string; domains: string[]; definition: string; summary: string;
+  aliases?: string[]; tags?: string[];
   recall: { question: string; answer: string };
   relations: Relation[]; examAreaIds: string[];
   sources: { title: string; url: string; checked: string; scope: string }[];
@@ -33,6 +34,10 @@ export function parseConcepts(files: { name: string; text: string }[]): Concept[
     if (nonempty(data.id) && !idPattern.test(data.id)) fail("id: 영문 소문자, 숫자, 하이픈만 허용합니다.");
     for (const key of ["domains", "examAreaIds"]) {
       if (!Array.isArray(data[key]) || !(data[key] as unknown[]).every((v) => nonempty(v) && idPattern.test(v))) fail(`${key}: ID 문자열 배열이 필요합니다.`);
+    }
+    for (const key of ["aliases", "tags"]) {
+      const values = data[key];
+      if (values !== undefined && (!Array.isArray(values) || !values.every(nonempty))) fail(`${key}: 비어 있지 않은 문자열을 담은 배열이어야 합니다.`);
     }
     if (Array.isArray(data.examAreaIds) && data.examAreaIds.length > 0) fail("examAreaIds: 검증된 시험 영역 연결 기능은 아직 지원하지 않습니다.");
     if (Array.isArray(data.domains) && data.domains.length === 0) fail("domains: 분야가 하나 이상 필요합니다.");

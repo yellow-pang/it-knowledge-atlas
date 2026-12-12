@@ -2,6 +2,7 @@
 {
   "id": "transaction",
   "name": "트랜잭션",
+  "tags": ["계좌 이체"],
   "domains": [
     "database"
   ],
