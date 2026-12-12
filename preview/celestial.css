@@ -1,0 +1,293 @@
+/* 천문도. 공통 C 경로에 조판과 색상만 입힌다. */
+.atlas[data-edition='celestial'] {
+  --ink: #f3eedf;
+  --blue: #efca87;
+  --paper: #0c1828;
+  --muted: #adbbcc;
+  --rule: #324152;
+  --line: #5d7389;
+  --active: transparent;
+  --button-ink: #101c28;
+  --reading: Georgia, 'AppleMyungjo', 'Batang', serif;
+  color-scheme: dark;
+  overflow: clip;
+}
+.atlas[data-edition='celestial'] {
+  & .at-nav {
+    border: none;
+  }
+  & .at-nav .at-wrap {
+    border-bottom: 1px solid var(--rule);
+    height: 68px;
+  }
+  & .at-nav .at-brand {
+    font:
+      normal 32px Georgia,
+      serif;
+    gap: 10px;
+  }
+  & .at-nav .at-wrap .at-brand svg {
+    display: block;
+    color: var(--blue);
+  }
+  & .at-chapter {
+    border-color: #506071;
+    padding: 36px 0 32px;
+    min-height: 236px;
+    overflow: hidden;
+  }
+  & .at-subject {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  & .at-chapter h1 {
+    font-family: var(--reading);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 1.3;
+    margin: 11px 0 22px;
+  }
+  & .at-progress progress {
+    width: 100px;
+    height: 4px;
+    background: #36465a;
+  }
+  & .at-progress progress::-webkit-progress-bar {
+    background: #36465a;
+  }
+  & .at-progress strong {
+    font:
+      italic 18px Georgia,
+      serif;
+    color: var(--ink);
+  }
+  & .star-chart {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 50%;
+    width: 56%;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(to right, transparent, #000 24%, #000 96%, transparent);
+  }
+  & .at-spread {
+    gap: 6%;
+    grid-template-columns: 35% minmax(0, 1fr);
+  }
+  & .at-heading h2 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  & .at-path li + li {
+    border: 0;
+  }
+  & .at-path li::after {
+    display: none;
+  }
+  & .at-path li button {
+    gap: 14px;
+    min-height: 68px;
+  }
+  & .at-path .at-stop {
+    font:
+      17px Georgia,
+      serif;
+    border: 0;
+    border-radius: 0;
+    height: 28px;
+  }
+  & .at-path .at-label {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  & .at-path button > svg {
+    width: 15px;
+  }
+  & .at-path li button[aria-current] .at-stop {
+    background: var(--paper);
+    box-shadow: none;
+    color: var(--blue);
+    font-style: italic;
+    font-size: 21px;
+  }
+  & .at-path li button[aria-current]::before {
+    border-radius: 0;
+    inset: 4px 0 4px 39px;
+    border-block: 1px solid #5e5747;
+    background: linear-gradient(90deg, #eeb46612, transparent);
+  }
+  & .at-path [aria-current] .at-label {
+    font-weight: 700;
+  }
+  & .at-path li + li::before {
+    border-left-width: 1px;
+  }
+  & .at-eyeline {
+    font-weight: 500;
+  }
+  & .at-eyeline span::after {
+    color: #8a795d;
+  }
+  & .at-page h2 {
+    font: 400 clamp(36px, 3.6cqw, 52px)/1.16 var(--reading);
+    letter-spacing: -0.045em;
+    margin: 15px 0;
+  }
+  & .at-page .at-prompt {
+    font-weight: 400;
+    line-height: 1.72;
+    letter-spacing: -0.025em;
+  }
+  & .at-page blockquote {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  & .at-note textarea {
+    margin-top: 11px;
+    line-height: 1.7;
+    background: #122236;
+    border: 1px solid #45566a;
+    border-radius: 3px;
+    padding: 11px 14px;
+    min-height: 96px;
+  }
+  & .at-note textarea:focus {
+    outline: 1px solid var(--blue);
+    box-shadow: none;
+  }
+  & .at-cta {
+    border-radius: 3px;
+    background: #eed29e;
+    justify-content: space-between;
+    min-width: 170px;
+  }
+  & .at-ratings button {
+    border-color: #63778c;
+    border-radius: 3px;
+  }
+  & .at-ratings button:hover {
+    border-color: var(--blue);
+  }
+  & .at-cta:focus-visible {
+    outline-offset: 3px;
+  }
+  & .at-dialog {
+    border-radius: 4px;
+  }
+  & .at-dialog::backdrop {
+    background: #040d19b0;
+  }
+  & .at-dialog small {
+    overflow-wrap: anywhere;
+  }
+  & .at-result span {
+    min-width: 0;
+  }
+  & .connections button {
+    width: 100%;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+    min-height: 50px;
+  }
+  & .connections button small {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  & footer {
+    color: #94a5ba;
+  }
+}
+@container path (max-width:940px) {
+  .atlas[data-edition='celestial'] .at-spread {
+    gap: 4%;
+    grid-template-columns: 39% minmax(0, 1fr);
+  }
+  .atlas[data-edition='celestial'] .at-chapter {
+    min-height: 190px;
+  }
+  .atlas[data-edition='celestial'] .at-path li button {
+    gap: 8px;
+  }
+}
+@container path (max-width:740px) {
+  .atlas[data-edition='celestial'] {
+    & .at-nav .at-wrap {
+      height: 62px;
+    }
+    & .at-nav .at-brand {
+      font-size: 27px;
+      gap: 6px;
+    }
+    & .at-chapter {
+      padding: 22px 0;
+      min-height: 177px;
+    }
+    & .at-chapter h1 {
+      font-size: clamp(24px, 7.3cqw, 32px);
+      line-height: 1.29;
+      margin: 9px 0 12px;
+    }
+    & .star-chart {
+      width: 90%;
+      right: -6%;
+      top: 50%;
+      mask-image: linear-gradient(to right, transparent 26%, #000 40%);
+    }
+    & .star-chart text {
+      display: none;
+    }
+    & .at-progress progress {
+      width: 54px;
+      margin-right: 4px;
+    }
+    & .at-progress {
+      font-size: 12px;
+    }
+    & .at-progress strong {
+      font-size: 16px;
+    }
+    & .at-subject {
+      font-size: 13px;
+    }
+    & .at-path li button {
+      min-height: 58px;
+      gap: 11px;
+    }
+    & .at-path .at-label {
+      font-size: 16px;
+    }
+    & .at-path li button[aria-current]::before {
+      left: 36px;
+    }
+    & .at-cta {
+      padding-inline: 19px;
+    }
+    & .at-page h2 {
+      font-size: 38px;
+    }
+    & .at-back {
+      margin-bottom: 10px;
+    }
+    & .at-note textarea {
+      min-height: 128px;
+    }
+    & .at-actions {
+      margin-top: 21px;
+    }
+  }
+}
+@container path (max-width:360px) {
+  .atlas[data-edition='celestial'] .at-path li button {
+    gap: 7px;
+    min-height: 54px;
+  }
+  .atlas[data-edition='celestial'] .at-path .at-label {
+    font-size: 15px;
+  }
+  .atlas[data-edition='celestial'] .at-chapter {
+    min-height: 163px;
+    padding: 16px 0;
+  }
+}

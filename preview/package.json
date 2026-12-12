@@ -1,0 +1,21 @@
+{
+  "name": "atlas-study-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -h 127.0.0.1 -p 6016 --no-open --disable-telemetry",
+    "build": "storybook build --disable-telemetry",
+    "prepare-data": "node --experimental-strip-types prepare.mjs",
+    "prestorybook": "npm run prepare-data",
+    "prebuild": "npm run prepare-data"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10.6.7",
+    "lucide-react": "1.73.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rollup": "4.64.0",
+    "storybook": "10.6.7",
+    "vite": "7.3.6"
+  }
+}

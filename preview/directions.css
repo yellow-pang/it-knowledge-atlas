@@ -1,0 +1,840 @@
+/* Shared geometry of the six studies. The original C screen keeps its base rules. */
+.atlas:not([data-edition='classic']) {
+  --active: #e9efff;
+  --button-ink: #fff;
+  --line: #b9c5dc;
+}
+.atlas:not([data-edition='classic']) .at-path li + li::before {
+  height: 100%;
+  top: -50%;
+  border-color: var(--line);
+}
+.atlas:not([data-edition='classic']) .at-path li:has(.at-stop svg) + li::before {
+  border-color: var(--blue);
+  border-width: 2px;
+}
+.atlas:not([data-edition='classic']) .at-path [aria-current]::before {
+  background: var(--active);
+}
+.atlas:not([data-edition='classic']) .at-path [aria-current] .at-stop,
+.atlas:not([data-edition='classic']) .at-cta {
+  color: var(--button-ink);
+}
+.atlas:not([data-edition='classic']) .at-cta:hover {
+  background: var(--blue);
+  filter: brightness(0.91);
+}
+.atlas:not([data-edition='classic']) .at-ratings button:hover {
+  background: var(--active);
+}
+.atlas:not([data-edition='classic']) .at-chapter h1 {
+  position: relative;
+  z-index: 1;
+}
+.atlas:not([data-edition='classic']) .at-page .at-text,
+.atlas:not([data-edition='classic']) .at-page .at-key {
+  color: var(--ink);
+}
+.atlas:not([data-edition='classic']) :is(.at-page, .at-index) {
+  min-width: 0;
+}
+.atlas:not([data-edition='classic']) .at-cta {
+  gap: 16px;
+}
+.atlas .chapter-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  pointer-events: none;
+  z-index: -1;
+}
+.chapter-art svg {
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+.atlas:not([data-edition='classic']) .at-brand svg {
+  display: none;
+}
+.atlas:not([data-edition='classic']) .at-nav .at-brand {
+  letter-spacing: -0.035em;
+}
+.atlas:not([data-edition='classic']) .at-nav .at-wrap {
+  font-size: 14px;
+}
+.atlas:not([data-edition='classic']) .at-page .at-eyeline span {
+  color: inherit;
+}
+.atlas:not([data-edition='classic']) .at-subject::before {
+  display: none;
+}
+.atlas:not([data-edition='classic']) .at-note textarea {
+  color: var(--ink);
+}
+.atlas:not([data-edition='classic']) .at-note textarea::placeholder {
+  color: var(--muted);
+}
+.atlas:not([data-edition='classic']) .at-brand {
+  color: inherit;
+}
+@container path (max-width:740px) {
+  .atlas:not([data-edition='classic']) .at-chapter h1 {
+    font-size: clamp(24px, 7.6cqw, 32px);
+    line-height: 1.19;
+  }
+  .atlas:not([data-edition='classic']) .at-path li button {
+    min-height: 57px;
+  }
+  .atlas:not([data-edition='classic']) .at-nav .at-wrap {
+    gap: 16px;
+  }
+  .atlas:not([data-edition='classic']) .at-continue {
+    margin-top: 18px;
+  }
+  .atlas:not([data-edition='classic']) .at-spread {
+    padding-bottom: 18px;
+  }
+  .atlas:not([data-edition='classic']) footer {
+    padding: 14px 0 17px;
+  }
+}
+/* 01 — A typeset table of contents */
+[data-edition='book'] {
+  --ink: #23282e;
+  --blue: #26428d;
+  --paper: #faf6eb;
+  --muted: #626056;
+  --rule: #c9c3b5;
+  --reading-font: Georgia, 'AppleMyungjo', 'Nanum Myeongjo', 'Batang', serif;
+}
+.atlas[data-edition='book'] {
+  --active: transparent;
+  --line: #beb49e;
+}
+[data-edition='book'] .at-nav {
+  border: none;
+}
+[data-edition='book'] .at-nav .at-wrap {
+  border-bottom: 3px double var(--ink);
+}
+[data-edition='book'] .at-nav .at-brand {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 32px;
+}
+[data-edition='book'] .at-subject {
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
+[data-edition='book'] .at-chapter {
+  border-bottom: 1px solid var(--ink);
+}
+[data-edition='book'] .at-chapter h1,
+[data-edition='book'] .at-prompt,
+[data-edition='book'] .at-page .at-text,
+[data-edition='book'] .at-label {
+  font-family: var(--reading-font);
+  font-weight: 500;
+}
+[data-edition='book'] .at-chapter h1 {
+  font-weight: 600;
+  letter-spacing: -0.075em;
+}
+.folio-number {
+  font:
+    italic clamp(100px, 26cqw, 164px)/0.95 'Times New Roman',
+    serif;
+  color: #254285;
+  letter-spacing: -0.09em;
+  display: flex;
+  align-items: baseline;
+  padding-right: 0.07em;
+}
+.folio-number i {
+  font:
+    400 15px 'AppleMyungjo',
+    serif;
+  letter-spacing: 0;
+  margin-inline: 5px;
+}
+[data-edition='book'] .at-progress progress {
+  display: none;
+}
+[data-edition='book'] .at-progress strong {
+  font:
+    italic 19px Georgia,
+    serif;
+  color: var(--blue);
+}
+[data-edition='book'] .at-heading h2 {
+  font: 600 17px var(--reading-font);
+}
+[data-edition='book'] .at-path li + li {
+  border: none;
+}
+[data-edition='book'] .at-path li::after {
+  display: none;
+}
+[data-edition='book'] .at-path .at-stop,
+[data-edition='book'] .at-path [aria-current] .at-stop {
+  border: none;
+  font:
+    italic 18px Georgia,
+    serif;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--blue) !important;
+  box-shadow: none;
+}
+[data-edition='book'] .at-path [aria-current] .at-stop::after {
+  content: '';
+  position: absolute;
+  width: 23px;
+  top: calc(50% + 15px);
+  border-bottom: 2px solid #ad4d30;
+}
+[data-edition='book'] .at-path button > svg {
+  display: none;
+}
+[data-edition='book'] .at-label {
+  font-size: 17px;
+}
+[data-edition='book'] .at-path button::after {
+  content: '';
+  flex: 1;
+  min-width: 5px;
+  border-bottom: 1px dotted #958b77;
+  align-self: center;
+  margin-top: 8px;
+}
+[data-edition='book'] .at-path small {
+  order: 2;
+}
+[data-edition='book'] .at-path [aria-current] .at-label {
+  font-size: 20px;
+  font-style: italic;
+}
+[data-edition='book'] .at-cta {
+  border-radius: 0;
+}
+[data-edition='book'] .at-note textarea {
+  font-family: var(--reading-font);
+}
+/* 02 — offset print and a Swiss index */
+.atlas[data-edition='swiss'] {
+  --paper: white;
+  --ink: #101317;
+  --blue: #1439d6;
+  --muted: #414753;
+  --rule: #afb3ba;
+  --active: #111317;
+  --line: #14191f;
+}
+[data-edition='swiss'] .at-nav {
+  background: #153ee5;
+  border: none;
+  color: white;
+}
+[data-edition='swiss'] .at-nav button:hover {
+  color: #ffdf8b;
+}
+[data-edition='swiss'] .at-nav .at-brand {
+  font:
+    950 27px Arial,
+    sans-serif;
+  text-transform: uppercase;
+}
+[data-edition='swiss'] .at-chapter,
+[data-edition='pixel'] .at-chapter {
+  clip-path: inset(0 -100vw);
+}
+[data-edition='swiss'] .at-chapter {
+  color: white;
+  background: #153ee5;
+  box-shadow: 0 0 0 100vw #153ee5;
+  border: none;
+}
+[data-edition='swiss'] .at-chapter h1 {
+  font-weight: 900;
+  letter-spacing: -0.07em;
+}
+[data-edition='swiss'] .at-chapter :is(.at-subject, .at-progress, .at-progress strong) {
+  color: white;
+}
+[data-edition='swiss'] .at-progress progress::-webkit-progress-bar {
+  background: #6382fa;
+}
+[data-edition='swiss'] .at-progress progress::-webkit-progress-value {
+  background: white;
+}
+[data-edition='swiss'] .chapter-art {
+  width: 44%;
+  top: 5%;
+  bottom: 10%;
+}
+[data-edition='swiss'] .at-heading h2 {
+  font-weight: 900;
+}
+[data-edition='swiss'] .at-path ol {
+  border-block: 2px solid #111;
+}
+[data-edition='swiss'] .at-path li::after {
+  display: none;
+}
+[data-edition='swiss'] .at-path li button {
+  padding: 0 8px;
+}
+[data-edition='swiss'] .at-path li + li::before {
+  left: 24px;
+}
+[data-edition='swiss'] .at-path .at-stop {
+  font:
+    800 16px Arial,
+    sans-serif;
+  color: #111;
+  border: 0;
+  border-radius: 0;
+}
+[data-edition='swiss'] .at-path [aria-current] .at-stop {
+  color: white;
+  background: var(--ink);
+  box-shadow: none;
+}
+[data-edition='swiss'] .at-path [aria-current]::before {
+  inset: 0;
+  border-radius: 0;
+}
+[data-edition='swiss'] .at-path [aria-current] :is(.at-label, small) {
+  color: white;
+}
+[data-edition='swiss'] .at-path [aria-current] > svg {
+  color: #ff6436;
+}
+[data-edition='swiss'] .at-path .at-label {
+  font-weight: 800;
+}
+[data-edition='swiss'] .at-page h2 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  letter-spacing: -0.07em;
+}
+[data-edition='swiss'] .at-cta {
+  border-radius: 0;
+  justify-content: space-between;
+}
+[data-edition='swiss'] .at-cta svg {
+  width: 23px;
+  height: 23px;
+}
+[data-edition='swiss'] .at-eyeline span {
+  font:
+    800 20px Arial,
+    sans-serif;
+}
+[data-edition='swiss'] .at-note textarea {
+  background: #f1f3fc;
+  padding: 0 12px;
+}
+/* 03 — an astronomical field chart */
+.atlas[data-edition='night'] {
+  --paper: #101527;
+  --blue: #a3c7ff;
+  --ink: #f5f7ff;
+  --muted: #b5bfd7;
+  --rule: #303b56;
+  --active: #202d50;
+  --line: #4b628e;
+  --button-ink: #0e1b37;
+  color-scheme: dark;
+}
+[data-edition='night'] .at-nav {
+  border: 0;
+}
+[data-edition='night'] .at-nav .at-brand {
+  font:
+    400 20px Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+}
+[data-edition='night'] .at-brand::before {
+  content: '✦';
+  font-size: 22px;
+  color: #ffdfad;
+  margin-right: 5px;
+}
+[data-edition='night'] .at-chapter {
+  border-color: var(--rule);
+}
+[data-edition='night'] .at-chapter h1 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+[data-edition='night'] .chapter-art {
+  right: 0;
+  width: 50%;
+  inset-block: -6%;
+  overflow: hidden;
+}
+[data-edition='night'] .at-progress progress::-webkit-progress-bar {
+  background: #344469;
+}
+[data-edition='night'] .at-progress progress::-webkit-progress-value {
+  background: #f8d7a3;
+}
+[data-edition='night'] .at-path li + li {
+  border: 0;
+}
+[data-edition='night'] .at-path li::after {
+  display: none;
+}
+[data-edition='night'] .at-path .at-stop {
+  border-color: #596989;
+}
+[data-edition='night'] .at-path [aria-current] .at-stop {
+  box-shadow:
+    0 0 0 4px #19233e,
+    0 0 0 5px #617dc4,
+    0 0 19px #5e81ff87;
+}
+[data-edition='night'] .at-path [aria-current]::before {
+  border-radius: 30px;
+}
+[data-edition='night'] .at-cta {
+  border-radius: 30px;
+}
+[data-edition='night'] .at-page h2 {
+  font-weight: 500;
+}
+[data-edition='night'] .at-page blockquote {
+  color: var(--blue);
+}
+[data-edition='night'] .at-ratings button {
+  border-color: var(--line);
+}
+[data-edition='night'] .at-note textarea {
+  background: repeating-linear-gradient(transparent 0 37px, #354261 37px 38px);
+}
+@container path (max-width:740px) {
+  [data-edition='night'] .chapter-art {
+    right: -4%;
+    width: 57%;
+  }
+  [data-edition='book'] .at-chapter {
+    padding: 21px 0 17px;
+  }
+  [data-edition='swiss'] .at-chapter {
+    padding: 14px 0 22px;
+  }
+  [data-edition='swiss'] .at-nav .at-wrap {
+    height: 54px;
+  }
+}
+/* 04 — two-tone landscape print */
+.atlas[data-edition='mountain'] {
+  --ink: #193550;
+  --muted: #546574;
+  --paper: #fffaf0;
+  --blue: #1d4877;
+  --rule: #d0d4cd;
+  --line: #577593;
+  --active: #e3ecf0;
+}
+[data-edition='mountain'] .at-nav {
+  border: 0;
+}
+[data-edition='mountain'] .at-brand {
+  font:
+    italic 700 30px Georgia,
+    serif;
+}
+[data-edition='mountain'] .at-brand::before {
+  content: '';
+  background: #e4804a;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+[data-edition='mountain'] .at-chapter {
+  overflow: hidden;
+  background: #f4efd9;
+  padding: 32px;
+  border: 0;
+  min-height: 238px;
+  border-radius: 4px;
+}
+[data-edition='mountain'] .chapter-art {
+  width: min(72%, 660px);
+  inset: 0 0 0 auto;
+}
+[data-edition='mountain'] .chapter-art svg {
+  overflow: visible;
+}
+@container path (min-width:741px) {
+  [data-edition='mountain'] .at-chapter {
+    align-items: start;
+    padding: 19px 32px 72px;
+  }
+  [data-edition='mountain'] .at-chapter h1 {
+    margin: 5px 0 9px;
+    font-size: clamp(32px, 3cqw, 39px);
+  }
+  [data-edition='pixel'] .at-chapter h1 {
+    font-size: clamp(32px, 3.1cqw, 39px);
+    margin-top: 6px;
+  }
+}
+[data-edition='mountain'] .at-chapter h1 {
+  font-family: 'AppleMyungjo', 'Batang', serif;
+  font-weight: 700;
+  max-width: 6em;
+}
+[data-edition='mountain'] .at-progress progress {
+  display: none;
+}
+[data-edition='mountain'] .at-path li + li {
+  border: none;
+}
+[data-edition='mountain'] .at-path li::after {
+  display: none;
+}
+[data-edition='mountain'] .at-path li + li::before {
+  border-left-style: dashed;
+}
+[data-edition='mountain'] .at-path .at-stop {
+  border: 1px solid #7c90a3;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+[data-edition='mountain'] .at-path [aria-current] .at-stop {
+  background: #b84922;
+  border-color: #b84922;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+[data-edition='mountain'] .at-path [aria-current]::before {
+  border-radius: 25px 3px 3px 25px;
+}
+[data-edition='mountain'] .at-cta {
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 3px #1d4877,
+    inset 0 0 0 4px #87a1b6;
+}
+[data-edition='mountain'] .at-page .at-prompt {
+  font-family: 'AppleMyungjo', 'Batang', serif;
+}
+[data-edition='mountain'] .at-eyeline span,
+[data-edition='pixel'] .at-eyeline span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font:
+    bold 16px Georgia,
+    serif;
+  border-radius: 50%;
+  background: #b84922;
+  color: white !important;
+}
+[data-edition='mountain'] .at-eyeline span::after,
+[data-edition='pixel'] .at-eyeline span::after {
+  display: none;
+}
+/* 05 — coastal pixel game */
+.atlas[data-edition='pixel'] {
+  --paper: #fffdf4;
+  --ink: #142e66;
+  --muted: #44567c;
+  --blue: #1c48c1;
+  --rule: #c3cce0;
+  --active: #ffdf65;
+  --button-ink: white;
+  --line: #19376b;
+}
+[data-edition='pixel'] .at-nav {
+  background: #b9e6ff;
+  border: none;
+}
+[data-edition='pixel'] .at-nav .at-brand {
+  font:
+    900 23px 'Courier New',
+    monospace;
+  text-transform: uppercase;
+  text-shadow: 2px 2px white;
+}
+[data-edition='pixel'] .at-brand::before {
+  content: '';
+  background: #f36344;
+  box-shadow:
+    4px 0 #f36344,
+    8px 0 #f36344,
+    0 4px #f36344;
+  width: 4px;
+  height: 4px;
+  margin: -10px 8px 0 0;
+}
+[data-edition='pixel'] .at-chapter {
+  background: #b9e6ff;
+  box-shadow: 0 0 0 100vw #b9e6ff;
+  border: 0;
+  min-height: 270px;
+  align-items: start;
+  padding-top: 12px;
+}
+[data-edition='pixel'] .chapter-art {
+  inset: 0 calc(50% - 50cqw) 0 auto;
+  width: 100cqw;
+  background: linear-gradient(transparent 69.23%, #446eec 69.23% 82.05%, #2b51cb 82.05%);
+}
+[data-edition='pixel'] .chapter-art svg {
+  margin-left: auto;
+  width: min(68%, 600px);
+}
+[data-edition='pixel'] .at-chapter h1 {
+  font-weight: 900;
+  text-shadow: 2px 2px #fff;
+  max-width: 6em;
+  margin-bottom: 8px;
+}
+[data-edition='pixel'] .at-progress {
+  color: #183466;
+}
+[data-edition='pixel'] .at-progress progress {
+  height: 11px;
+  border: 2px solid var(--ink);
+  width: 92px;
+}
+[data-edition='pixel'] .at-progress progress::-webkit-progress-bar {
+  background: white;
+}
+[data-edition='pixel'] .at-progress progress::-webkit-progress-value {
+  background: #ffb830;
+}
+[data-edition='pixel'] .at-path .at-stop,
+[data-edition='pixel'] .at-path [aria-current] .at-stop {
+  border-radius: 1px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px var(--ink);
+  font:
+    700 15px 'Courier New',
+    monospace;
+  height: 29px;
+  min-width: 29px;
+}
+[data-edition='pixel'] .at-path [aria-current]::before {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px var(--ink);
+}
+[data-edition='pixel'] .at-path li + li {
+  border: 0;
+}
+[data-edition='pixel'] .at-path li + li::before {
+  left: 14px;
+  border-left: 3px dotted var(--ink);
+}
+[data-edition='pixel'] .at-path li::after {
+  display: none;
+}
+[data-edition='pixel'] .at-path [aria-current] :is(.at-label, small) {
+  color: var(--ink);
+}
+[data-edition='pixel'] .at-cta,
+[data-edition='pixel'] .at-ratings button {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  border-radius: 2px;
+}
+[data-edition='pixel'] .at-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+[data-edition='pixel'] .at-page h2,
+[data-edition='pixel'] .at-eyeline span {
+  font-family: 'Courier New', 'Apple SD Gothic Neo', monospace;
+  font-weight: 800;
+}
+[data-edition='pixel'] .at-note textarea {
+  border: 2px solid var(--ink);
+  padding: 0 10px;
+  background: white;
+}
+[data-edition='pixel'] .at-eyeline span {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px var(--ink);
+  background: var(--blue);
+}
+/* 06 — translucent layers, grouped controls */
+.atlas[data-edition='glass'] {
+  --paper: #f1f4fa;
+  --ink: #121c32;
+  --muted: #59637a;
+  --blue: #2454db;
+  --line: #c4d2f1;
+  --rule: #d9dfea;
+  --active: #eaf0ff;
+}
+[data-edition='glass'] .at-nav {
+  border: none;
+}
+[data-edition='glass'] .at-brand {
+  font:
+    800 26px system-ui,
+    sans-serif;
+}
+[data-edition='glass'] .at-nav button:last-child {
+  background: white;
+  border-radius: 100%;
+}
+[data-edition='glass'] .at-chapter {
+  background: linear-gradient(118deg, #fff 10%, #ebf3ff 64%, #d3e4ff);
+  border: 1px solid white;
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 7px 18px #19377308;
+}
+[data-edition='glass'] .at-chapter h1 {
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+[data-edition='glass'] .chapter-art {
+  inset: 6% 1% 1% auto;
+  filter: drop-shadow(0 9px 9px #0c4cd12b);
+}
+[data-edition='glass'] .at-progress progress {
+  border-radius: 10px;
+  overflow: hidden;
+  height: 7px;
+  width: 95px;
+}
+[data-edition='glass'] .at-path ol,
+[data-edition='glass'] .at-page {
+  border-radius: 20px;
+  background: white;
+  border: none;
+  padding: 7px 18px;
+  box-shadow: 0 5px 12px #19377306;
+}
+[data-edition='glass'] .at-page {
+  padding: 25px 32px;
+}
+[data-edition='glass'] .at-path .at-stop {
+  background: #f0f3f8;
+  border: none;
+  border-radius: 11px;
+  font:
+    bold 14px system-ui,
+    sans-serif;
+}
+[data-edition='glass'] .at-path li::after {
+  background: white;
+}
+[data-edition='glass'] .at-path [aria-current] .at-stop {
+  box-shadow: 0 3px 6px #003bdb36;
+  background: linear-gradient(#4f83ff, #1243dd);
+}
+[data-edition='glass'] .at-path [aria-current]::before {
+  border-radius: 13px;
+}
+[data-edition='glass'] .at-cta {
+  border-radius: 17px;
+  background: linear-gradient(175deg, #447aff, #1440cf);
+  box-shadow: 0 4px 10px #003bdb26;
+}
+[data-edition='glass'] .at-page h2 {
+  font-family: system-ui, sans-serif;
+}
+[data-edition='glass'] .at-note textarea {
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+@container path (max-width:740px) {
+  [data-edition='mountain'] .at-chapter {
+    margin: 0 -5.55%;
+    padding: 18px 5.55% 59px;
+    min-height: 188px;
+    border-radius: 0;
+  }
+  [data-edition='mountain'] .chapter-art {
+    width: 100%;
+  }
+  [data-edition='mountain'] .at-chapter h1 {
+    margin: 4px 0 7px;
+    font-size: clamp(23px, 6.5cqw, 29px) !important;
+  }
+  [data-edition='mountain'] .at-progress {
+    font-size: 12px;
+  }
+  [data-edition='pixel'] .at-chapter {
+    padding: 7px 0 0;
+    min-height: 192px;
+  }
+  [data-edition='pixel'] .chapter-art svg {
+    width: 100%;
+  }
+  [data-edition='pixel'] .at-chapter h1 {
+    font-size: clamp(22px, 6.7cqw, 30px) !important;
+    margin-top: 4px;
+  }
+  [data-edition='pixel'] .at-progress {
+    font-size: 12px;
+  }
+  [data-edition='pixel'] .at-progress progress {
+    width: 61px;
+    margin-right: 3px;
+  }
+  [data-edition='glass'] .at-chapter {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  [data-edition='glass'] .chapter-art {
+    width: 45%;
+    inset: 0 0 8% auto;
+  }
+  [data-edition='glass'] .at-chapter h1 {
+    font-size: clamp(22px, 6.5cqw, 31px) !important;
+  }
+  [data-edition='glass'] .at-path ol {
+    margin-top: 10px;
+    padding: 4px 14px;
+  }
+  [data-edition='glass'] .at-path .at-label {
+    font-size: 15px;
+  }
+  [data-edition='glass'] .at-page {
+    padding: 12px 18px 26px;
+  }
+  [data-edition='glass'] .at-nav button:last-child {
+    min-height: 34px;
+    width: 34px;
+    margin: 0;
+  }
+}
+@container path (max-width:360px) {
+  .atlas:not([data-edition='classic']) .at-nav .at-wrap {
+    gap: 11px;
+  }
+  .atlas:not([data-edition='classic']) .at-path li button {
+    min-height: 52px;
+    gap: 7px;
+  }
+  .atlas:not([data-edition='classic']) .at-path .at-label {
+    font-size: 14px;
+  }
+  [data-edition='glass'] .at-path ol {
+    padding-inline: 10px;
+  }
+  [data-edition='glass'] .at-path li button > svg {
+    display: none;
+  }
+  [data-edition='book'] .folio-number {
+    font-size: 81px;
+  }
+  [data-edition='swiss'] .chapter-art {
+    width: 42%;
+  }
+}
