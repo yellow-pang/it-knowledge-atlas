@@ -32,13 +32,19 @@
       "title": "PostgreSQL 18 · Window Functions",
       "scope": "파티션 내 상대적 위치의 값과 대상 행이 없을 때의 기본값",
       "checked": "2026-12-12"
+    },
+    {
+      "title": "PostgreSQL 18 · Window Functions Tutorial",
+      "url": "https://www.postgresql.org/docs/18/tutorial-window.html",
+      "scope": "WHERE 필터와 윈도 계산의 순서, 바깥 조회의 역할",
+      "checked": "2026-12-12"
     }
   ],
   "verification": "needs_review",
   "aiAssistance": "AI가 원자료와 대조해 설명·예시·회상 문답을 작성함. 사람의 독립 검토 전.",
   "recall": {
-    "question": "계좌별로 입금 직전 잔액을 구합니다. 두 입금 시각이 같고 거래 번호가 실제 순서대로 증가합니다. 어떤 기준으로 나누고 정렬할까요?",
-    "answer": "계좌 번호로 나누고 입금 시각과 거래 번호의 오름차순으로 정렬합니다. 모든 잔액 변동이 기록돼 있어야 앞 행의 잔액을 직전 잔액으로 해석할 수 있습니다."
+    "question": "각 거래 뒤의 잔액이 기록된 표에서 계좌별로 입금 직전 잔액을 구합니다. 거래 시각이 같을 때는 거래 번호가 실제 순서를 나타냅니다. 어떤 순서로 정렬하고 입금만 골라야 할까요?",
+    "answer": "계좌별로 모든 입출금을 거래 시각과 거래 번호 순으로 정렬해 LAG로 직전 잔액을 구합니다. 그다음 바깥 조회에서 입금만 남깁니다. 먼저 WHERE로 입금만 고르면 중간 출금이 빠져 직전 입금의 잔액이 나옵니다."
   }
 }
 ---

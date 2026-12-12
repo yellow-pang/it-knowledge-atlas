@@ -36,7 +36,7 @@
   "aiAssistance": "AI가 출처와 대조하며 설명과 연습 문답을 작성함. 사람 검토 전.",
   "recall": {
     "question": "기존 이미지의 alt 속성만 바뀔 때 기록하려면 어떤 설정을 고를까요?",
-    "answer": "속성 관찰을 켜고 attributeFilter를 alt로 제한합니다. 하위 이미지도 포함하려면 subtree를 함께 켭니다."
+    "answer": "속성 관찰을 켜고 attributeFilter에 ['alt']처럼 속성 이름을 배열로 전달합니다. 하위 이미지도 포함하려면 subtree를 함께 켭니다."
   }
 }
 ---
