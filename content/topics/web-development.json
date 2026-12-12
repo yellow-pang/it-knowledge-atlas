@@ -1,0 +1,47 @@
+[
+  {
+    "id": "http-contract",
+    "question": "서버는 경로와 본문에서 무엇을 읽고 어떤 필드만 돌려줄까?",
+    "conceptIds": [
+      "api-path-query",
+      "api-request-body",
+      "api-response-model"
+    ]
+  },
+  {
+    "id": "check-input",
+    "question": "입력값이 빠졌거나 모르는 키가 섞였을 때 어떻게 처리할까?",
+    "conceptIds": [
+      "runtime-validation",
+      "optional-nullable",
+      "unknown-object-keys"
+    ]
+  },
+  {
+    "id": "wire-evolution",
+    "question": "예전 앱이 저장한 이진 메시지를 새 앱도 같은 뜻으로 읽을 수 있을까?",
+    "conceptIds": [
+      "protobuf-field-number",
+      "protobuf-presence",
+      "protobuf-reserved"
+    ]
+  },
+  {
+    "id": "flow-control",
+    "question": "긴 파일을 한글이 깨지지 않게 읽고 쓰기 속도와 완료 시점을 어떻게 판단할까?",
+    "conceptIds": [
+      "stream-decoding",
+      "stream-backpressure",
+      "stream-pipeline"
+    ]
+  },
+  {
+    "id": "list-state",
+    "question": "목록의 첫 행을 지우면 합계와 입력 중인 값은 어떻게 될까?",
+    "conceptIds": [
+      "reactive-state",
+      "derived-state",
+      "keyed-list"
+    ]
+  }
+]
