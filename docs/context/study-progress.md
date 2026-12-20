@@ -1,6 +1,13 @@
 # 개인 학습 서비스 작업 기록
 
-2026-12-12 인수인계 · [비전](../vision.md) · [MVP](../mvp.md) · [디자인](../../DESIGN.md) · [검증 역할](../../AGENTS.md)
+2026-12-20 · [최신 인수인계와 다음 작업](latest.md) · [비전](../vision.md) · [MVP](../mvp.md) · [디자인](../../DESIGN.md) · [검증 역할](../../AGENTS.md)
+
+## 2026-12-20 새 세션 준비 · 저장소와 운영 버전 대조
+
+- 로컬과 GitHub main은 `e44415d`로 일치했다. 7차 확장 `56686aa` 이후에는 인수인계 커밋만 있었다. [해당 커밋의 CI](https://github.com/yellow-pang/it-knowledge-atlas/actions/runs/48987750509) 성공을 재확인했다. 이번 `npm run content:check` 결과는 1,030편, 342개 질문 묶음, 출제기준 2개다. 아래 단위·통합·빌드 결과는 12월 12일 기록이다.
+- `bash scripts/atlas-agent.sh status`에서 자동 배포 활성, 앱·DB 정상 응답을 확인했다. 실행 이미지의 커밋은 `e641325`이고 컨테이너의 학습 원본은 6편이다. 설치된 배포 도구의 버전과 구별한다. 외부 접속과 로그인 후 기록은 이번에 확인하지 않았다.
+- [자동 배포](../feature-operations.md#main-자동-배포)의 최근 로그에서 `e44415d`에 대해 호환성 검토 대기를 확인했다. 실행 버전은 해당 커밋의 조상이며 두 버전 사이의 배포 검토 대상 경로에서 [복습 이력 색인](../../migrations/1797000003000_history_index.js)만 추가됐다. 승인이나 운영 변경은 실행하지 않았다.
+- 다음 세션의 우선 후보를 격리 DB의 구버전 → 신버전 → 구버전 호환성 검증으로 조정했다. 복귀 시 DB가 유지되기 때문이다. 이미 운영 버전 차이가 해소됐으면 [#35](https://github.com/yellow-pang/it-knowledge-atlas/issues/35)의 실기기·접근성 확인과 8차 자료 후보를 점검한다. [#11](https://github.com/yellow-pang/it-knowledge-atlas/issues/11)의 재부팅 복구는 별도 승인 대상으로 남겼다. 두 이슈 모두 조회 시점에 열려 있었다.
 
 ## 2026-12-12 모델과 공개 프로젝트 실습 · 로컬 앱
 
