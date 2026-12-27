@@ -13,6 +13,7 @@ case "$action" in
 esac
 env_file=${ATLAS_ENV_FILE:-$root/.env.production}
 state="$HOME/Library/Application Support/ITKnowledgeAtlas/state"
+pending="$state/pending-review"
 mkdir -p "$state"
 [[ -f "$env_file" && ! -L "$env_file" ]] || fail "운영 환경 파일이 필요합니다."
 [[ -z "${DOCKER_HOST:-}" && -z "${DOCKER_CONTEXT:-}" ]] || fail "Docker 원격 재지정을 해제하세요."
@@ -61,11 +62,47 @@ current_image() {
 revision() {
   docker --host "$host" image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$1"
 }
+read_running_image() {
+  image_id=$(current_image) || fail "실행 중인 운영 앱이 없습니다."
+  running=$(revision "$image_id")
+  [[ "$running" =~ ^[0-9a-f]{40}$ ]] || running=""
+}
+
+# 대기 기록은 같은 검토를 반복하지 않을 때만 쓴다. 승인이나 배포 성공의 근거가 될 수 없다.
+read_pending_review() {
+  local saved_image saved_commit
+  [[ -f "$pending" ]] || return 1
+  read -r saved_image saved_commit review_sha review_reason < "$pending" || return 1
+  [[ "$saved_image" == "$image_id" && "$saved_commit" == "${running:-unknown}" &&
+     "$review_sha" =~ ^[0-9a-f]{40}$ && "$review_sha" != "$running" ]] || return 1
+  case "$review_reason" in
+    initial|history|schema) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+show_review() {
+  local description
+  case "$1" in
+    initial) description="실행 커밋 미확인" ;;
+    history) description="커밋 이력 변경" ;;
+    schema) description="DB 또는 배포 설정 변경" ;;
+  esac
+  printf '호환성 승인 대기 (%s) %s · 검토 후 approve에 이 SHA를 지정하면 배포를 시작합니다.\n' "$description" "$2"
+}
+wait_for_review() {
+  local tmp
+  tmp=$(mktemp "$state/pending-review.XXXXXX")
+  printf '%s %s %s %s\n' "$image_id" "${running:-unknown}" "$sha" "$1" > "$tmp"
+  mv "$tmp" "$pending"
+  show_review "$1" "$sha"
+  exit 0
+}
 if [[ "$action" == status ]]; then
   compose ps --format '{{.Service}} {{.State}} {{.Health}}'
   db_ready && app_ready || fail "Atlas DB 또는 앱 연결을 확인하세요."
-  label=$(revision "$(current_image)")
-  printf '실행 이미지 커밋 %s\n' "${label:-기록 없음}"
+  read_running_image
+  printf '실행 이미지 커밋 %s\n' "${running:-기록 없음}"
+  if read_pending_review; then show_review "$review_reason" "$review_sha"; fi
   if [[ -d "$state/lock" ]]; then echo "배포 잠금 있음. 실행 중인 작업을 확인하세요."; fi
   if [[ -f "$state/blocked" ]]; then printf '자동 재배포 보류 %s\n' "$(cat "$state/blocked")"; fi
   printf '%s\n' "로컬 DB·앱 응답 정상. 외부 Tunnel과 로그인 후 기록은 별도 확인하세요."
@@ -73,6 +110,19 @@ if [[ "$action" == status ]]; then
 fi
 mkdir "$state/lock" 2>/dev/null || fail "다른 운영 작업이 진행 중이거나 잠금이 남아 있습니다."
 trap 'rmdir "$state/lock"' EXIT
+repo=yellow-pang/it-knowledge-atlas
+remote_main() { gh api "repos/$repo/git/ref/heads/main" --jq .object.sha; }
+if [[ "$action" != rollback ]]; then read_running_image; fi
+if [[ "$action" == auto ]]; then
+  sha=$(remote_main) || fail "main 조회 실패"
+  [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || fail "main 조회 실패"
+  if read_pending_review && [[ "$review_sha" == "$sha" ]]; then
+    [[ -n "${ATLAS_SCHEMA_COMPATIBLE:-}" ]] || exit 0
+  elif [[ -f "$pending" ]]; then
+    rm -f "$pending"
+  fi
+  if [[ -n "${ATLAS_SCHEMA_COMPATIBLE:-}" && "$ATLAS_SCHEMA_COMPATIBLE" != "$sha" ]]; then fail "지정 커밋이 최신 main과 다릅니다."; fi
+fi
 db_ready || fail "운영 DB 대상을 확인하세요."
 # 마지막 실행 이미지 한 개를 보관한다. 앱만 교체하고 DB 볼륨은 건드리지 않는다.
 previous=ita-local:previous
@@ -87,18 +137,16 @@ if [[ "$action" == rollback ]]; then
   docker --host "$host" image inspect "$previous" >/dev/null || fail "이전 이미지가 없습니다."
   if current=$(current_image); then revision "$current" > "$state/blocked"; fi
   activate "$previous" || fail "이전 앱 기동 실패. DB는 되돌리지 않았습니다."
+  rm -f "$pending"
   exit 0
 fi
-image_id=$(current_image) || fail "실행 중인 운영 앱이 없습니다."
-running=$(revision "$image_id")
 backup() {
   local directory saved version tree stamp
   [[ -n "${ATLAS_BACKUP_DIR:-}" && -d "$ATLAS_BACKUP_DIR" && -n "${ATLAS_AGE_RECIPIENT:-}" ]] || fail "백업 경로와 age 수신자 공개 키가 필요합니다."
   directory=$(cd "$ATLAS_BACKUP_DIR" && pwd -P)
   [[ "$directory/" != "$root/"* ]] || fail "백업은 저장소 밖에 보관하세요."
   command -v age >/dev/null || fail "age를 준비하세요."
-  saved=$running
-  if [[ ! "$saved" =~ ^[0-9a-f]{40}$ ]]; then saved=${ATLAS_RUNNING_COMMIT:-unknown}; fi
+  saved=${running:-${ATLAS_RUNNING_COMMIT:-unknown}}
   if [[ "$saved" != unknown && ! "$saved" =~ ^[0-9a-f]{40}$ ]]; then fail "기존 이미지의 커밋 값을 확인하세요."; fi
   if [[ "$saved" == unknown ]] || ! tree=$(git rev-parse --verify "$saved:content" 2>/dev/null); then
     # 구 이미지에는 커밋 라벨이 없다. 추정하지 않고 실제 이미지와 콘텐츠 지문을 보존한다.
@@ -118,19 +166,14 @@ backup() {
 }
 if [[ "$action" == backup ]]; then backup; exit 0; fi
 
-repo=yellow-pang/it-knowledge-atlas
-remote_main() { gh api "repos/$repo/git/ref/heads/main" --jq .object.sha; }
 check_ci() {
   local result
   result=$(gh run list -R "$repo" --workflow ci.yml --branch main --commit "$sha" --event push -L 1 \
-    --json headSha,conclusion --jq '.[0] | [.headSha,.conclusion] | join(":")') || return 1
+    --json headSha,conclusion --jq '.[0] | [.headSha,.conclusion] | join(":")') || fail "main CI 조회 실패"
   [[ "$result" == "$sha:success" ]]
 }
 
 if [[ "$action" == auto ]]; then
-  sha=$(remote_main)
-  [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || fail "main 조회 실패"
-  if [[ -n "${ATLAS_SCHEMA_COMPATIBLE:-}" && "$ATLAS_SCHEMA_COMPATIBLE" != "$sha" ]]; then fail "지정 커밋이 최신 main과 다릅니다."; fi
   [[ "$sha" != "$running" ]] || exit 0
   if [[ -z "${ATLAS_SCHEMA_COMPATIBLE:-}" && -f "$state/blocked" && $(cat "$state/blocked") == "$sha" ]]; then exit 0; fi
   if ! check_ci; then
@@ -142,13 +185,21 @@ if [[ "$action" == auto ]]; then
   export GIT_DIR="$state/source.git" GIT_TERMINAL_PROMPT=0
   if [[ ! -d "$GIT_DIR" ]]; then git init --quiet --bare "$GIT_DIR"; fi
   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch --quiet --no-tags \
-    "https://github.com/$repo.git" refs/heads/main:refs/remotes/origin/main
+    "https://github.com/$repo.git" refs/heads/main:refs/remotes/origin/main ||
+    fail "main 가져오기 실패. 원격 연결과 커밋 이력을 확인하세요."
   [[ $(git rev-parse FETCH_HEAD) == "$sha" ]] || fail "배포 도중 main이 바뀌었습니다."
   git show "$sha:compose.production.yaml" | cmp - compose.production.yaml || fail "Compose 설정 변경을 검토하고 설치본을 갱신하세요."
   if [[ "${ATLAS_SCHEMA_COMPATIBLE:-}" != "$sha" ]]; then
-    [[ "$running" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$running" "$sha" &&
-      git diff --quiet "$running" "$sha" -- migrations scripts/deploy .env.production.example ||
-      fail "첫 배포, 이력 변경 또는 DB 변경입니다. 호환성 검토 후 이 커밋을 지정하세요. $sha"
+    [[ -n "$running" ]] || wait_for_review initial
+    # Git의 종료 코드 1은 차이가 있음, 그 외의 실패는 다음 주기에 다시 확인할 오류다.
+    git merge-base --is-ancestor "$running" "$sha" || {
+      [[ $? == 1 ]] || fail "커밋 이력 조회 실패"
+      wait_for_review history
+    }
+    git diff --quiet "$running" "$sha" -- migrations scripts/deploy .env.production.example || {
+      [[ $? == 1 ]] || fail "DB·배포 설정 변경 조회 실패"
+      wait_for_review schema
+    }
   fi
 else
   [[ $(git branch --show-current) == main && -z $(git status --porcelain) ]] || fail "깨끗한 main 체크아웃에서만 갱신합니다."
@@ -161,6 +212,7 @@ target="ita-local:$sha"
 printf '%s 배포 준비 %s\n' "$(date -u +%FT%TZ)" "$sha"
 # 빌드·백업·기동 실패나 수동 복귀 시 같은 커밋을 무한 재배포하지 않는다.
 printf '%s\n' "$sha" > "$state/blocked"
+rm -f "$pending"
 git archive "$sha" | docker --host "$host" build --label "org.opencontainers.image.revision=$sha" -t "$target" -
 [[ $(revision "$target") == "$sha" ]] || fail "빌드한 이미지의 커밋이 다릅니다."
 backup

@@ -23,8 +23,9 @@ bash scripts/atlas-agent.sh status
 ```
 
 - `status`로 자동 실행 여부, 설치한 도구와 실제 앱의 커밋을 각각 본다. 상시 작업은 `~/Library/Application Support/ITKnowledgeAtlas/state/agent.log`에 결과를 남긴다. CI 대기 중이면 다음 주기에 재확인한다. 앱 로그인 뒤 실제 개인 데이터가 보이는지는 별도 확인 사항이다.
-- 새 커밋에서 `migrations/`, `scripts/deploy/`, `.env.production.example` 또는 이전 앱과의 이력 관계가 바뀌면 자동 진행을 멈춘다. 이전 앱이 새 DB를 사용할 수 있는지 검토한 뒤 `approve`에 해당 SHA를 지정한다. 원격 main과 CI를 우회하지 않는다. 운영 Compose가 바뀌면 사본도 갱신한다.
-- 운영 도구를 갱신하려면 `stop` → 변경 검토 → `prepare` → `start` 순으로 실행한다. `stop`은 자동 실행만 중지한다. `poll`로 한 번 실행할 수도 있다. 예약 작업과 수동 배포는 잠금을 공유한다. 비정상 종료 후 잠금이 남았다면 실행 중인 작업이 없고 앱과 DB 상태를 확인한 경우에만 빈 `state/lock` 디렉터리를 제거한다.
+- **호환성 승인 대기**는 실행 커밋을 알 수 없거나 최신 main이 그 후속 커밋이 아닐 때, 또는 `migrations/`, `scripts/deploy/`, `.env.production.example`에 변경이 있을 때 발생한다. `status`에 마지막으로 확인한 대기 사유와 대상 SHA가 표시된다. 이전 앱이 변경 후 DB를 사용할 수 있는지 검토한다. **`approve <40자리 SHA>`는 실제 배포를 시작한다.** 최신 main과 push CI, 설치한 Compose를 다시 대조하고 백업·격리 복원을 거친다. Compose가 다르면 승인해도 중단된다.
+- 대기 안내는 처음 한 번만 기록한다. 이후 3분마다 실행 이미지 ID·커밋과 원격 main을 대조해 같으면 DB 접속, CI 조회, Git 가져오기·비교 없이 조용히 종료한다. 대기도 종료 코드 0이므로 배포 여부는 `status`의 실행 이미지 커밋으로 판단한다. 이미지나 커밋이 바뀌면 다시 검사한다. 조회 오류는 승인 대기로 저장하지 않는다. `state/pending-review`는 중복 검사를 줄이는 용도이며 승인 권한이 없다.
+- 운영 도구는 변경 검토와 커밋을 마친 뒤 `stop` → `prepare` → `start` → `status` 순으로 갱신한다. 앱을 배포해도 설치된 도구는 자동으로 바뀌지 않는다. `stop`은 자동 실행만 중지한다. `poll`로 한 번 실행할 수도 있다. 예약 작업과 수동 배포는 잠금을 공유한다. 비정상 종료 후 잠금이 남았다면 실행 중인 작업이 없고 앱과 DB 상태를 확인한 경우에만 빈 `state/lock` 디렉터리를 제거한다.
 - 빌드 이후 실패한 커밋은 재시도하지 않는다. 원인을 해결한 후 `approve`로 재시도하거나 수정한 커밋을 올린다. `bash scripts/atlas-agent.sh rollback --confirm`은 직전 이미지로 앱을 복귀하고 같은 버전의 자동 재배포를 막는다. 더 최신 커밋도 막으려면 우선 `stop`을 사용한다.
 - 백업은 같은 Mac의 전용 폴더 `~/Library/Application Support/ITKnowledgeAtlas/backups/`에 남긴다. `keys/`의 복호화 키는 공유하지 않는다. 같은 Mac이 손상되면 두 가지를 함께 잃을 수 있다. 추가 수동 백업은 `bash scripts/atlas-agent.sh backup --confirm`을 쓴다. 정시 백업과 오래된 파일 삭제는 별도로 설정하지 않았다.
 
